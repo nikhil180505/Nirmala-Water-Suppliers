@@ -1,0 +1,91 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 360" width="100%" height="100%">
+  <defs>
+    <linearGradient id="t15Tank" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#E0F2FE" />
+      <stop offset="20%" stop-color="#38BDF8" />
+      <stop offset="65%" stop-color="#0284C7" />
+      <stop offset="100%" stop-color="#0369A1" />
+    </linearGradient>
+    <linearGradient id="t15Cab" x1="0%" y1="0%" x2="100%" y2="60%">
+      <stop offset="0%" stop-color="#FFFFFF" />
+      <stop offset="60%" stop-color="#E2E8F0" />
+      <stop offset="100%" stop-color="#94A3B8" />
+    </linearGradient>
+    <linearGradient id="t15Wheel" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#1E293B" />
+      <stop offset="100%" stop-color="#0F172A" />
+    </linearGradient>
+    <filter id="t15Shadow">
+      <feDropShadow dx="0" dy="8" stdDeviation="10" flood-color="#000000" flood-opacity="0.35" />
+    </filter>
+  </defs>
+
+  <ellipse cx="360" cy="315" rx="330" ry="16" fill="#000000" opacity="0.4" filter="blur(6px)" />
+
+  <g filter="url(#t15Shadow)">
+    <rect x="50" y="255" width="600" height="20" rx="3" fill="#475569" />
+    <rect x="55" y="215" width="40" height="42" rx="4" fill="#1E293B" stroke="#0284C7" stroke-width="1.5" />
+    <circle cx="75" cy="236" r="10" fill="#0369A1" />
+
+    <!-- 15000L Large Tri-Axle Tank -->
+    <rect x="90" y="115" width="370" height="148" rx="32" fill="url(#t15Tank)" stroke="#BAE6FD" stroke-width="1.5" />
+    <path d="M 100 115 C 50 115 50 263 100 263 Z" fill="#0284C7" stroke="#BAE6FD" stroke-width="1.5" />
+    <path d="M 95 123 Q 275 118 455 123 L 450 137 Q 275 132 100 137 Z" fill="#FFFFFF" opacity="0.75" />
+    
+    <line x1="180" y1="115" x2="180" y2="263" stroke="#FFFFFF" stroke-opacity="0.35" stroke-width="2.5" />
+    <line x1="275" y1="115" x2="275" y2="263" stroke="#FFFFFF" stroke-opacity="0.35" stroke-width="2.5" />
+    <line x1="370" y1="115" x2="370" y2="263" stroke="#FFFFFF" stroke-opacity="0.35" stroke-width="2.5" />
+
+    <!-- NWS Logo on Tank -->
+    <text x="235" y="195" font-family="'Segoe UI', sans-serif" font-size="34" font-weight="900" fill="#FFFFFF">
+      NWS
+    </text>
+    <rect x="235" y="212" width="125" height="20" rx="10" fill="#0C4A6E" opacity="0.85" />
+    <text x="297" y="226" font-family="'Segoe UI', sans-serif" font-size="10" font-weight="700" fill="#38BDF8" text-anchor="middle">
+      15,000 LITRES
+    </text>
+
+    <!-- Top Manholes -->
+    <rect x="155" y="100" width="35" height="15" rx="3" fill="#CBD5E1" stroke="#334155" stroke-width="1.5" />
+    <rect x="255" y="100" width="35" height="15" rx="3" fill="#CBD5E1" stroke="#334155" stroke-width="1.5" />
+    <rect x="355" y="100" width="35" height="15" rx="3" fill="#CBD5E1" stroke="#334155" stroke-width="1.5" />
+
+    <!-- Truck Cab -->
+    <path d="M 465 260 L 465 135 Q 467 122 480 120 L 565 120 Q 595 128 615 165 L 650 220 Q 662 240 662 265 L 662 272 L 630 272 L 620 260 Z" fill="url(#t15Cab)" stroke="#CBD5E1" />
+    <path d="M 465 138 L 465 120 Q 470 112 485 110 L 555 110 Q 575 112 590 130 L 605 150 L 575 134 Z" fill="#1E6DEB" />
+    <!-- Windshield -->
+    <path d="M 560 128 L 605 158 L 635 210 L 555 210 Z" fill="#0F172A" />
+    <path d="M 565 134 L 598 160 L 585 205 L 560 205 Z" fill="#38BDF8" opacity="0.35" />
+    <!-- Side window -->
+    <rect x="480" y="135" width="65" height="70" rx="3" fill="#0F172A" />
+    <!-- Headlight -->
+    <polygon points="650,220 662,220 660,235 645,235" fill="#F8FAFC" stroke="#38BDF8" />
+    <rect x="615" y="260" width="55" height="15" rx="3" fill="#64748B" />
+
+    <!-- Wheels (Tri Rear Axle) -->
+    <g transform="translate(140, 275)">
+      <circle cx="0" cy="0" r="34" fill="url(#t15Wheel)" />
+      <circle cx="0" cy="0" r="20" fill="#94A3B8" stroke="#1E293B" stroke-width="2" />
+      <circle cx="0" cy="0" r="10" fill="#0F172A" />
+      <circle cx="0" cy="0" r="4" fill="#38BDF8" />
+    </g>
+    <g transform="translate(215, 275)">
+      <circle cx="0" cy="0" r="34" fill="url(#t15Wheel)" />
+      <circle cx="0" cy="0" r="20" fill="#94A3B8" stroke="#1E293B" stroke-width="2" />
+      <circle cx="0" cy="0" r="10" fill="#0F172A" />
+      <circle cx="0" cy="0" r="4" fill="#38BDF8" />
+    </g>
+    <g transform="translate(290, 275)">
+      <circle cx="0" cy="0" r="34" fill="url(#t15Wheel)" />
+      <circle cx="0" cy="0" r="20" fill="#94A3B8" stroke="#1E293B" stroke-width="2" />
+      <circle cx="0" cy="0" r="10" fill="#0F172A" />
+      <circle cx="0" cy="0" r="4" fill="#38BDF8" />
+    </g>
+    <g transform="translate(575, 275)">
+      <circle cx="0" cy="0" r="34" fill="url(#t15Wheel)" />
+      <circle cx="0" cy="0" r="20" fill="#94A3B8" stroke="#1E293B" stroke-width="2" />
+      <circle cx="0" cy="0" r="10" fill="#0F172A" />
+      <circle cx="0" cy="0" r="4" fill="#38BDF8" />
+    </g>
+  </g>
+</svg>

@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" role="img" aria-labelledby="title">
+  <title id="title">NWS water drop mark</title>
+  <path fill="#1672CE" d="M64 8C51 29 27 53 27 77a37 37 0 0 0 74 0C101 53 77 29 64 8Z"/>
+  <path fill="#fff" d="M43 77V58h5l10 11V58h6v19h-5L49 66v11zm26 0V58h6l5 12 5-12h6v19h-6V68l-3 9h-5l-3-9v9z"/>
+  <path fill="#CFE5FF" d="M42 84c8 9 20 13 34 9 5-2 9-5 12-9-3 12-12 19-24 19-11 0-19-7-22-19Z"/>
+</svg>

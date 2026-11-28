@@ -1,0 +1,9 @@
+{
+  "note": "5,000 additional NOT RUN cases, distinct IDs from the 6,272-case matrix: 20 workflows × 5 interactions × 5 network/session conditions × 5 browser targets × 2 locales.",
+  "workflows": 20,
+  "interactions": 5,
+  "networkSessionConditions": 5,
+  "browserTargets": 5,
+  "locales": 2,
+  "caseCount": 5000
+}

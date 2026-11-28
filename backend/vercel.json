@@ -1,0 +1,10 @@
+{
+  "installCommand": "npm ci --include=dev",
+  "buildCommand": "npm run prisma:generate && npm run build && node scripts/migrate-unpooled.cjs",
+  "functions": {
+    "src/index.ts": {
+      "includeFiles": "prisma/**",
+      "maxDuration": 30
+    }
+  }
+}

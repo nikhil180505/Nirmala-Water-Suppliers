@@ -1,0 +1,81 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 360" width="100%" height="100%">
+  <defs>
+    <linearGradient id="t6Tank" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#E0F2FE" />
+      <stop offset="25%" stop-color="#38BDF8" />
+      <stop offset="70%" stop-color="#0284C7" />
+      <stop offset="100%" stop-color="#0369A1" />
+    </linearGradient>
+    <linearGradient id="t6Cab" x1="0%" y1="0%" x2="100%" y2="60%">
+      <stop offset="0%" stop-color="#FFFFFF" />
+      <stop offset="60%" stop-color="#E2E8F0" />
+      <stop offset="100%" stop-color="#94A3B8" />
+    </linearGradient>
+    <linearGradient id="t6Wheel" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#1E293B" />
+      <stop offset="100%" stop-color="#0F172A" />
+    </linearGradient>
+    <filter id="t6Shadow">
+      <feDropShadow dx="0" dy="8" stdDeviation="10" flood-color="#000000" flood-opacity="0.35" />
+    </filter>
+  </defs>
+
+  <ellipse cx="300" cy="315" rx="260" ry="16" fill="#000000" opacity="0.4" filter="blur(6px)" />
+
+  <g filter="url(#t6Shadow)">
+    <!-- Chassis -->
+    <rect x="70" y="255" width="460" height="20" rx="3" fill="#475569" />
+    <!-- Rear Hose Box -->
+    <rect x="75" y="215" width="40" height="42" rx="4" fill="#1E293B" stroke="#0284C7" stroke-width="1.5" />
+    <circle cx="95" cy="236" r="10" fill="#0369A1" />
+
+    <!-- 6000L Compact Tank -->
+    <rect x="110" y="125" width="260" height="135" rx="28" fill="url(#t6Tank)" stroke="#BAE6FD" stroke-width="1.5" />
+    <path d="M 120 125 C 75 125 75 260 120 260 Z" fill="#0284C7" stroke="#BAE6FD" stroke-width="1.5" />
+    <!-- Highlight -->
+    <path d="M 115 132 Q 240 128 360 132 L 355 146 Q 240 142 120 146 Z" fill="#FFFFFF" opacity="0.75" />
+    <!-- Rib -->
+    <line x1="240" y1="125" x2="240" y2="260" stroke="#FFFFFF" stroke-opacity="0.35" stroke-width="2.5" />
+
+    <!-- NWS Logo on Tank -->
+    <text x="175" y="195" font-family="'Segoe UI', sans-serif" font-size="28" font-weight="900" fill="#FFFFFF">
+      NWS
+    </text>
+    <rect x="175" y="212" width="105" height="18" rx="9" fill="#0C4A6E" opacity="0.85" />
+    <text x="227" y="224" font-family="'Segoe UI', sans-serif" font-size="9" font-weight="700" fill="#38BDF8" text-anchor="middle">
+      6,000 LITRES
+    </text>
+
+    <!-- Top Manhole -->
+    <rect x="215" y="110" width="35" height="12" rx="3" fill="#CBD5E1" stroke="#334155" stroke-width="1.5" />
+
+    <!-- Truck Cab -->
+    <path d="M 370 260 L 370 140 Q 372 128 385 125 L 460 125 Q 490 132 505 165 L 535 220 Q 545 240 545 265 L 545 272 L 515 272 L 505 260 Z" fill="url(#t6Cab)" stroke="#CBD5E1" />
+    <path d="M 370 142 L 370 125 Q 375 118 390 115 L 450 115 Q 470 118 485 135 L 495 155 L 470 138 Z" fill="#1E6DEB" />
+    <!-- Windshield -->
+    <path d="M 455 132 L 495 162 L 522 210 L 450 210 Z" fill="#0F172A" />
+    <path d="M 460 138 L 488 165 L 475 205 L 455 205 Z" fill="#38BDF8" opacity="0.35" />
+    <!-- Side window -->
+    <rect x="385" y="142" width="55" height="65" rx="3" fill="#0F172A" />
+    <!-- Headlight -->
+    <polygon points="535,220 545,220 543,235 530,235" fill="#F8FAFC" stroke="#38BDF8" />
+    <!-- Bumper -->
+    <rect x="500" y="260" width="50" height="15" rx="3" fill="#64748B" />
+
+    <!-- Wheels -->
+    <!-- Rear Wheel -->
+    <g transform="translate(190, 275)">
+      <circle cx="0" cy="0" r="34" fill="url(#t6Wheel)" />
+      <circle cx="0" cy="0" r="20" fill="#94A3B8" stroke="#1E293B" stroke-width="2" />
+      <circle cx="0" cy="0" r="10" fill="#0F172A" />
+      <circle cx="0" cy="0" r="4" fill="#38BDF8" />
+    </g>
+    <!-- Front Wheel -->
+    <g transform="translate(460, 275)">
+      <circle cx="0" cy="0" r="34" fill="url(#t6Wheel)" />
+      <circle cx="0" cy="0" r="20" fill="#94A3B8" stroke="#1E293B" stroke-width="2" />
+      <circle cx="0" cy="0" r="10" fill="#0F172A" />
+      <circle cx="0" cy="0" r="4" fill="#38BDF8" />
+    </g>
+  </g>
+</svg>

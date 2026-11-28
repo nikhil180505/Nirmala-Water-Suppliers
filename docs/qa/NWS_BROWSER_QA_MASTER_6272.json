@@ -1,0 +1,1462 @@
+{
+  "note": "6,272 independent planned browser cases (392 behavioral scenarios × 2 locales × 8 viewports). Every case is NOT RUN until executed with browser evidence.",
+  "sourceMatrix": "NWS_BROWSER_QA_MASTER_252.json",
+  "addedFocusedRegressionScenarios": [
+    {
+      "id": "NWS-QA-R-NAV-ADMIN-ORDER-back",
+      "area": "NAV",
+      "persona": "Admin",
+      "title": "NAV ADMIN ORDER — back",
+      "steps": "Open /admin/orders, choose Inspect order, then use the visible back control and device/browser Back. Use browser/device Back after the named flow.",
+      "uiAssertions": "Both return to /admin/orders with the prior order filter and page intact. Admin-only detail shows no customer cancel, payment-method, or review action. Return to the correct parent route and retain relevant list/booking state.",
+      "apiDatabaseAssertions": "Inspect the existing route/API and persisted state. Use only isolated synthetic records for writes; verify no unauthorized mutation.",
+      "cleanup": "Delete only this case's tagged synthetic records and verify baseline counts; otherwise no writes."
+    },
+    {
+      "id": "NWS-QA-R-NAV-ADMIN-ORDER-forward",
+      "area": "NAV",
+      "persona": "Admin",
+      "title": "NAV ADMIN ORDER — forward",
+      "steps": "Open /admin/orders, choose Inspect order, then use the visible back control and device/browser Back. Use Forward after Back, then reload the resulting route.",
+      "uiAssertions": "Both return to /admin/orders with the prior order filter and page intact. Admin-only detail shows no customer cancel, payment-method, or review action. URL and visible page agree; no unrelated customer route, blank page, or lost authorized state.",
+      "apiDatabaseAssertions": "Inspect the existing route/API and persisted state. Use only isolated synthetic records for writes; verify no unauthorized mutation.",
+      "cleanup": "Delete only this case's tagged synthetic records and verify baseline counts; otherwise no writes."
+    },
+    {
+      "id": "NWS-QA-R-NAV-ADMIN-ORDER-direct",
+      "area": "NAV",
+      "persona": "Admin",
+      "title": "NAV ADMIN ORDER — direct",
+      "steps": "Open /admin/orders, choose Inspect order, then use the visible back control and device/browser Back. Open the route directly in a fresh context and wait for auth restoration.",
+      "uiAssertions": "Both return to /admin/orders with the prior order filter and page intact. Admin-only detail shows no customer cancel, payment-method, or review action. Role guard and safe fallback are correct; no protected data flashes.",
+      "apiDatabaseAssertions": "Inspect the existing route/API and persisted state. Use only isolated synthetic records for writes; verify no unauthorized mutation.",
+      "cleanup": "Delete only this case's tagged synthetic records and verify baseline counts; otherwise no writes."
+    },
+    {
+      "id": "NWS-QA-R-NAV-ADMIN-ORDER-action",
+      "area": "NAV",
+      "persona": "Admin",
+      "title": "NAV ADMIN ORDER — action",
+      "steps": "Open /admin/orders, choose Inspect order, then use the visible back control and device/browser Back. Inspect and activate each action that is rendered for this persona using synthetic records.",
+      "uiAssertions": "Both return to /admin/orders with the prior order filter and page intact. Admin-only detail shows no customer cancel, payment-method, or review action. Only supported role/status actions appear; successful action persists and forbidden action is absent or safely rejected without mutation.",
+      "apiDatabaseAssertions": "Inspect the existing route/API and persisted state. Use only isolated synthetic records for writes; verify no unauthorized mutation.",
+      "cleanup": "Delete only this case's tagged synthetic records and verify baseline counts; otherwise no writes."
+    },
+    {
+      "id": "NWS-QA-R-NAV-ADMIN-ORDER-failure",
+      "area": "NAV",
+      "persona": "Admin",
+      "title": "NAV ADMIN ORDER — failure",
+      "steps": "Open /admin/orders, choose Inspect order, then use the visible back control and device/browser Back. Repeat the flow with its read request delayed, offline once, and returned as a recoverable server error.",
+      "uiAssertions": "Both return to /admin/orders with the prior order filter and page intact. Admin-only detail shows no customer cancel, payment-method, or review action. A clear loading/error/retry state appears; no stale success, stuck button, or destructive duplicate request.",
+      "apiDatabaseAssertions": "Inspect the existing route/API and persisted state. Use only isolated synthetic records for writes; verify no unauthorized mutation.",
+      "cleanup": "Delete only this case's tagged synthetic records and verify baseline counts; otherwise no writes."
+    },
+    {
+      "id": "NWS-QA-R-NAV-ADMIN-ORDER-state",
+      "area": "NAV",
+      "persona": "Admin",
+      "title": "NAV ADMIN ORDER — state",
+      "steps": "Open /admin/orders, choose Inspect order, then use the visible back control and device/browser Back. Repeat after reload and after switching persona in a clean session.",
+      "uiAssertions": "Both return to /admin/orders with the prior order filter and page intact. Admin-only detail shows no customer cancel, payment-method, or review action. Only intended state persists; no cross-user draft/data leakage and no stale role navigation.",
+      "apiDatabaseAssertions": "Inspect the existing route/API and persisted state. Use only isolated synthetic records for writes; verify no unauthorized mutation.",
+      "cleanup": "Delete only this case's tagged synthetic records and verify baseline counts; otherwise no writes."
+    },
+    {
+      "id": "NWS-QA-R-NAV-ADMIN-ORDER-accessibility",
+      "area": "NAV",
+      "persona": "Admin",
+      "title": "NAV ADMIN ORDER — accessibility",
+      "steps": "Open /admin/orders, choose Inspect order, then use the visible back control and device/browser Back. Operate with keyboard and touch; inspect accessible names, focus, text wrapping and page width.",
+      "uiAssertions": "Both return to /admin/orders with the prior order filter and page intact. Admin-only detail shows no customer cancel, payment-method, or review action. All actions remain named, keyboard reachable, adequately sized, and free from horizontal overflow.",
+      "apiDatabaseAssertions": "Inspect the existing route/API and persisted state. Use only isolated synthetic records for writes; verify no unauthorized mutation.",
+      "cleanup": "Delete only this case's tagged synthetic records and verify baseline counts; otherwise no writes."
+    },
+    {
+      "id": "NWS-QA-R-NAV-CUSTOMER-ORDER-back",
+      "area": "NAV",
+      "persona": "Customer",
+      "title": "NAV CUSTOMER ORDER — back",
+      "steps": "Open /orders, inspect an order, then use the detail back control and browser/device Back. Use browser/device Back after the named flow.",
+      "uiAssertions": "Both return to /orders and preserve valid list state. Customer cancellation appears only when the current order status permits it. Return to the correct parent route and retain relevant list/booking state.",
+      "apiDatabaseAssertions": "Inspect the existing route/API and persisted state. Use only isolated synthetic records for writes; verify no unauthorized mutation.",
+      "cleanup": "Delete only this case's tagged synthetic records and verify baseline counts; otherwise no writes."
+    },
+    {
+      "id": "NWS-QA-R-NAV-CUSTOMER-ORDER-forward",
+      "area": "NAV",
+      "persona": "Customer",
+      "title": "NAV CUSTOMER ORDER — forward",
+      "steps": "Open /orders, inspect an order, then use the detail back control and browser/device Back. Use Forward after Back, then reload the resulting route.",
+      "uiAssertions": "Both return to /orders and preserve valid list state. Customer cancellation appears only when the current order status permits it. URL and visible page agree; no unrelated customer route, blank page, or lost authorized state.",
+      "apiDatabaseAssertions": "Inspect the existing route/API and persisted state. Use only isolated synthetic records for writes; verify no unauthorized mutation.",
+      "cleanup": "Delete only this case's tagged synthetic records and verify baseline counts; otherwise no writes."
+    },
+    {
+      "id": "NWS-QA-R-NAV-CUSTOMER-ORDER-direct",
+      "area": "NAV",
+      "persona": "Customer",
+      "title": "NAV CUSTOMER ORDER — direct",
+      "steps": "Open /orders, inspect an order, then use the detail back control and browser/device Back. Open the route directly in a fresh context and wait for auth restoration.",
+      "uiAssertions": "Both return to /orders and preserve valid list state. Customer cancellation appears only when the current order status permits it. Role guard and safe fallback are correct; no protected data flashes.",
+      "apiDatabaseAssertions": "Inspect the existing route/API and persisted state. Use only isolated synthetic records for writes; verify no unauthorized mutation.",
+      "cleanup": "Delete only this case's tagged synthetic records and verify baseline counts; otherwise no writes."
+    },
+    {
+      "id": "NWS-QA-R-NAV-CUSTOMER-ORDER-action",
+      "area": "NAV",
+      "persona": "Customer",
+      "title": "NAV CUSTOMER ORDER — action",
+      "steps": "Open /orders, inspect an order, then use the detail back control and browser/device Back. Inspect and activate each action that is rendered for this persona using synthetic records.",
+      "uiAssertions": "Both return to /orders and preserve valid list state. Customer cancellation appears only when the current order status permits it. Only supported role/status actions appear; successful action persists and forbidden action is absent or safely rejected without mutation.",
+      "apiDatabaseAssertions": "Inspect the existing route/API and persisted state. Use only isolated synthetic records for writes; verify no unauthorized mutation.",
+      "cleanup": "Delete only this case's tagged synthetic records and verify baseline counts; otherwise no writes."
+    },
+    {
+      "id": "NWS-QA-R-NAV-CUSTOMER-ORDER-failure",
+      "area": "NAV",
+      "persona": "Customer",
+      "title": "NAV CUSTOMER ORDER — failure",
+      "steps": "Open /orders, inspect an order, then use the detail back control and browser/device Back. Repeat the flow with its read request delayed, offline once, and returned as a recoverable server error.",
+      "uiAssertions": "Both return to /orders and preserve valid list state. Customer cancellation appears only when the current order status permits it. A clear loading/error/retry state appears; no stale success, stuck button, or destructive duplicate request.",
+      "apiDatabaseAssertions": "Inspect the existing route/API and persisted state. Use only isolated synthetic records for writes; verify no unauthorized mutation.",
+      "cleanup": "Delete only this case's tagged synthetic records and verify baseline counts; otherwise no writes."
+    },
+    {
+      "id": "NWS-QA-R-NAV-CUSTOMER-ORDER-state",
+      "area": "NAV",
+      "persona": "Customer",
+      "title": "NAV CUSTOMER ORDER — state",
+      "steps": "Open /orders, inspect an order, then use the detail back control and browser/device Back. Repeat after reload and after switching persona in a clean session.",
+      "uiAssertions": "Both return to /orders and preserve valid list state. Customer cancellation appears only when the current order status permits it. Only intended state persists; no cross-user draft/data leakage and no stale role navigation.",
+      "apiDatabaseAssertions": "Inspect the existing route/API and persisted state. Use only isolated synthetic records for writes; verify no unauthorized mutation.",
+      "cleanup": "Delete only this case's tagged synthetic records and verify baseline counts; otherwise no writes."
+    },
+    {
+      "id": "NWS-QA-R-NAV-CUSTOMER-ORDER-accessibility",
+      "area": "NAV",
+      "persona": "Customer",
+      "title": "NAV CUSTOMER ORDER — accessibility",
+      "steps": "Open /orders, inspect an order, then use the detail back control and browser/device Back. Operate with keyboard and touch; inspect accessible names, focus, text wrapping and page width.",
+      "uiAssertions": "Both return to /orders and preserve valid list state. Customer cancellation appears only when the current order status permits it. All actions remain named, keyboard reachable, adequately sized, and free from horizontal overflow.",
+      "apiDatabaseAssertions": "Inspect the existing route/API and persisted state. Use only isolated synthetic records for writes; verify no unauthorized mutation.",
+      "cleanup": "Delete only this case's tagged synthetic records and verify baseline counts; otherwise no writes."
+    },
+    {
+      "id": "NWS-QA-R-NAV-SUPPLIER-ORDER-back",
+      "area": "NAV",
+      "persona": "Supplier",
+      "title": "NAV SUPPLIER ORDER — back",
+      "steps": "Open /supplier/orders, inspect an order, then use browser/device Back. Use browser/device Back after the named flow.",
+      "uiAssertions": "Return to /supplier/orders, never customer /orders. Supplier actions match the existing order state and API permissions. Return to the correct parent route and retain relevant list/booking state.",
+      "apiDatabaseAssertions": "Inspect the existing route/API and persisted state. Use only isolated synthetic records for writes; verify no unauthorized mutation.",
+      "cleanup": "Delete only this case's tagged synthetic records and verify baseline counts; otherwise no writes."
+    },
+    {
+      "id": "NWS-QA-R-NAV-SUPPLIER-ORDER-forward",
+      "area": "NAV",
+      "persona": "Supplier",
+      "title": "NAV SUPPLIER ORDER — forward",
+      "steps": "Open /supplier/orders, inspect an order, then use browser/device Back. Use Forward after Back, then reload the resulting route.",
+      "uiAssertions": "Return to /supplier/orders, never customer /orders. Supplier actions match the existing order state and API permissions. URL and visible page agree; no unrelated customer route, blank page, or lost authorized state.",
+      "apiDatabaseAssertions": "Inspect the existing route/API and persisted state. Use only isolated synthetic records for writes; verify no unauthorized mutation.",
+      "cleanup": "Delete only this case's tagged synthetic records and verify baseline counts; otherwise no writes."
+    },
+    {
+      "id": "NWS-QA-R-NAV-SUPPLIER-ORDER-direct",
+      "area": "NAV",
+      "persona": "Supplier",
+      "title": "NAV SUPPLIER ORDER — direct",
+      "steps": "Open /supplier/orders, inspect an order, then use browser/device Back. Open the route directly in a fresh context and wait for auth restoration.",
+      "uiAssertions": "Return to /supplier/orders, never customer /orders. Supplier actions match the existing order state and API permissions. Role guard and safe fallback are correct; no protected data flashes.",
+      "apiDatabaseAssertions": "Inspect the existing route/API and persisted state. Use only isolated synthetic records for writes; verify no unauthorized mutation.",
+      "cleanup": "Delete only this case's tagged synthetic records and verify baseline counts; otherwise no writes."
+    },
+    {
+      "id": "NWS-QA-R-NAV-SUPPLIER-ORDER-action",
+      "area": "NAV",
+      "persona": "Supplier",
+      "title": "NAV SUPPLIER ORDER — action",
+      "steps": "Open /supplier/orders, inspect an order, then use browser/device Back. Inspect and activate each action that is rendered for this persona using synthetic records.",
+      "uiAssertions": "Return to /supplier/orders, never customer /orders. Supplier actions match the existing order state and API permissions. Only supported role/status actions appear; successful action persists and forbidden action is absent or safely rejected without mutation.",
+      "apiDatabaseAssertions": "Inspect the existing route/API and persisted state. Use only isolated synthetic records for writes; verify no unauthorized mutation.",
+      "cleanup": "Delete only this case's tagged synthetic records and verify baseline counts; otherwise no writes."
+    },
+    {
+      "id": "NWS-QA-R-NAV-SUPPLIER-ORDER-failure",
+      "area": "NAV",
+      "persona": "Supplier",
+      "title": "NAV SUPPLIER ORDER — failure",
+      "steps": "Open /supplier/orders, inspect an order, then use browser/device Back. Repeat the flow with its read request delayed, offline once, and returned as a recoverable server error.",
+      "uiAssertions": "Return to /supplier/orders, never customer /orders. Supplier actions match the existing order state and API permissions. A clear loading/error/retry state appears; no stale success, stuck button, or destructive duplicate request.",
+      "apiDatabaseAssertions": "Inspect the existing route/API and persisted state. Use only isolated synthetic records for writes; verify no unauthorized mutation.",
+      "cleanup": "Delete only this case's tagged synthetic records and verify baseline counts; otherwise no writes."
+    },
+    {
+      "id": "NWS-QA-R-NAV-SUPPLIER-ORDER-state",
+      "area": "NAV",
+      "persona": "Supplier",
+      "title": "NAV SUPPLIER ORDER — state",
+      "steps": "Open /supplier/orders, inspect an order, then use browser/device Back. Repeat after reload and after switching persona in a clean session.",
+      "uiAssertions": "Return to /supplier/orders, never customer /orders. Supplier actions match the existing order state and API permissions. Only intended state persists; no cross-user draft/data leakage and no stale role navigation.",
+      "apiDatabaseAssertions": "Inspect the existing route/API and persisted state. Use only isolated synthetic records for writes; verify no unauthorized mutation.",
+      "cleanup": "Delete only this case's tagged synthetic records and verify baseline counts; otherwise no writes."
+    },
+    {
+      "id": "NWS-QA-R-NAV-SUPPLIER-ORDER-accessibility",
+      "area": "NAV",
+      "persona": "Supplier",
+      "title": "NAV SUPPLIER ORDER — accessibility",
+      "steps": "Open /supplier/orders, inspect an order, then use browser/device Back. Operate with keyboard and touch; inspect accessible names, focus, text wrapping and page width.",
+      "uiAssertions": "Return to /supplier/orders, never customer /orders. Supplier actions match the existing order state and API permissions. All actions remain named, keyboard reachable, adequately sized, and free from horizontal overflow.",
+      "apiDatabaseAssertions": "Inspect the existing route/API and persisted state. Use only isolated synthetic records for writes; verify no unauthorized mutation.",
+      "cleanup": "Delete only this case's tagged synthetic records and verify baseline counts; otherwise no writes."
+    },
+    {
+      "id": "NWS-QA-R-NAV-APP-ROOT-back",
+      "area": "NAV",
+      "persona": "Customer",
+      "title": "NAV APP ROOT — back",
+      "steps": "Open a nested customer page in the installed Android app and press the system Back button; repeat at the customer home route. Use browser/device Back after the named flow.",
+      "uiAssertions": "Nested routes return to the previous in-app route; at role home the existing platform exit behavior is used. The WebView does not close from an ordinary nested page. Return to the correct parent route and retain relevant list/booking state.",
+      "apiDatabaseAssertions": "Inspect the existing route/API and persisted state. Use only isolated synthetic records for writes; verify no unauthorized mutation.",
+      "cleanup": "Delete only this case's tagged synthetic records and verify baseline counts; otherwise no writes."
+    },
+    {
+      "id": "NWS-QA-R-NAV-APP-ROOT-forward",
+      "area": "NAV",
+      "persona": "Customer",
+      "title": "NAV APP ROOT — forward",
+      "steps": "Open a nested customer page in the installed Android app and press the system Back button; repeat at the customer home route. Use Forward after Back, then reload the resulting route.",
+      "uiAssertions": "Nested routes return to the previous in-app route; at role home the existing platform exit behavior is used. The WebView does not close from an ordinary nested page. URL and visible page agree; no unrelated customer route, blank page, or lost authorized state.",
+      "apiDatabaseAssertions": "Inspect the existing route/API and persisted state. Use only isolated synthetic records for writes; verify no unauthorized mutation.",
+      "cleanup": "Delete only this case's tagged synthetic records and verify baseline counts; otherwise no writes."
+    },
+    {
+      "id": "NWS-QA-R-NAV-APP-ROOT-direct",
+      "area": "NAV",
+      "persona": "Customer",
+      "title": "NAV APP ROOT — direct",
+      "steps": "Open a nested customer page in the installed Android app and press the system Back button; repeat at the customer home route. Open the route directly in a fresh context and wait for auth restoration.",
+      "uiAssertions": "Nested routes return to the previous in-app route; at role home the existing platform exit behavior is used. The WebView does not close from an ordinary nested page. Role guard and safe fallback are correct; no protected data flashes.",
+      "apiDatabaseAssertions": "Inspect the existing route/API and persisted state. Use only isolated synthetic records for writes; verify no unauthorized mutation.",
+      "cleanup": "Delete only this case's tagged synthetic records and verify baseline counts; otherwise no writes."
+    },
+    {
+      "id": "NWS-QA-R-NAV-APP-ROOT-action",
+      "area": "NAV",
+      "persona": "Customer",
+      "title": "NAV APP ROOT — action",
+      "steps": "Open a nested customer page in the installed Android app and press the system Back button; repeat at the customer home route. Inspect and activate each action that is rendered for this persona using synthetic records.",
+      "uiAssertions": "Nested routes return to the previous in-app route; at role home the existing platform exit behavior is used. The WebView does not close from an ordinary nested page. Only supported role/status actions appear; successful action persists and forbidden action is absent or safely rejected without mutation.",
+      "apiDatabaseAssertions": "Inspect the existing route/API and persisted state. Use only isolated synthetic records for writes; verify no unauthorized mutation.",
+      "cleanup": "Delete only this case's tagged synthetic records and verify baseline counts; otherwise no writes."
+    },
+    {
+      "id": "NWS-QA-R-NAV-APP-ROOT-failure",
+      "area": "NAV",
+      "persona": "Customer",
+      "title": "NAV APP ROOT — failure",
+      "steps": "Open a nested customer page in the installed Android app and press the system Back button; repeat at the customer home route. Repeat the flow with its read request delayed, offline once, and returned as a recoverable server error.",
+      "uiAssertions": "Nested routes return to the previous in-app route; at role home the existing platform exit behavior is used. The WebView does not close from an ordinary nested page. A clear loading/error/retry state appears; no stale success, stuck button, or destructive duplicate request.",
+      "apiDatabaseAssertions": "Inspect the existing route/API and persisted state. Use only isolated synthetic records for writes; verify no unauthorized mutation.",
+      "cleanup": "Delete only this case's tagged synthetic records and verify baseline counts; otherwise no writes."
+    },
+    {
+      "id": "NWS-QA-R-NAV-APP-ROOT-state",
+      "area": "NAV",
+      "persona": "Customer",
+      "title": "NAV APP ROOT — state",
+      "steps": "Open a nested customer page in the installed Android app and press the system Back button; repeat at the customer home route. Repeat after reload and after switching persona in a clean session.",
+      "uiAssertions": "Nested routes return to the previous in-app route; at role home the existing platform exit behavior is used. The WebView does not close from an ordinary nested page. Only intended state persists; no cross-user draft/data leakage and no stale role navigation.",
+      "apiDatabaseAssertions": "Inspect the existing route/API and persisted state. Use only isolated synthetic records for writes; verify no unauthorized mutation.",
+      "cleanup": "Delete only this case's tagged synthetic records and verify baseline counts; otherwise no writes."
+    },
+    {
+      "id": "NWS-QA-R-NAV-APP-ROOT-accessibility",
+      "area": "NAV",
+      "persona": "Customer",
+      "title": "NAV APP ROOT — accessibility",
+      "steps": "Open a nested customer page in the installed Android app and press the system Back button; repeat at the customer home route. Operate with keyboard and touch; inspect accessible names, focus, text wrapping and page width.",
+      "uiAssertions": "Nested routes return to the previous in-app route; at role home the existing platform exit behavior is used. The WebView does not close from an ordinary nested page. All actions remain named, keyboard reachable, adequately sized, and free from horizontal overflow.",
+      "apiDatabaseAssertions": "Inspect the existing route/API and persisted state. Use only isolated synthetic records for writes; verify no unauthorized mutation.",
+      "cleanup": "Delete only this case's tagged synthetic records and verify baseline counts; otherwise no writes."
+    },
+    {
+      "id": "NWS-QA-R-AUTH-DRAFT-RESUME-back",
+      "area": "AUTH",
+      "persona": "Guest",
+      "title": "AUTH DRAFT RESUME — back",
+      "steps": "As a guest, start a tanker request, select location, capacity and water type, proceed to login, authenticate a synthetic customer, then use Back and reload. Use browser/device Back after the named flow.",
+      "uiAssertions": "The booking draft is preserved through authentication and navigation; no selected value is silently reset or replaced. Return to the correct parent route and retain relevant list/booking state.",
+      "apiDatabaseAssertions": "Inspect the existing route/API and persisted state. Use only isolated synthetic records for writes; verify no unauthorized mutation.",
+      "cleanup": "Delete only this case's tagged synthetic records and verify baseline counts; otherwise no writes."
+    },
+    {
+      "id": "NWS-QA-R-AUTH-DRAFT-RESUME-forward",
+      "area": "AUTH",
+      "persona": "Guest",
+      "title": "AUTH DRAFT RESUME — forward",
+      "steps": "As a guest, start a tanker request, select location, capacity and water type, proceed to login, authenticate a synthetic customer, then use Back and reload. Use Forward after Back, then reload the resulting route.",
+      "uiAssertions": "The booking draft is preserved through authentication and navigation; no selected value is silently reset or replaced. URL and visible page agree; no unrelated customer route, blank page, or lost authorized state.",
+      "apiDatabaseAssertions": "Inspect the existing route/API and persisted state. Use only isolated synthetic records for writes; verify no unauthorized mutation.",
+      "cleanup": "Delete only this case's tagged synthetic records and verify baseline counts; otherwise no writes."
+    },
+    {
+      "id": "NWS-QA-R-AUTH-DRAFT-RESUME-direct",
+      "area": "AUTH",
+      "persona": "Guest",
+      "title": "AUTH DRAFT RESUME — direct",
+      "steps": "As a guest, start a tanker request, select location, capacity and water type, proceed to login, authenticate a synthetic customer, then use Back and reload. Open the route directly in a fresh context and wait for auth restoration.",
+      "uiAssertions": "The booking draft is preserved through authentication and navigation; no selected value is silently reset or replaced. Role guard and safe fallback are correct; no protected data flashes.",
+      "apiDatabaseAssertions": "Inspect the existing route/API and persisted state. Use only isolated synthetic records for writes; verify no unauthorized mutation.",
+      "cleanup": "Delete only this case's tagged synthetic records and verify baseline counts; otherwise no writes."
+    },
+    {
+      "id": "NWS-QA-R-AUTH-DRAFT-RESUME-action",
+      "area": "AUTH",
+      "persona": "Guest",
+      "title": "AUTH DRAFT RESUME — action",
+      "steps": "As a guest, start a tanker request, select location, capacity and water type, proceed to login, authenticate a synthetic customer, then use Back and reload. Inspect and activate each action that is rendered for this persona using synthetic records.",
+      "uiAssertions": "The booking draft is preserved through authentication and navigation; no selected value is silently reset or replaced. Only supported role/status actions appear; successful action persists and forbidden action is absent or safely rejected without mutation.",
+      "apiDatabaseAssertions": "Inspect the existing route/API and persisted state. Use only isolated synthetic records for writes; verify no unauthorized mutation.",
+      "cleanup": "Delete only this case's tagged synthetic records and verify baseline counts; otherwise no writes."
+    },
+    {
+      "id": "NWS-QA-R-AUTH-DRAFT-RESUME-failure",
+      "area": "AUTH",
+      "persona": "Guest",
+      "title": "AUTH DRAFT RESUME — failure",
+      "steps": "As a guest, start a tanker request, select location, capacity and water type, proceed to login, authenticate a synthetic customer, then use Back and reload. Repeat the flow with its read request delayed, offline once, and returned as a recoverable server error.",
+      "uiAssertions": "The booking draft is preserved through authentication and navigation; no selected value is silently reset or replaced. A clear loading/error/retry state appears; no stale success, stuck button, or destructive duplicate request.",
+      "apiDatabaseAssertions": "Inspect the existing route/API and persisted state. Use only isolated synthetic records for writes; verify no unauthorized mutation.",
+      "cleanup": "Delete only this case's tagged synthetic records and verify baseline counts; otherwise no writes."
+    },
+    {
+      "id": "NWS-QA-R-AUTH-DRAFT-RESUME-state",
+      "area": "AUTH",
+      "persona": "Guest",
+      "title": "AUTH DRAFT RESUME — state",
+      "steps": "As a guest, start a tanker request, select location, capacity and water type, proceed to login, authenticate a synthetic customer, then use Back and reload. Repeat after reload and after switching persona in a clean session.",
+      "uiAssertions": "The booking draft is preserved through authentication and navigation; no selected value is silently reset or replaced. Only intended state persists; no cross-user draft/data leakage and no stale role navigation.",
+      "apiDatabaseAssertions": "Inspect the existing route/API and persisted state. Use only isolated synthetic records for writes; verify no unauthorized mutation.",
+      "cleanup": "Delete only this case's tagged synthetic records and verify baseline counts; otherwise no writes."
+    },
+    {
+      "id": "NWS-QA-R-AUTH-DRAFT-RESUME-accessibility",
+      "area": "AUTH",
+      "persona": "Guest",
+      "title": "AUTH DRAFT RESUME — accessibility",
+      "steps": "As a guest, start a tanker request, select location, capacity and water type, proceed to login, authenticate a synthetic customer, then use Back and reload. Operate with keyboard and touch; inspect accessible names, focus, text wrapping and page width.",
+      "uiAssertions": "The booking draft is preserved through authentication and navigation; no selected value is silently reset or replaced. All actions remain named, keyboard reachable, adequately sized, and free from horizontal overflow.",
+      "apiDatabaseAssertions": "Inspect the existing route/API and persisted state. Use only isolated synthetic records for writes; verify no unauthorized mutation.",
+      "cleanup": "Delete only this case's tagged synthetic records and verify baseline counts; otherwise no writes."
+    },
+    {
+      "id": "NWS-QA-R-AUTH-ROLE-ROUTE-back",
+      "area": "AUTH",
+      "persona": "Guest",
+      "title": "AUTH ROLE ROUTE — back",
+      "steps": "Open customer, supplier, and admin deep links directly, then use browser Back after each safe login redirect. Use browser/device Back after the named flow.",
+      "uiAssertions": "Each route enforces the current role and returns to the correct role workspace without exposing protected data or customer tabs to other roles. Return to the correct parent route and retain relevant list/booking state.",
+      "apiDatabaseAssertions": "Inspect the existing route/API and persisted state. Use only isolated synthetic records for writes; verify no unauthorized mutation.",
+      "cleanup": "Delete only this case's tagged synthetic records and verify baseline counts; otherwise no writes."
+    },
+    {
+      "id": "NWS-QA-R-AUTH-ROLE-ROUTE-forward",
+      "area": "AUTH",
+      "persona": "Guest",
+      "title": "AUTH ROLE ROUTE — forward",
+      "steps": "Open customer, supplier, and admin deep links directly, then use browser Back after each safe login redirect. Use Forward after Back, then reload the resulting route.",
+      "uiAssertions": "Each route enforces the current role and returns to the correct role workspace without exposing protected data or customer tabs to other roles. URL and visible page agree; no unrelated customer route, blank page, or lost authorized state.",
+      "apiDatabaseAssertions": "Inspect the existing route/API and persisted state. Use only isolated synthetic records for writes; verify no unauthorized mutation.",
+      "cleanup": "Delete only this case's tagged synthetic records and verify baseline counts; otherwise no writes."
+    },
+    {
+      "id": "NWS-QA-R-AUTH-ROLE-ROUTE-direct",
+      "area": "AUTH",
+      "persona": "Guest",
+      "title": "AUTH ROLE ROUTE — direct",
+      "steps": "Open customer, supplier, and admin deep links directly, then use browser Back after each safe login redirect. Open the route directly in a fresh context and wait for auth restoration.",
+      "uiAssertions": "Each route enforces the current role and returns to the correct role workspace without exposing protected data or customer tabs to other roles. Role guard and safe fallback are correct; no protected data flashes.",
+      "apiDatabaseAssertions": "Inspect the existing route/API and persisted state. Use only isolated synthetic records for writes; verify no unauthorized mutation.",
+      "cleanup": "Delete only this case's tagged synthetic records and verify baseline counts; otherwise no writes."
+    },
+    {
+      "id": "NWS-QA-R-AUTH-ROLE-ROUTE-action",
+      "area": "AUTH",
+      "persona": "Guest",
+      "title": "AUTH ROLE ROUTE — action",
+      "steps": "Open customer, supplier, and admin deep links directly, then use browser Back after each safe login redirect. Inspect and activate each action that is rendered for this persona using synthetic records.",
+      "uiAssertions": "Each route enforces the current role and returns to the correct role workspace without exposing protected data or customer tabs to other roles. Only supported role/status actions appear; successful action persists and forbidden action is absent or safely rejected without mutation.",
+      "apiDatabaseAssertions": "Inspect the existing route/API and persisted state. Use only isolated synthetic records for writes; verify no unauthorized mutation.",
+      "cleanup": "Delete only this case's tagged synthetic records and verify baseline counts; otherwise no writes."
+    },
+    {
+      "id": "NWS-QA-R-AUTH-ROLE-ROUTE-failure",
+      "area": "AUTH",
+      "persona": "Guest",
+      "title": "AUTH ROLE ROUTE — failure",
+      "steps": "Open customer, supplier, and admin deep links directly, then use browser Back after each safe login redirect. Repeat the flow with its read request delayed, offline once, and returned as a recoverable server error.",
+      "uiAssertions": "Each route enforces the current role and returns to the correct role workspace without exposing protected data or customer tabs to other roles. A clear loading/error/retry state appears; no stale success, stuck button, or destructive duplicate request.",
+      "apiDatabaseAssertions": "Inspect the existing route/API and persisted state. Use only isolated synthetic records for writes; verify no unauthorized mutation.",
+      "cleanup": "Delete only this case's tagged synthetic records and verify baseline counts; otherwise no writes."
+    },
+    {
+      "id": "NWS-QA-R-AUTH-ROLE-ROUTE-state",
+      "area": "AUTH",
+      "persona": "Guest",
+      "title": "AUTH ROLE ROUTE — state",
+      "steps": "Open customer, supplier, and admin deep links directly, then use browser Back after each safe login redirect. Repeat after reload and after switching persona in a clean session.",
+      "uiAssertions": "Each route enforces the current role and returns to the correct role workspace without exposing protected data or customer tabs to other roles. Only intended state persists; no cross-user draft/data leakage and no stale role navigation.",
+      "apiDatabaseAssertions": "Inspect the existing route/API and persisted state. Use only isolated synthetic records for writes; verify no unauthorized mutation.",
+      "cleanup": "Delete only this case's tagged synthetic records and verify baseline counts; otherwise no writes."
+    },
+    {
+      "id": "NWS-QA-R-AUTH-ROLE-ROUTE-accessibility",
+      "area": "AUTH",
+      "persona": "Guest",
+      "title": "AUTH ROLE ROUTE — accessibility",
+      "steps": "Open customer, supplier, and admin deep links directly, then use browser Back after each safe login redirect. Operate with keyboard and touch; inspect accessible names, focus, text wrapping and page width.",
+      "uiAssertions": "Each route enforces the current role and returns to the correct role workspace without exposing protected data or customer tabs to other roles. All actions remain named, keyboard reachable, adequately sized, and free from horizontal overflow.",
+      "apiDatabaseAssertions": "Inspect the existing route/API and persisted state. Use only isolated synthetic records for writes; verify no unauthorized mutation.",
+      "cleanup": "Delete only this case's tagged synthetic records and verify baseline counts; otherwise no writes."
+    },
+    {
+      "id": "NWS-QA-R-ADMIN-ACTION-GUARD-back",
+      "area": "ADMIN",
+      "persona": "Admin",
+      "title": "ADMIN ACTION GUARD — back",
+      "steps": "Open an order detail from Admin Operations and inspect every available action; attempt only actions displayed by the UI. Use browser/device Back after the named flow.",
+      "uiAssertions": "No customer-only cancellation, payment-method, or review control is shown to Admin. Existing admin delivery override remains available only in its supported list/action flow. Return to the correct parent route and retain relevant list/booking state.",
+      "apiDatabaseAssertions": "Inspect the existing route/API and persisted state. Use only isolated synthetic records for writes; verify no unauthorized mutation.",
+      "cleanup": "Delete only this case's tagged synthetic records and verify baseline counts; otherwise no writes."
+    },
+    {
+      "id": "NWS-QA-R-ADMIN-ACTION-GUARD-forward",
+      "area": "ADMIN",
+      "persona": "Admin",
+      "title": "ADMIN ACTION GUARD — forward",
+      "steps": "Open an order detail from Admin Operations and inspect every available action; attempt only actions displayed by the UI. Use Forward after Back, then reload the resulting route.",
+      "uiAssertions": "No customer-only cancellation, payment-method, or review control is shown to Admin. Existing admin delivery override remains available only in its supported list/action flow. URL and visible page agree; no unrelated customer route, blank page, or lost authorized state.",
+      "apiDatabaseAssertions": "Inspect the existing route/API and persisted state. Use only isolated synthetic records for writes; verify no unauthorized mutation.",
+      "cleanup": "Delete only this case's tagged synthetic records and verify baseline counts; otherwise no writes."
+    },
+    {
+      "id": "NWS-QA-R-ADMIN-ACTION-GUARD-direct",
+      "area": "ADMIN",
+      "persona": "Admin",
+      "title": "ADMIN ACTION GUARD — direct",
+      "steps": "Open an order detail from Admin Operations and inspect every available action; attempt only actions displayed by the UI. Open the route directly in a fresh context and wait for auth restoration.",
+      "uiAssertions": "No customer-only cancellation, payment-method, or review control is shown to Admin. Existing admin delivery override remains available only in its supported list/action flow. Role guard and safe fallback are correct; no protected data flashes.",
+      "apiDatabaseAssertions": "Inspect the existing route/API and persisted state. Use only isolated synthetic records for writes; verify no unauthorized mutation.",
+      "cleanup": "Delete only this case's tagged synthetic records and verify baseline counts; otherwise no writes."
+    },
+    {
+      "id": "NWS-QA-R-ADMIN-ACTION-GUARD-action",
+      "area": "ADMIN",
+      "persona": "Admin",
+      "title": "ADMIN ACTION GUARD — action",
+      "steps": "Open an order detail from Admin Operations and inspect every available action; attempt only actions displayed by the UI. Inspect and activate each action that is rendered for this persona using synthetic records.",
+      "uiAssertions": "No customer-only cancellation, payment-method, or review control is shown to Admin. Existing admin delivery override remains available only in its supported list/action flow. Only supported role/status actions appear; successful action persists and forbidden action is absent or safely rejected without mutation.",
+      "apiDatabaseAssertions": "Inspect the existing route/API and persisted state. Use only isolated synthetic records for writes; verify no unauthorized mutation.",
+      "cleanup": "Delete only this case's tagged synthetic records and verify baseline counts; otherwise no writes."
+    },
+    {
+      "id": "NWS-QA-R-ADMIN-ACTION-GUARD-failure",
+      "area": "ADMIN",
+      "persona": "Admin",
+      "title": "ADMIN ACTION GUARD — failure",
+      "steps": "Open an order detail from Admin Operations and inspect every available action; attempt only actions displayed by the UI. Repeat the flow with its read request delayed, offline once, and returned as a recoverable server error.",
+      "uiAssertions": "No customer-only cancellation, payment-method, or review control is shown to Admin. Existing admin delivery override remains available only in its supported list/action flow. A clear loading/error/retry state appears; no stale success, stuck button, or destructive duplicate request.",
+      "apiDatabaseAssertions": "Inspect the existing route/API and persisted state. Use only isolated synthetic records for writes; verify no unauthorized mutation.",
+      "cleanup": "Delete only this case's tagged synthetic records and verify baseline counts; otherwise no writes."
+    },
+    {
+      "id": "NWS-QA-R-ADMIN-ACTION-GUARD-state",
+      "area": "ADMIN",
+      "persona": "Admin",
+      "title": "ADMIN ACTION GUARD — state",
+      "steps": "Open an order detail from Admin Operations and inspect every available action; attempt only actions displayed by the UI. Repeat after reload and after switching persona in a clean session.",
+      "uiAssertions": "No customer-only cancellation, payment-method, or review control is shown to Admin. Existing admin delivery override remains available only in its supported list/action flow. Only intended state persists; no cross-user draft/data leakage and no stale role navigation.",
+      "apiDatabaseAssertions": "Inspect the existing route/API and persisted state. Use only isolated synthetic records for writes; verify no unauthorized mutation.",
+      "cleanup": "Delete only this case's tagged synthetic records and verify baseline counts; otherwise no writes."
+    },
+    {
+      "id": "NWS-QA-R-ADMIN-ACTION-GUARD-accessibility",
+      "area": "ADMIN",
+      "persona": "Admin",
+      "title": "ADMIN ACTION GUARD — accessibility",
+      "steps": "Open an order detail from Admin Operations and inspect every available action; attempt only actions displayed by the UI. Operate with keyboard and touch; inspect accessible names, focus, text wrapping and page width.",
+      "uiAssertions": "No customer-only cancellation, payment-method, or review control is shown to Admin. Existing admin delivery override remains available only in its supported list/action flow. All actions remain named, keyboard reachable, adequately sized, and free from horizontal overflow.",
+      "apiDatabaseAssertions": "Inspect the existing route/API and persisted state. Use only isolated synthetic records for writes; verify no unauthorized mutation.",
+      "cleanup": "Delete only this case's tagged synthetic records and verify baseline counts; otherwise no writes."
+    },
+    {
+      "id": "NWS-QA-R-ADMIN-PREMIUM-TERM-back",
+      "area": "ADMIN",
+      "persona": "Admin",
+      "title": "ADMIN PREMIUM TERM — back",
+      "steps": "On Admin Customers, set a synthetic customer to Standard, 7-day, then 30-day payment terms; reload and inspect a new eligible order. Use browser/device Back after the named flow.",
+      "uiAssertions": "The selected value persists through the admin API and is snapshotted only according to existing order rules. UI describes days as business payment terms, not a paid subscription. Return to the correct parent route and retain relevant list/booking state.",
+      "apiDatabaseAssertions": "Inspect the existing route/API and persisted state. Use only isolated synthetic records for writes; verify no unauthorized mutation.",
+      "cleanup": "Delete only this case's tagged synthetic records and verify baseline counts; otherwise no writes."
+    },
+    {
+      "id": "NWS-QA-R-ADMIN-PREMIUM-TERM-forward",
+      "area": "ADMIN",
+      "persona": "Admin",
+      "title": "ADMIN PREMIUM TERM — forward",
+      "steps": "On Admin Customers, set a synthetic customer to Standard, 7-day, then 30-day payment terms; reload and inspect a new eligible order. Use Forward after Back, then reload the resulting route.",
+      "uiAssertions": "The selected value persists through the admin API and is snapshotted only according to existing order rules. UI describes days as business payment terms, not a paid subscription. URL and visible page agree; no unrelated customer route, blank page, or lost authorized state.",
+      "apiDatabaseAssertions": "Inspect the existing route/API and persisted state. Use only isolated synthetic records for writes; verify no unauthorized mutation.",
+      "cleanup": "Delete only this case's tagged synthetic records and verify baseline counts; otherwise no writes."
+    },
+    {
+      "id": "NWS-QA-R-ADMIN-PREMIUM-TERM-direct",
+      "area": "ADMIN",
+      "persona": "Admin",
+      "title": "ADMIN PREMIUM TERM — direct",
+      "steps": "On Admin Customers, set a synthetic customer to Standard, 7-day, then 30-day payment terms; reload and inspect a new eligible order. Open the route directly in a fresh context and wait for auth restoration.",
+      "uiAssertions": "The selected value persists through the admin API and is snapshotted only according to existing order rules. UI describes days as business payment terms, not a paid subscription. Role guard and safe fallback are correct; no protected data flashes.",
+      "apiDatabaseAssertions": "Inspect the existing route/API and persisted state. Use only isolated synthetic records for writes; verify no unauthorized mutation.",
+      "cleanup": "Delete only this case's tagged synthetic records and verify baseline counts; otherwise no writes."
+    },
+    {
+      "id": "NWS-QA-R-ADMIN-PREMIUM-TERM-action",
+      "area": "ADMIN",
+      "persona": "Admin",
+      "title": "ADMIN PREMIUM TERM — action",
+      "steps": "On Admin Customers, set a synthetic customer to Standard, 7-day, then 30-day payment terms; reload and inspect a new eligible order. Inspect and activate each action that is rendered for this persona using synthetic records.",
+      "uiAssertions": "The selected value persists through the admin API and is snapshotted only according to existing order rules. UI describes days as business payment terms, not a paid subscription. Only supported role/status actions appear; successful action persists and forbidden action is absent or safely rejected without mutation.",
+      "apiDatabaseAssertions": "Inspect the existing route/API and persisted state. Use only isolated synthetic records for writes; verify no unauthorized mutation.",
+      "cleanup": "Delete only this case's tagged synthetic records and verify baseline counts; otherwise no writes."
+    },
+    {
+      "id": "NWS-QA-R-ADMIN-PREMIUM-TERM-failure",
+      "area": "ADMIN",
+      "persona": "Admin",
+      "title": "ADMIN PREMIUM TERM — failure",
+      "steps": "On Admin Customers, set a synthetic customer to Standard, 7-day, then 30-day payment terms; reload and inspect a new eligible order. Repeat the flow with its read request delayed, offline once, and returned as a recoverable server error.",
+      "uiAssertions": "The selected value persists through the admin API and is snapshotted only according to existing order rules. UI describes days as business payment terms, not a paid subscription. A clear loading/error/retry state appears; no stale success, stuck button, or destructive duplicate request.",
+      "apiDatabaseAssertions": "Inspect the existing route/API and persisted state. Use only isolated synthetic records for writes; verify no unauthorized mutation.",
+      "cleanup": "Delete only this case's tagged synthetic records and verify baseline counts; otherwise no writes."
+    },
+    {
+      "id": "NWS-QA-R-ADMIN-PREMIUM-TERM-state",
+      "area": "ADMIN",
+      "persona": "Admin",
+      "title": "ADMIN PREMIUM TERM — state",
+      "steps": "On Admin Customers, set a synthetic customer to Standard, 7-day, then 30-day payment terms; reload and inspect a new eligible order. Repeat after reload and after switching persona in a clean session.",
+      "uiAssertions": "The selected value persists through the admin API and is snapshotted only according to existing order rules. UI describes days as business payment terms, not a paid subscription. Only intended state persists; no cross-user draft/data leakage and no stale role navigation.",
+      "apiDatabaseAssertions": "Inspect the existing route/API and persisted state. Use only isolated synthetic records for writes; verify no unauthorized mutation.",
+      "cleanup": "Delete only this case's tagged synthetic records and verify baseline counts; otherwise no writes."
+    },
+    {
+      "id": "NWS-QA-R-ADMIN-PREMIUM-TERM-accessibility",
+      "area": "ADMIN",
+      "persona": "Admin",
+      "title": "ADMIN PREMIUM TERM — accessibility",
+      "steps": "On Admin Customers, set a synthetic customer to Standard, 7-day, then 30-day payment terms; reload and inspect a new eligible order. Operate with keyboard and touch; inspect accessible names, focus, text wrapping and page width.",
+      "uiAssertions": "The selected value persists through the admin API and is snapshotted only according to existing order rules. UI describes days as business payment terms, not a paid subscription. All actions remain named, keyboard reachable, adequately sized, and free from horizontal overflow.",
+      "apiDatabaseAssertions": "Inspect the existing route/API and persisted state. Use only isolated synthetic records for writes; verify no unauthorized mutation.",
+      "cleanup": "Delete only this case's tagged synthetic records and verify baseline counts; otherwise no writes."
+    },
+    {
+      "id": "NWS-QA-R-ADMIN-CUSTOMER-PAGING-back",
+      "area": "ADMIN",
+      "persona": "Admin",
+      "title": "ADMIN CUSTOMER PAGING — back",
+      "steps": "On Admin Customers, search/filter customers, page forward/back, reload, then update a customer term on a non-first page. Use browser/device Back after the named flow.",
+      "uiAssertions": "Only one API page of records is rendered at a time; counts, search/filter semantics, selected page, and mutation target remain correct. Return to the correct parent route and retain relevant list/booking state.",
+      "apiDatabaseAssertions": "Inspect the existing route/API and persisted state. Use only isolated synthetic records for writes; verify no unauthorized mutation.",
+      "cleanup": "Delete only this case's tagged synthetic records and verify baseline counts; otherwise no writes."
+    },
+    {
+      "id": "NWS-QA-R-ADMIN-CUSTOMER-PAGING-forward",
+      "area": "ADMIN",
+      "persona": "Admin",
+      "title": "ADMIN CUSTOMER PAGING — forward",
+      "steps": "On Admin Customers, search/filter customers, page forward/back, reload, then update a customer term on a non-first page. Use Forward after Back, then reload the resulting route.",
+      "uiAssertions": "Only one API page of records is rendered at a time; counts, search/filter semantics, selected page, and mutation target remain correct. URL and visible page agree; no unrelated customer route, blank page, or lost authorized state.",
+      "apiDatabaseAssertions": "Inspect the existing route/API and persisted state. Use only isolated synthetic records for writes; verify no unauthorized mutation.",
+      "cleanup": "Delete only this case's tagged synthetic records and verify baseline counts; otherwise no writes."
+    },
+    {
+      "id": "NWS-QA-R-ADMIN-CUSTOMER-PAGING-direct",
+      "area": "ADMIN",
+      "persona": "Admin",
+      "title": "ADMIN CUSTOMER PAGING — direct",
+      "steps": "On Admin Customers, search/filter customers, page forward/back, reload, then update a customer term on a non-first page. Open the route directly in a fresh context and wait for auth restoration.",
+      "uiAssertions": "Only one API page of records is rendered at a time; counts, search/filter semantics, selected page, and mutation target remain correct. Role guard and safe fallback are correct; no protected data flashes.",
+      "apiDatabaseAssertions": "Inspect the existing route/API and persisted state. Use only isolated synthetic records for writes; verify no unauthorized mutation.",
+      "cleanup": "Delete only this case's tagged synthetic records and verify baseline counts; otherwise no writes."
+    },
+    {
+      "id": "NWS-QA-R-ADMIN-CUSTOMER-PAGING-action",
+      "area": "ADMIN",
+      "persona": "Admin",
+      "title": "ADMIN CUSTOMER PAGING — action",
+      "steps": "On Admin Customers, search/filter customers, page forward/back, reload, then update a customer term on a non-first page. Inspect and activate each action that is rendered for this persona using synthetic records.",
+      "uiAssertions": "Only one API page of records is rendered at a time; counts, search/filter semantics, selected page, and mutation target remain correct. Only supported role/status actions appear; successful action persists and forbidden action is absent or safely rejected without mutation.",
+      "apiDatabaseAssertions": "Inspect the existing route/API and persisted state. Use only isolated synthetic records for writes; verify no unauthorized mutation.",
+      "cleanup": "Delete only this case's tagged synthetic records and verify baseline counts; otherwise no writes."
+    },
+    {
+      "id": "NWS-QA-R-ADMIN-CUSTOMER-PAGING-failure",
+      "area": "ADMIN",
+      "persona": "Admin",
+      "title": "ADMIN CUSTOMER PAGING — failure",
+      "steps": "On Admin Customers, search/filter customers, page forward/back, reload, then update a customer term on a non-first page. Repeat the flow with its read request delayed, offline once, and returned as a recoverable server error.",
+      "uiAssertions": "Only one API page of records is rendered at a time; counts, search/filter semantics, selected page, and mutation target remain correct. A clear loading/error/retry state appears; no stale success, stuck button, or destructive duplicate request.",
+      "apiDatabaseAssertions": "Inspect the existing route/API and persisted state. Use only isolated synthetic records for writes; verify no unauthorized mutation.",
+      "cleanup": "Delete only this case's tagged synthetic records and verify baseline counts; otherwise no writes."
+    },
+    {
+      "id": "NWS-QA-R-ADMIN-CUSTOMER-PAGING-state",
+      "area": "ADMIN",
+      "persona": "Admin",
+      "title": "ADMIN CUSTOMER PAGING — state",
+      "steps": "On Admin Customers, search/filter customers, page forward/back, reload, then update a customer term on a non-first page. Repeat after reload and after switching persona in a clean session.",
+      "uiAssertions": "Only one API page of records is rendered at a time; counts, search/filter semantics, selected page, and mutation target remain correct. Only intended state persists; no cross-user draft/data leakage and no stale role navigation.",
+      "apiDatabaseAssertions": "Inspect the existing route/API and persisted state. Use only isolated synthetic records for writes; verify no unauthorized mutation.",
+      "cleanup": "Delete only this case's tagged synthetic records and verify baseline counts; otherwise no writes."
+    },
+    {
+      "id": "NWS-QA-R-ADMIN-CUSTOMER-PAGING-accessibility",
+      "area": "ADMIN",
+      "persona": "Admin",
+      "title": "ADMIN CUSTOMER PAGING — accessibility",
+      "steps": "On Admin Customers, search/filter customers, page forward/back, reload, then update a customer term on a non-first page. Operate with keyboard and touch; inspect accessible names, focus, text wrapping and page width.",
+      "uiAssertions": "Only one API page of records is rendered at a time; counts, search/filter semantics, selected page, and mutation target remain correct. All actions remain named, keyboard reachable, adequately sized, and free from horizontal overflow.",
+      "apiDatabaseAssertions": "Inspect the existing route/API and persisted state. Use only isolated synthetic records for writes; verify no unauthorized mutation.",
+      "cleanup": "Delete only this case's tagged synthetic records and verify baseline counts; otherwise no writes."
+    },
+    {
+      "id": "NWS-QA-R-ADMIN-ORDER-PAGING-back",
+      "area": "ADMIN",
+      "persona": "Admin",
+      "title": "ADMIN ORDER PAGING — back",
+      "steps": "On Admin Orders, page through the unfiltered list, apply each existing status filter, then inspect and return from a detail. Use browser/device Back after the named flow.",
+      "uiAssertions": "The page makes a bounded paginated request, count and controls match API metadata, and return preserves the chosen filter/page. Return to the correct parent route and retain relevant list/booking state.",
+      "apiDatabaseAssertions": "Inspect the existing route/API and persisted state. Use only isolated synthetic records for writes; verify no unauthorized mutation.",
+      "cleanup": "Delete only this case's tagged synthetic records and verify baseline counts; otherwise no writes."
+    },
+    {
+      "id": "NWS-QA-R-ADMIN-ORDER-PAGING-forward",
+      "area": "ADMIN",
+      "persona": "Admin",
+      "title": "ADMIN ORDER PAGING — forward",
+      "steps": "On Admin Orders, page through the unfiltered list, apply each existing status filter, then inspect and return from a detail. Use Forward after Back, then reload the resulting route.",
+      "uiAssertions": "The page makes a bounded paginated request, count and controls match API metadata, and return preserves the chosen filter/page. URL and visible page agree; no unrelated customer route, blank page, or lost authorized state.",
+      "apiDatabaseAssertions": "Inspect the existing route/API and persisted state. Use only isolated synthetic records for writes; verify no unauthorized mutation.",
+      "cleanup": "Delete only this case's tagged synthetic records and verify baseline counts; otherwise no writes."
+    },
+    {
+      "id": "NWS-QA-R-ADMIN-ORDER-PAGING-direct",
+      "area": "ADMIN",
+      "persona": "Admin",
+      "title": "ADMIN ORDER PAGING — direct",
+      "steps": "On Admin Orders, page through the unfiltered list, apply each existing status filter, then inspect and return from a detail. Open the route directly in a fresh context and wait for auth restoration.",
+      "uiAssertions": "The page makes a bounded paginated request, count and controls match API metadata, and return preserves the chosen filter/page. Role guard and safe fallback are correct; no protected data flashes.",
+      "apiDatabaseAssertions": "Inspect the existing route/API and persisted state. Use only isolated synthetic records for writes; verify no unauthorized mutation.",
+      "cleanup": "Delete only this case's tagged synthetic records and verify baseline counts; otherwise no writes."
+    },
+    {
+      "id": "NWS-QA-R-ADMIN-ORDER-PAGING-action",
+      "area": "ADMIN",
+      "persona": "Admin",
+      "title": "ADMIN ORDER PAGING — action",
+      "steps": "On Admin Orders, page through the unfiltered list, apply each existing status filter, then inspect and return from a detail. Inspect and activate each action that is rendered for this persona using synthetic records.",
+      "uiAssertions": "The page makes a bounded paginated request, count and controls match API metadata, and return preserves the chosen filter/page. Only supported role/status actions appear; successful action persists and forbidden action is absent or safely rejected without mutation.",
+      "apiDatabaseAssertions": "Inspect the existing route/API and persisted state. Use only isolated synthetic records for writes; verify no unauthorized mutation.",
+      "cleanup": "Delete only this case's tagged synthetic records and verify baseline counts; otherwise no writes."
+    },
+    {
+      "id": "NWS-QA-R-ADMIN-ORDER-PAGING-failure",
+      "area": "ADMIN",
+      "persona": "Admin",
+      "title": "ADMIN ORDER PAGING — failure",
+      "steps": "On Admin Orders, page through the unfiltered list, apply each existing status filter, then inspect and return from a detail. Repeat the flow with its read request delayed, offline once, and returned as a recoverable server error.",
+      "uiAssertions": "The page makes a bounded paginated request, count and controls match API metadata, and return preserves the chosen filter/page. A clear loading/error/retry state appears; no stale success, stuck button, or destructive duplicate request.",
+      "apiDatabaseAssertions": "Inspect the existing route/API and persisted state. Use only isolated synthetic records for writes; verify no unauthorized mutation.",
+      "cleanup": "Delete only this case's tagged synthetic records and verify baseline counts; otherwise no writes."
+    },
+    {
+      "id": "NWS-QA-R-ADMIN-ORDER-PAGING-state",
+      "area": "ADMIN",
+      "persona": "Admin",
+      "title": "ADMIN ORDER PAGING — state",
+      "steps": "On Admin Orders, page through the unfiltered list, apply each existing status filter, then inspect and return from a detail. Repeat after reload and after switching persona in a clean session.",
+      "uiAssertions": "The page makes a bounded paginated request, count and controls match API metadata, and return preserves the chosen filter/page. Only intended state persists; no cross-user draft/data leakage and no stale role navigation.",
+      "apiDatabaseAssertions": "Inspect the existing route/API and persisted state. Use only isolated synthetic records for writes; verify no unauthorized mutation.",
+      "cleanup": "Delete only this case's tagged synthetic records and verify baseline counts; otherwise no writes."
+    },
+    {
+      "id": "NWS-QA-R-ADMIN-ORDER-PAGING-accessibility",
+      "area": "ADMIN",
+      "persona": "Admin",
+      "title": "ADMIN ORDER PAGING — accessibility",
+      "steps": "On Admin Orders, page through the unfiltered list, apply each existing status filter, then inspect and return from a detail. Operate with keyboard and touch; inspect accessible names, focus, text wrapping and page width.",
+      "uiAssertions": "The page makes a bounded paginated request, count and controls match API metadata, and return preserves the chosen filter/page. All actions remain named, keyboard reachable, adequately sized, and free from horizontal overflow.",
+      "apiDatabaseAssertions": "Inspect the existing route/API and persisted state. Use only isolated synthetic records for writes; verify no unauthorized mutation.",
+      "cleanup": "Delete only this case's tagged synthetic records and verify baseline counts; otherwise no writes."
+    },
+    {
+      "id": "NWS-QA-R-NOTIFICATION-STATE-back",
+      "area": "NOTIFICATION",
+      "persona": "Customer",
+      "title": "NOTIFICATION STATE — back",
+      "steps": "In Account, inspect notifications in browser permission states default, granted, denied, unsupported; inspect server push status with and without delivery credentials. Use browser/device Back after the named flow.",
+      "uiAssertions": "Copy distinguishes browser permission from server delivery setup and in-app notifications. It never implies that a paid plan enables push. Return to the correct parent route and retain relevant list/booking state.",
+      "apiDatabaseAssertions": "Inspect the existing route/API and persisted state. Use only isolated synthetic records for writes; verify no unauthorized mutation.",
+      "cleanup": "Delete only this case's tagged synthetic records and verify baseline counts; otherwise no writes."
+    },
+    {
+      "id": "NWS-QA-R-NOTIFICATION-STATE-forward",
+      "area": "NOTIFICATION",
+      "persona": "Customer",
+      "title": "NOTIFICATION STATE — forward",
+      "steps": "In Account, inspect notifications in browser permission states default, granted, denied, unsupported; inspect server push status with and without delivery credentials. Use Forward after Back, then reload the resulting route.",
+      "uiAssertions": "Copy distinguishes browser permission from server delivery setup and in-app notifications. It never implies that a paid plan enables push. URL and visible page agree; no unrelated customer route, blank page, or lost authorized state.",
+      "apiDatabaseAssertions": "Inspect the existing route/API and persisted state. Use only isolated synthetic records for writes; verify no unauthorized mutation.",
+      "cleanup": "Delete only this case's tagged synthetic records and verify baseline counts; otherwise no writes."
+    },
+    {
+      "id": "NWS-QA-R-NOTIFICATION-STATE-direct",
+      "area": "NOTIFICATION",
+      "persona": "Customer",
+      "title": "NOTIFICATION STATE — direct",
+      "steps": "In Account, inspect notifications in browser permission states default, granted, denied, unsupported; inspect server push status with and without delivery credentials. Open the route directly in a fresh context and wait for auth restoration.",
+      "uiAssertions": "Copy distinguishes browser permission from server delivery setup and in-app notifications. It never implies that a paid plan enables push. Role guard and safe fallback are correct; no protected data flashes.",
+      "apiDatabaseAssertions": "Inspect the existing route/API and persisted state. Use only isolated synthetic records for writes; verify no unauthorized mutation.",
+      "cleanup": "Delete only this case's tagged synthetic records and verify baseline counts; otherwise no writes."
+    },
+    {
+      "id": "NWS-QA-R-NOTIFICATION-STATE-action",
+      "area": "NOTIFICATION",
+      "persona": "Customer",
+      "title": "NOTIFICATION STATE — action",
+      "steps": "In Account, inspect notifications in browser permission states default, granted, denied, unsupported; inspect server push status with and without delivery credentials. Inspect and activate each action that is rendered for this persona using synthetic records.",
+      "uiAssertions": "Copy distinguishes browser permission from server delivery setup and in-app notifications. It never implies that a paid plan enables push. Only supported role/status actions appear; successful action persists and forbidden action is absent or safely rejected without mutation.",
+      "apiDatabaseAssertions": "Inspect the existing route/API and persisted state. Use only isolated synthetic records for writes; verify no unauthorized mutation.",
+      "cleanup": "Delete only this case's tagged synthetic records and verify baseline counts; otherwise no writes."
+    },
+    {
+      "id": "NWS-QA-R-NOTIFICATION-STATE-failure",
+      "area": "NOTIFICATION",
+      "persona": "Customer",
+      "title": "NOTIFICATION STATE — failure",
+      "steps": "In Account, inspect notifications in browser permission states default, granted, denied, unsupported; inspect server push status with and without delivery credentials. Repeat the flow with its read request delayed, offline once, and returned as a recoverable server error.",
+      "uiAssertions": "Copy distinguishes browser permission from server delivery setup and in-app notifications. It never implies that a paid plan enables push. A clear loading/error/retry state appears; no stale success, stuck button, or destructive duplicate request.",
+      "apiDatabaseAssertions": "Inspect the existing route/API and persisted state. Use only isolated synthetic records for writes; verify no unauthorized mutation.",
+      "cleanup": "Delete only this case's tagged synthetic records and verify baseline counts; otherwise no writes."
+    },
+    {
+      "id": "NWS-QA-R-NOTIFICATION-STATE-state",
+      "area": "NOTIFICATION",
+      "persona": "Customer",
+      "title": "NOTIFICATION STATE — state",
+      "steps": "In Account, inspect notifications in browser permission states default, granted, denied, unsupported; inspect server push status with and without delivery credentials. Repeat after reload and after switching persona in a clean session.",
+      "uiAssertions": "Copy distinguishes browser permission from server delivery setup and in-app notifications. It never implies that a paid plan enables push. Only intended state persists; no cross-user draft/data leakage and no stale role navigation.",
+      "apiDatabaseAssertions": "Inspect the existing route/API and persisted state. Use only isolated synthetic records for writes; verify no unauthorized mutation.",
+      "cleanup": "Delete only this case's tagged synthetic records and verify baseline counts; otherwise no writes."
+    },
+    {
+      "id": "NWS-QA-R-NOTIFICATION-STATE-accessibility",
+      "area": "NOTIFICATION",
+      "persona": "Customer",
+      "title": "NOTIFICATION STATE — accessibility",
+      "steps": "In Account, inspect notifications in browser permission states default, granted, denied, unsupported; inspect server push status with and without delivery credentials. Operate with keyboard and touch; inspect accessible names, focus, text wrapping and page width.",
+      "uiAssertions": "Copy distinguishes browser permission from server delivery setup and in-app notifications. It never implies that a paid plan enables push. All actions remain named, keyboard reachable, adequately sized, and free from horizontal overflow.",
+      "apiDatabaseAssertions": "Inspect the existing route/API and persisted state. Use only isolated synthetic records for writes; verify no unauthorized mutation.",
+      "cleanup": "Delete only this case's tagged synthetic records and verify baseline counts; otherwise no writes."
+    },
+    {
+      "id": "NWS-QA-R-LANGUAGE-EN-HI-back",
+      "area": "LANGUAGE",
+      "persona": "Customer",
+      "title": "LANGUAGE EN HI — back",
+      "steps": "Switch English to Hindi and back from Account; visit Home, booking, orders, details, auth, and shared navigation; reload each route. Use browser/device Back after the named flow.",
+      "uiAssertions": "Only English and simple Hindi are offered. The selected language persists, updates page language metadata, and translated controls/messages remain complete and usable across routes. Return to the correct parent route and retain relevant list/booking state.",
+      "apiDatabaseAssertions": "Inspect the existing route/API and persisted state. Use only isolated synthetic records for writes; verify no unauthorized mutation.",
+      "cleanup": "Delete only this case's tagged synthetic records and verify baseline counts; otherwise no writes."
+    },
+    {
+      "id": "NWS-QA-R-LANGUAGE-EN-HI-forward",
+      "area": "LANGUAGE",
+      "persona": "Customer",
+      "title": "LANGUAGE EN HI — forward",
+      "steps": "Switch English to Hindi and back from Account; visit Home, booking, orders, details, auth, and shared navigation; reload each route. Use Forward after Back, then reload the resulting route.",
+      "uiAssertions": "Only English and simple Hindi are offered. The selected language persists, updates page language metadata, and translated controls/messages remain complete and usable across routes. URL and visible page agree; no unrelated customer route, blank page, or lost authorized state.",
+      "apiDatabaseAssertions": "Inspect the existing route/API and persisted state. Use only isolated synthetic records for writes; verify no unauthorized mutation.",
+      "cleanup": "Delete only this case's tagged synthetic records and verify baseline counts; otherwise no writes."
+    },
+    {
+      "id": "NWS-QA-R-LANGUAGE-EN-HI-direct",
+      "area": "LANGUAGE",
+      "persona": "Customer",
+      "title": "LANGUAGE EN HI — direct",
+      "steps": "Switch English to Hindi and back from Account; visit Home, booking, orders, details, auth, and shared navigation; reload each route. Open the route directly in a fresh context and wait for auth restoration.",
+      "uiAssertions": "Only English and simple Hindi are offered. The selected language persists, updates page language metadata, and translated controls/messages remain complete and usable across routes. Role guard and safe fallback are correct; no protected data flashes.",
+      "apiDatabaseAssertions": "Inspect the existing route/API and persisted state. Use only isolated synthetic records for writes; verify no unauthorized mutation.",
+      "cleanup": "Delete only this case's tagged synthetic records and verify baseline counts; otherwise no writes."
+    },
+    {
+      "id": "NWS-QA-R-LANGUAGE-EN-HI-action",
+      "area": "LANGUAGE",
+      "persona": "Customer",
+      "title": "LANGUAGE EN HI — action",
+      "steps": "Switch English to Hindi and back from Account; visit Home, booking, orders, details, auth, and shared navigation; reload each route. Inspect and activate each action that is rendered for this persona using synthetic records.",
+      "uiAssertions": "Only English and simple Hindi are offered. The selected language persists, updates page language metadata, and translated controls/messages remain complete and usable across routes. Only supported role/status actions appear; successful action persists and forbidden action is absent or safely rejected without mutation.",
+      "apiDatabaseAssertions": "Inspect the existing route/API and persisted state. Use only isolated synthetic records for writes; verify no unauthorized mutation.",
+      "cleanup": "Delete only this case's tagged synthetic records and verify baseline counts; otherwise no writes."
+    },
+    {
+      "id": "NWS-QA-R-LANGUAGE-EN-HI-failure",
+      "area": "LANGUAGE",
+      "persona": "Customer",
+      "title": "LANGUAGE EN HI — failure",
+      "steps": "Switch English to Hindi and back from Account; visit Home, booking, orders, details, auth, and shared navigation; reload each route. Repeat the flow with its read request delayed, offline once, and returned as a recoverable server error.",
+      "uiAssertions": "Only English and simple Hindi are offered. The selected language persists, updates page language metadata, and translated controls/messages remain complete and usable across routes. A clear loading/error/retry state appears; no stale success, stuck button, or destructive duplicate request.",
+      "apiDatabaseAssertions": "Inspect the existing route/API and persisted state. Use only isolated synthetic records for writes; verify no unauthorized mutation.",
+      "cleanup": "Delete only this case's tagged synthetic records and verify baseline counts; otherwise no writes."
+    },
+    {
+      "id": "NWS-QA-R-LANGUAGE-EN-HI-state",
+      "area": "LANGUAGE",
+      "persona": "Customer",
+      "title": "LANGUAGE EN HI — state",
+      "steps": "Switch English to Hindi and back from Account; visit Home, booking, orders, details, auth, and shared navigation; reload each route. Repeat after reload and after switching persona in a clean session.",
+      "uiAssertions": "Only English and simple Hindi are offered. The selected language persists, updates page language metadata, and translated controls/messages remain complete and usable across routes. Only intended state persists; no cross-user draft/data leakage and no stale role navigation.",
+      "apiDatabaseAssertions": "Inspect the existing route/API and persisted state. Use only isolated synthetic records for writes; verify no unauthorized mutation.",
+      "cleanup": "Delete only this case's tagged synthetic records and verify baseline counts; otherwise no writes."
+    },
+    {
+      "id": "NWS-QA-R-LANGUAGE-EN-HI-accessibility",
+      "area": "LANGUAGE",
+      "persona": "Customer",
+      "title": "LANGUAGE EN HI — accessibility",
+      "steps": "Switch English to Hindi and back from Account; visit Home, booking, orders, details, auth, and shared navigation; reload each route. Operate with keyboard and touch; inspect accessible names, focus, text wrapping and page width.",
+      "uiAssertions": "Only English and simple Hindi are offered. The selected language persists, updates page language metadata, and translated controls/messages remain complete and usable across routes. All actions remain named, keyboard reachable, adequately sized, and free from horizontal overflow.",
+      "apiDatabaseAssertions": "Inspect the existing route/API and persisted state. Use only isolated synthetic records for writes; verify no unauthorized mutation.",
+      "cleanup": "Delete only this case's tagged synthetic records and verify baseline counts; otherwise no writes."
+    },
+    {
+      "id": "NWS-QA-R-GST-UI-REMOVAL-back",
+      "area": "GST",
+      "persona": "Customer",
+      "title": "GST UI REMOVAL — back",
+      "steps": "Inspect Customer and Supplier account, booking, order and payment screens for tax/GST fields or charges. Use browser/device Back after the named flow.",
+      "uiAssertions": "No unsupported GST entry, tax selector, or invented tax amount is presented; existing backend pricing totals remain accurate. Return to the correct parent route and retain relevant list/booking state.",
+      "apiDatabaseAssertions": "Inspect the existing route/API and persisted state. Use only isolated synthetic records for writes; verify no unauthorized mutation.",
+      "cleanup": "Delete only this case's tagged synthetic records and verify baseline counts; otherwise no writes."
+    },
+    {
+      "id": "NWS-QA-R-GST-UI-REMOVAL-forward",
+      "area": "GST",
+      "persona": "Customer",
+      "title": "GST UI REMOVAL — forward",
+      "steps": "Inspect Customer and Supplier account, booking, order and payment screens for tax/GST fields or charges. Use Forward after Back, then reload the resulting route.",
+      "uiAssertions": "No unsupported GST entry, tax selector, or invented tax amount is presented; existing backend pricing totals remain accurate. URL and visible page agree; no unrelated customer route, blank page, or lost authorized state.",
+      "apiDatabaseAssertions": "Inspect the existing route/API and persisted state. Use only isolated synthetic records for writes; verify no unauthorized mutation.",
+      "cleanup": "Delete only this case's tagged synthetic records and verify baseline counts; otherwise no writes."
+    },
+    {
+      "id": "NWS-QA-R-GST-UI-REMOVAL-direct",
+      "area": "GST",
+      "persona": "Customer",
+      "title": "GST UI REMOVAL — direct",
+      "steps": "Inspect Customer and Supplier account, booking, order and payment screens for tax/GST fields or charges. Open the route directly in a fresh context and wait for auth restoration.",
+      "uiAssertions": "No unsupported GST entry, tax selector, or invented tax amount is presented; existing backend pricing totals remain accurate. Role guard and safe fallback are correct; no protected data flashes.",
+      "apiDatabaseAssertions": "Inspect the existing route/API and persisted state. Use only isolated synthetic records for writes; verify no unauthorized mutation.",
+      "cleanup": "Delete only this case's tagged synthetic records and verify baseline counts; otherwise no writes."
+    },
+    {
+      "id": "NWS-QA-R-GST-UI-REMOVAL-action",
+      "area": "GST",
+      "persona": "Customer",
+      "title": "GST UI REMOVAL — action",
+      "steps": "Inspect Customer and Supplier account, booking, order and payment screens for tax/GST fields or charges. Inspect and activate each action that is rendered for this persona using synthetic records.",
+      "uiAssertions": "No unsupported GST entry, tax selector, or invented tax amount is presented; existing backend pricing totals remain accurate. Only supported role/status actions appear; successful action persists and forbidden action is absent or safely rejected without mutation.",
+      "apiDatabaseAssertions": "Inspect the existing route/API and persisted state. Use only isolated synthetic records for writes; verify no unauthorized mutation.",
+      "cleanup": "Delete only this case's tagged synthetic records and verify baseline counts; otherwise no writes."
+    },
+    {
+      "id": "NWS-QA-R-GST-UI-REMOVAL-failure",
+      "area": "GST",
+      "persona": "Customer",
+      "title": "GST UI REMOVAL — failure",
+      "steps": "Inspect Customer and Supplier account, booking, order and payment screens for tax/GST fields or charges. Repeat the flow with its read request delayed, offline once, and returned as a recoverable server error.",
+      "uiAssertions": "No unsupported GST entry, tax selector, or invented tax amount is presented; existing backend pricing totals remain accurate. A clear loading/error/retry state appears; no stale success, stuck button, or destructive duplicate request.",
+      "apiDatabaseAssertions": "Inspect the existing route/API and persisted state. Use only isolated synthetic records for writes; verify no unauthorized mutation.",
+      "cleanup": "Delete only this case's tagged synthetic records and verify baseline counts; otherwise no writes."
+    },
+    {
+      "id": "NWS-QA-R-GST-UI-REMOVAL-state",
+      "area": "GST",
+      "persona": "Customer",
+      "title": "GST UI REMOVAL — state",
+      "steps": "Inspect Customer and Supplier account, booking, order and payment screens for tax/GST fields or charges. Repeat after reload and after switching persona in a clean session.",
+      "uiAssertions": "No unsupported GST entry, tax selector, or invented tax amount is presented; existing backend pricing totals remain accurate. Only intended state persists; no cross-user draft/data leakage and no stale role navigation.",
+      "apiDatabaseAssertions": "Inspect the existing route/API and persisted state. Use only isolated synthetic records for writes; verify no unauthorized mutation.",
+      "cleanup": "Delete only this case's tagged synthetic records and verify baseline counts; otherwise no writes."
+    },
+    {
+      "id": "NWS-QA-R-GST-UI-REMOVAL-accessibility",
+      "area": "GST",
+      "persona": "Customer",
+      "title": "GST UI REMOVAL — accessibility",
+      "steps": "Inspect Customer and Supplier account, booking, order and payment screens for tax/GST fields or charges. Operate with keyboard and touch; inspect accessible names, focus, text wrapping and page width.",
+      "uiAssertions": "No unsupported GST entry, tax selector, or invented tax amount is presented; existing backend pricing totals remain accurate. All actions remain named, keyboard reachable, adequately sized, and free from horizontal overflow.",
+      "apiDatabaseAssertions": "Inspect the existing route/API and persisted state. Use only isolated synthetic records for writes; verify no unauthorized mutation.",
+      "cleanup": "Delete only this case's tagged synthetic records and verify baseline counts; otherwise no writes."
+    },
+    {
+      "id": "NWS-QA-R-UTF8-ALL-ROUTES-back",
+      "area": "UTF8",
+      "persona": "Guest",
+      "title": "UTF8 ALL ROUTES — back",
+      "steps": "Visit all current routes and inspect text, symbols, arrows, Hindi copy, browser console and HTML source rendering. Use browser/device Back after the named flow.",
+      "uiAssertions": "No mojibake/replacement characters appear; currency, punctuation and icons render correctly in the selected locale. Return to the correct parent route and retain relevant list/booking state.",
+      "apiDatabaseAssertions": "Inspect the existing route/API and persisted state. Use only isolated synthetic records for writes; verify no unauthorized mutation.",
+      "cleanup": "Delete only this case's tagged synthetic records and verify baseline counts; otherwise no writes."
+    },
+    {
+      "id": "NWS-QA-R-UTF8-ALL-ROUTES-forward",
+      "area": "UTF8",
+      "persona": "Guest",
+      "title": "UTF8 ALL ROUTES — forward",
+      "steps": "Visit all current routes and inspect text, symbols, arrows, Hindi copy, browser console and HTML source rendering. Use Forward after Back, then reload the resulting route.",
+      "uiAssertions": "No mojibake/replacement characters appear; currency, punctuation and icons render correctly in the selected locale. URL and visible page agree; no unrelated customer route, blank page, or lost authorized state.",
+      "apiDatabaseAssertions": "Inspect the existing route/API and persisted state. Use only isolated synthetic records for writes; verify no unauthorized mutation.",
+      "cleanup": "Delete only this case's tagged synthetic records and verify baseline counts; otherwise no writes."
+    },
+    {
+      "id": "NWS-QA-R-UTF8-ALL-ROUTES-direct",
+      "area": "UTF8",
+      "persona": "Guest",
+      "title": "UTF8 ALL ROUTES — direct",
+      "steps": "Visit all current routes and inspect text, symbols, arrows, Hindi copy, browser console and HTML source rendering. Open the route directly in a fresh context and wait for auth restoration.",
+      "uiAssertions": "No mojibake/replacement characters appear; currency, punctuation and icons render correctly in the selected locale. Role guard and safe fallback are correct; no protected data flashes.",
+      "apiDatabaseAssertions": "Inspect the existing route/API and persisted state. Use only isolated synthetic records for writes; verify no unauthorized mutation.",
+      "cleanup": "Delete only this case's tagged synthetic records and verify baseline counts; otherwise no writes."
+    },
+    {
+      "id": "NWS-QA-R-UTF8-ALL-ROUTES-action",
+      "area": "UTF8",
+      "persona": "Guest",
+      "title": "UTF8 ALL ROUTES — action",
+      "steps": "Visit all current routes and inspect text, symbols, arrows, Hindi copy, browser console and HTML source rendering. Inspect and activate each action that is rendered for this persona using synthetic records.",
+      "uiAssertions": "No mojibake/replacement characters appear; currency, punctuation and icons render correctly in the selected locale. Only supported role/status actions appear; successful action persists and forbidden action is absent or safely rejected without mutation.",
+      "apiDatabaseAssertions": "Inspect the existing route/API and persisted state. Use only isolated synthetic records for writes; verify no unauthorized mutation.",
+      "cleanup": "Delete only this case's tagged synthetic records and verify baseline counts; otherwise no writes."
+    },
+    {
+      "id": "NWS-QA-R-UTF8-ALL-ROUTES-failure",
+      "area": "UTF8",
+      "persona": "Guest",
+      "title": "UTF8 ALL ROUTES — failure",
+      "steps": "Visit all current routes and inspect text, symbols, arrows, Hindi copy, browser console and HTML source rendering. Repeat the flow with its read request delayed, offline once, and returned as a recoverable server error.",
+      "uiAssertions": "No mojibake/replacement characters appear; currency, punctuation and icons render correctly in the selected locale. A clear loading/error/retry state appears; no stale success, stuck button, or destructive duplicate request.",
+      "apiDatabaseAssertions": "Inspect the existing route/API and persisted state. Use only isolated synthetic records for writes; verify no unauthorized mutation.",
+      "cleanup": "Delete only this case's tagged synthetic records and verify baseline counts; otherwise no writes."
+    },
+    {
+      "id": "NWS-QA-R-UTF8-ALL-ROUTES-state",
+      "area": "UTF8",
+      "persona": "Guest",
+      "title": "UTF8 ALL ROUTES — state",
+      "steps": "Visit all current routes and inspect text, symbols, arrows, Hindi copy, browser console and HTML source rendering. Repeat after reload and after switching persona in a clean session.",
+      "uiAssertions": "No mojibake/replacement characters appear; currency, punctuation and icons render correctly in the selected locale. Only intended state persists; no cross-user draft/data leakage and no stale role navigation.",
+      "apiDatabaseAssertions": "Inspect the existing route/API and persisted state. Use only isolated synthetic records for writes; verify no unauthorized mutation.",
+      "cleanup": "Delete only this case's tagged synthetic records and verify baseline counts; otherwise no writes."
+    },
+    {
+      "id": "NWS-QA-R-UTF8-ALL-ROUTES-accessibility",
+      "area": "UTF8",
+      "persona": "Guest",
+      "title": "UTF8 ALL ROUTES — accessibility",
+      "steps": "Visit all current routes and inspect text, symbols, arrows, Hindi copy, browser console and HTML source rendering. Operate with keyboard and touch; inspect accessible names, focus, text wrapping and page width.",
+      "uiAssertions": "No mojibake/replacement characters appear; currency, punctuation and icons render correctly in the selected locale. All actions remain named, keyboard reachable, adequately sized, and free from horizontal overflow.",
+      "apiDatabaseAssertions": "Inspect the existing route/API and persisted state. Use only isolated synthetic records for writes; verify no unauthorized mutation.",
+      "cleanup": "Delete only this case's tagged synthetic records and verify baseline counts; otherwise no writes."
+    },
+    {
+      "id": "NWS-QA-R-LIST-BOUNDED-back",
+      "area": "LIST",
+      "persona": "Admin",
+      "title": "LIST BOUNDED — back",
+      "steps": "Inspect Customers, Suppliers, Tankers, Orders, Analytics, Reviews/Notifications where present; monitor list API query parameters and loaded records. Use browser/device Back after the named flow.",
+      "uiAssertions": "Large record lists use existing server pagination or a bounded supported query. No UI fetches and renders an unbounded table when backend pagination is available. Return to the correct parent route and retain relevant list/booking state.",
+      "apiDatabaseAssertions": "Inspect the existing route/API and persisted state. Use only isolated synthetic records for writes; verify no unauthorized mutation.",
+      "cleanup": "Delete only this case's tagged synthetic records and verify baseline counts; otherwise no writes."
+    },
+    {
+      "id": "NWS-QA-R-LIST-BOUNDED-forward",
+      "area": "LIST",
+      "persona": "Admin",
+      "title": "LIST BOUNDED — forward",
+      "steps": "Inspect Customers, Suppliers, Tankers, Orders, Analytics, Reviews/Notifications where present; monitor list API query parameters and loaded records. Use Forward after Back, then reload the resulting route.",
+      "uiAssertions": "Large record lists use existing server pagination or a bounded supported query. No UI fetches and renders an unbounded table when backend pagination is available. URL and visible page agree; no unrelated customer route, blank page, or lost authorized state.",
+      "apiDatabaseAssertions": "Inspect the existing route/API and persisted state. Use only isolated synthetic records for writes; verify no unauthorized mutation.",
+      "cleanup": "Delete only this case's tagged synthetic records and verify baseline counts; otherwise no writes."
+    },
+    {
+      "id": "NWS-QA-R-LIST-BOUNDED-direct",
+      "area": "LIST",
+      "persona": "Admin",
+      "title": "LIST BOUNDED — direct",
+      "steps": "Inspect Customers, Suppliers, Tankers, Orders, Analytics, Reviews/Notifications where present; monitor list API query parameters and loaded records. Open the route directly in a fresh context and wait for auth restoration.",
+      "uiAssertions": "Large record lists use existing server pagination or a bounded supported query. No UI fetches and renders an unbounded table when backend pagination is available. Role guard and safe fallback are correct; no protected data flashes.",
+      "apiDatabaseAssertions": "Inspect the existing route/API and persisted state. Use only isolated synthetic records for writes; verify no unauthorized mutation.",
+      "cleanup": "Delete only this case's tagged synthetic records and verify baseline counts; otherwise no writes."
+    },
+    {
+      "id": "NWS-QA-R-LIST-BOUNDED-action",
+      "area": "LIST",
+      "persona": "Admin",
+      "title": "LIST BOUNDED — action",
+      "steps": "Inspect Customers, Suppliers, Tankers, Orders, Analytics, Reviews/Notifications where present; monitor list API query parameters and loaded records. Inspect and activate each action that is rendered for this persona using synthetic records.",
+      "uiAssertions": "Large record lists use existing server pagination or a bounded supported query. No UI fetches and renders an unbounded table when backend pagination is available. Only supported role/status actions appear; successful action persists and forbidden action is absent or safely rejected without mutation.",
+      "apiDatabaseAssertions": "Inspect the existing route/API and persisted state. Use only isolated synthetic records for writes; verify no unauthorized mutation.",
+      "cleanup": "Delete only this case's tagged synthetic records and verify baseline counts; otherwise no writes."
+    },
+    {
+      "id": "NWS-QA-R-LIST-BOUNDED-failure",
+      "area": "LIST",
+      "persona": "Admin",
+      "title": "LIST BOUNDED — failure",
+      "steps": "Inspect Customers, Suppliers, Tankers, Orders, Analytics, Reviews/Notifications where present; monitor list API query parameters and loaded records. Repeat the flow with its read request delayed, offline once, and returned as a recoverable server error.",
+      "uiAssertions": "Large record lists use existing server pagination or a bounded supported query. No UI fetches and renders an unbounded table when backend pagination is available. A clear loading/error/retry state appears; no stale success, stuck button, or destructive duplicate request.",
+      "apiDatabaseAssertions": "Inspect the existing route/API and persisted state. Use only isolated synthetic records for writes; verify no unauthorized mutation.",
+      "cleanup": "Delete only this case's tagged synthetic records and verify baseline counts; otherwise no writes."
+    },
+    {
+      "id": "NWS-QA-R-LIST-BOUNDED-state",
+      "area": "LIST",
+      "persona": "Admin",
+      "title": "LIST BOUNDED — state",
+      "steps": "Inspect Customers, Suppliers, Tankers, Orders, Analytics, Reviews/Notifications where present; monitor list API query parameters and loaded records. Repeat after reload and after switching persona in a clean session.",
+      "uiAssertions": "Large record lists use existing server pagination or a bounded supported query. No UI fetches and renders an unbounded table when backend pagination is available. Only intended state persists; no cross-user draft/data leakage and no stale role navigation.",
+      "apiDatabaseAssertions": "Inspect the existing route/API and persisted state. Use only isolated synthetic records for writes; verify no unauthorized mutation.",
+      "cleanup": "Delete only this case's tagged synthetic records and verify baseline counts; otherwise no writes."
+    },
+    {
+      "id": "NWS-QA-R-LIST-BOUNDED-accessibility",
+      "area": "LIST",
+      "persona": "Admin",
+      "title": "LIST BOUNDED — accessibility",
+      "steps": "Inspect Customers, Suppliers, Tankers, Orders, Analytics, Reviews/Notifications where present; monitor list API query parameters and loaded records. Operate with keyboard and touch; inspect accessible names, focus, text wrapping and page width.",
+      "uiAssertions": "Large record lists use existing server pagination or a bounded supported query. No UI fetches and renders an unbounded table when backend pagination is available. All actions remain named, keyboard reachable, adequately sized, and free from horizontal overflow.",
+      "apiDatabaseAssertions": "Inspect the existing route/API and persisted state. Use only isolated synthetic records for writes; verify no unauthorized mutation.",
+      "cleanup": "Delete only this case's tagged synthetic records and verify baseline counts; otherwise no writes."
+    },
+    {
+      "id": "NWS-QA-R-LATENCY-RESILIENCE-back",
+      "area": "LATENCY",
+      "persona": "Customer",
+      "title": "LATENCY RESILIENCE — back",
+      "steps": "Measure cold and warm navigation for home, booking options, customer orders and detail on the isolated QA environment; inject a delayed/failing read and retry. Use browser/device Back after the named flow.",
+      "uiAssertions": "Record route/API timings, request count, console/page errors and long tasks. Loading, timeout and retry states are usable; do not assert a performance target absent from project requirements. Return to the correct parent route and retain relevant list/booking state.",
+      "apiDatabaseAssertions": "Inspect the existing route/API and persisted state. Use only isolated synthetic records for writes; verify no unauthorized mutation.",
+      "cleanup": "Delete only this case's tagged synthetic records and verify baseline counts; otherwise no writes."
+    },
+    {
+      "id": "NWS-QA-R-LATENCY-RESILIENCE-forward",
+      "area": "LATENCY",
+      "persona": "Customer",
+      "title": "LATENCY RESILIENCE — forward",
+      "steps": "Measure cold and warm navigation for home, booking options, customer orders and detail on the isolated QA environment; inject a delayed/failing read and retry. Use Forward after Back, then reload the resulting route.",
+      "uiAssertions": "Record route/API timings, request count, console/page errors and long tasks. Loading, timeout and retry states are usable; do not assert a performance target absent from project requirements. URL and visible page agree; no unrelated customer route, blank page, or lost authorized state.",
+      "apiDatabaseAssertions": "Inspect the existing route/API and persisted state. Use only isolated synthetic records for writes; verify no unauthorized mutation.",
+      "cleanup": "Delete only this case's tagged synthetic records and verify baseline counts; otherwise no writes."
+    },
+    {
+      "id": "NWS-QA-R-LATENCY-RESILIENCE-direct",
+      "area": "LATENCY",
+      "persona": "Customer",
+      "title": "LATENCY RESILIENCE — direct",
+      "steps": "Measure cold and warm navigation for home, booking options, customer orders and detail on the isolated QA environment; inject a delayed/failing read and retry. Open the route directly in a fresh context and wait for auth restoration.",
+      "uiAssertions": "Record route/API timings, request count, console/page errors and long tasks. Loading, timeout and retry states are usable; do not assert a performance target absent from project requirements. Role guard and safe fallback are correct; no protected data flashes.",
+      "apiDatabaseAssertions": "Inspect the existing route/API and persisted state. Use only isolated synthetic records for writes; verify no unauthorized mutation.",
+      "cleanup": "Delete only this case's tagged synthetic records and verify baseline counts; otherwise no writes."
+    },
+    {
+      "id": "NWS-QA-R-LATENCY-RESILIENCE-action",
+      "area": "LATENCY",
+      "persona": "Customer",
+      "title": "LATENCY RESILIENCE — action",
+      "steps": "Measure cold and warm navigation for home, booking options, customer orders and detail on the isolated QA environment; inject a delayed/failing read and retry. Inspect and activate each action that is rendered for this persona using synthetic records.",
+      "uiAssertions": "Record route/API timings, request count, console/page errors and long tasks. Loading, timeout and retry states are usable; do not assert a performance target absent from project requirements. Only supported role/status actions appear; successful action persists and forbidden action is absent or safely rejected without mutation.",
+      "apiDatabaseAssertions": "Inspect the existing route/API and persisted state. Use only isolated synthetic records for writes; verify no unauthorized mutation.",
+      "cleanup": "Delete only this case's tagged synthetic records and verify baseline counts; otherwise no writes."
+    },
+    {
+      "id": "NWS-QA-R-LATENCY-RESILIENCE-failure",
+      "area": "LATENCY",
+      "persona": "Customer",
+      "title": "LATENCY RESILIENCE — failure",
+      "steps": "Measure cold and warm navigation for home, booking options, customer orders and detail on the isolated QA environment; inject a delayed/failing read and retry. Repeat the flow with its read request delayed, offline once, and returned as a recoverable server error.",
+      "uiAssertions": "Record route/API timings, request count, console/page errors and long tasks. Loading, timeout and retry states are usable; do not assert a performance target absent from project requirements. A clear loading/error/retry state appears; no stale success, stuck button, or destructive duplicate request.",
+      "apiDatabaseAssertions": "Inspect the existing route/API and persisted state. Use only isolated synthetic records for writes; verify no unauthorized mutation.",
+      "cleanup": "Delete only this case's tagged synthetic records and verify baseline counts; otherwise no writes."
+    },
+    {
+      "id": "NWS-QA-R-LATENCY-RESILIENCE-state",
+      "area": "LATENCY",
+      "persona": "Customer",
+      "title": "LATENCY RESILIENCE — state",
+      "steps": "Measure cold and warm navigation for home, booking options, customer orders and detail on the isolated QA environment; inject a delayed/failing read and retry. Repeat after reload and after switching persona in a clean session.",
+      "uiAssertions": "Record route/API timings, request count, console/page errors and long tasks. Loading, timeout and retry states are usable; do not assert a performance target absent from project requirements. Only intended state persists; no cross-user draft/data leakage and no stale role navigation.",
+      "apiDatabaseAssertions": "Inspect the existing route/API and persisted state. Use only isolated synthetic records for writes; verify no unauthorized mutation.",
+      "cleanup": "Delete only this case's tagged synthetic records and verify baseline counts; otherwise no writes."
+    },
+    {
+      "id": "NWS-QA-R-LATENCY-RESILIENCE-accessibility",
+      "area": "LATENCY",
+      "persona": "Customer",
+      "title": "LATENCY RESILIENCE — accessibility",
+      "steps": "Measure cold and warm navigation for home, booking options, customer orders and detail on the isolated QA environment; inject a delayed/failing read and retry. Operate with keyboard and touch; inspect accessible names, focus, text wrapping and page width.",
+      "uiAssertions": "Record route/API timings, request count, console/page errors and long tasks. Loading, timeout and retry states are usable; do not assert a performance target absent from project requirements. All actions remain named, keyboard reachable, adequately sized, and free from horizontal overflow.",
+      "apiDatabaseAssertions": "Inspect the existing route/API and persisted state. Use only isolated synthetic records for writes; verify no unauthorized mutation.",
+      "cleanup": "Delete only this case's tagged synthetic records and verify baseline counts; otherwise no writes."
+    },
+    {
+      "id": "NWS-QA-R-API-ROLE-ENFORCEMENT-back",
+      "area": "API",
+      "persona": "Admin",
+      "title": "API ROLE ENFORCEMENT — back",
+      "steps": "For Customer, Supplier and Admin, inspect UI actions and directly request the matching write API with that role on synthetic data. Use browser/device Back after the named flow.",
+      "uiAssertions": "The UI shows only supported role actions and the server independently enforces its current role/ownership rules. Unauthorized attempts do not mutate records. Return to the correct parent route and retain relevant list/booking state.",
+      "apiDatabaseAssertions": "Inspect the existing route/API and persisted state. Use only isolated synthetic records for writes; verify no unauthorized mutation.",
+      "cleanup": "Delete only this case's tagged synthetic records and verify baseline counts; otherwise no writes."
+    },
+    {
+      "id": "NWS-QA-R-API-ROLE-ENFORCEMENT-forward",
+      "area": "API",
+      "persona": "Admin",
+      "title": "API ROLE ENFORCEMENT — forward",
+      "steps": "For Customer, Supplier and Admin, inspect UI actions and directly request the matching write API with that role on synthetic data. Use Forward after Back, then reload the resulting route.",
+      "uiAssertions": "The UI shows only supported role actions and the server independently enforces its current role/ownership rules. Unauthorized attempts do not mutate records. URL and visible page agree; no unrelated customer route, blank page, or lost authorized state.",
+      "apiDatabaseAssertions": "Inspect the existing route/API and persisted state. Use only isolated synthetic records for writes; verify no unauthorized mutation.",
+      "cleanup": "Delete only this case's tagged synthetic records and verify baseline counts; otherwise no writes."
+    },
+    {
+      "id": "NWS-QA-R-API-ROLE-ENFORCEMENT-direct",
+      "area": "API",
+      "persona": "Admin",
+      "title": "API ROLE ENFORCEMENT — direct",
+      "steps": "For Customer, Supplier and Admin, inspect UI actions and directly request the matching write API with that role on synthetic data. Open the route directly in a fresh context and wait for auth restoration.",
+      "uiAssertions": "The UI shows only supported role actions and the server independently enforces its current role/ownership rules. Unauthorized attempts do not mutate records. Role guard and safe fallback are correct; no protected data flashes.",
+      "apiDatabaseAssertions": "Inspect the existing route/API and persisted state. Use only isolated synthetic records for writes; verify no unauthorized mutation.",
+      "cleanup": "Delete only this case's tagged synthetic records and verify baseline counts; otherwise no writes."
+    },
+    {
+      "id": "NWS-QA-R-API-ROLE-ENFORCEMENT-action",
+      "area": "API",
+      "persona": "Admin",
+      "title": "API ROLE ENFORCEMENT — action",
+      "steps": "For Customer, Supplier and Admin, inspect UI actions and directly request the matching write API with that role on synthetic data. Inspect and activate each action that is rendered for this persona using synthetic records.",
+      "uiAssertions": "The UI shows only supported role actions and the server independently enforces its current role/ownership rules. Unauthorized attempts do not mutate records. Only supported role/status actions appear; successful action persists and forbidden action is absent or safely rejected without mutation.",
+      "apiDatabaseAssertions": "Inspect the existing route/API and persisted state. Use only isolated synthetic records for writes; verify no unauthorized mutation.",
+      "cleanup": "Delete only this case's tagged synthetic records and verify baseline counts; otherwise no writes."
+    },
+    {
+      "id": "NWS-QA-R-API-ROLE-ENFORCEMENT-failure",
+      "area": "API",
+      "persona": "Admin",
+      "title": "API ROLE ENFORCEMENT — failure",
+      "steps": "For Customer, Supplier and Admin, inspect UI actions and directly request the matching write API with that role on synthetic data. Repeat the flow with its read request delayed, offline once, and returned as a recoverable server error.",
+      "uiAssertions": "The UI shows only supported role actions and the server independently enforces its current role/ownership rules. Unauthorized attempts do not mutate records. A clear loading/error/retry state appears; no stale success, stuck button, or destructive duplicate request.",
+      "apiDatabaseAssertions": "Inspect the existing route/API and persisted state. Use only isolated synthetic records for writes; verify no unauthorized mutation.",
+      "cleanup": "Delete only this case's tagged synthetic records and verify baseline counts; otherwise no writes."
+    },
+    {
+      "id": "NWS-QA-R-API-ROLE-ENFORCEMENT-state",
+      "area": "API",
+      "persona": "Admin",
+      "title": "API ROLE ENFORCEMENT — state",
+      "steps": "For Customer, Supplier and Admin, inspect UI actions and directly request the matching write API with that role on synthetic data. Repeat after reload and after switching persona in a clean session.",
+      "uiAssertions": "The UI shows only supported role actions and the server independently enforces its current role/ownership rules. Unauthorized attempts do not mutate records. Only intended state persists; no cross-user draft/data leakage and no stale role navigation.",
+      "apiDatabaseAssertions": "Inspect the existing route/API and persisted state. Use only isolated synthetic records for writes; verify no unauthorized mutation.",
+      "cleanup": "Delete only this case's tagged synthetic records and verify baseline counts; otherwise no writes."
+    },
+    {
+      "id": "NWS-QA-R-API-ROLE-ENFORCEMENT-accessibility",
+      "area": "API",
+      "persona": "Admin",
+      "title": "API ROLE ENFORCEMENT — accessibility",
+      "steps": "For Customer, Supplier and Admin, inspect UI actions and directly request the matching write API with that role on synthetic data. Operate with keyboard and touch; inspect accessible names, focus, text wrapping and page width.",
+      "uiAssertions": "The UI shows only supported role actions and the server independently enforces its current role/ownership rules. Unauthorized attempts do not mutate records. All actions remain named, keyboard reachable, adequately sized, and free from horizontal overflow.",
+      "apiDatabaseAssertions": "Inspect the existing route/API and persisted state. Use only isolated synthetic records for writes; verify no unauthorized mutation.",
+      "cleanup": "Delete only this case's tagged synthetic records and verify baseline counts; otherwise no writes."
+    },
+    {
+      "id": "NWS-QA-R-BROWSER-HISTORY-back",
+      "area": "BROWSER",
+      "persona": "Guest",
+      "title": "BROWSER HISTORY — back",
+      "steps": "Traverse public home, login/register, booking and account-protected redirects using links, browser Back/Forward, refresh, and direct URLs. Use browser/device Back after the named flow.",
+      "uiAssertions": "URL, screen, auth state and draft state stay synchronized; Back never lands on an unrelated role page. Return to the correct parent route and retain relevant list/booking state.",
+      "apiDatabaseAssertions": "Inspect the existing route/API and persisted state. Use only isolated synthetic records for writes; verify no unauthorized mutation.",
+      "cleanup": "Delete only this case's tagged synthetic records and verify baseline counts; otherwise no writes."
+    },
+    {
+      "id": "NWS-QA-R-BROWSER-HISTORY-forward",
+      "area": "BROWSER",
+      "persona": "Guest",
+      "title": "BROWSER HISTORY — forward",
+      "steps": "Traverse public home, login/register, booking and account-protected redirects using links, browser Back/Forward, refresh, and direct URLs. Use Forward after Back, then reload the resulting route.",
+      "uiAssertions": "URL, screen, auth state and draft state stay synchronized; Back never lands on an unrelated role page. URL and visible page agree; no unrelated customer route, blank page, or lost authorized state.",
+      "apiDatabaseAssertions": "Inspect the existing route/API and persisted state. Use only isolated synthetic records for writes; verify no unauthorized mutation.",
+      "cleanup": "Delete only this case's tagged synthetic records and verify baseline counts; otherwise no writes."
+    },
+    {
+      "id": "NWS-QA-R-BROWSER-HISTORY-direct",
+      "area": "BROWSER",
+      "persona": "Guest",
+      "title": "BROWSER HISTORY — direct",
+      "steps": "Traverse public home, login/register, booking and account-protected redirects using links, browser Back/Forward, refresh, and direct URLs. Open the route directly in a fresh context and wait for auth restoration.",
+      "uiAssertions": "URL, screen, auth state and draft state stay synchronized; Back never lands on an unrelated role page. Role guard and safe fallback are correct; no protected data flashes.",
+      "apiDatabaseAssertions": "Inspect the existing route/API and persisted state. Use only isolated synthetic records for writes; verify no unauthorized mutation.",
+      "cleanup": "Delete only this case's tagged synthetic records and verify baseline counts; otherwise no writes."
+    },
+    {
+      "id": "NWS-QA-R-BROWSER-HISTORY-action",
+      "area": "BROWSER",
+      "persona": "Guest",
+      "title": "BROWSER HISTORY — action",
+      "steps": "Traverse public home, login/register, booking and account-protected redirects using links, browser Back/Forward, refresh, and direct URLs. Inspect and activate each action that is rendered for this persona using synthetic records.",
+      "uiAssertions": "URL, screen, auth state and draft state stay synchronized; Back never lands on an unrelated role page. Only supported role/status actions appear; successful action persists and forbidden action is absent or safely rejected without mutation.",
+      "apiDatabaseAssertions": "Inspect the existing route/API and persisted state. Use only isolated synthetic records for writes; verify no unauthorized mutation.",
+      "cleanup": "Delete only this case's tagged synthetic records and verify baseline counts; otherwise no writes."
+    },
+    {
+      "id": "NWS-QA-R-BROWSER-HISTORY-failure",
+      "area": "BROWSER",
+      "persona": "Guest",
+      "title": "BROWSER HISTORY — failure",
+      "steps": "Traverse public home, login/register, booking and account-protected redirects using links, browser Back/Forward, refresh, and direct URLs. Repeat the flow with its read request delayed, offline once, and returned as a recoverable server error.",
+      "uiAssertions": "URL, screen, auth state and draft state stay synchronized; Back never lands on an unrelated role page. A clear loading/error/retry state appears; no stale success, stuck button, or destructive duplicate request.",
+      "apiDatabaseAssertions": "Inspect the existing route/API and persisted state. Use only isolated synthetic records for writes; verify no unauthorized mutation.",
+      "cleanup": "Delete only this case's tagged synthetic records and verify baseline counts; otherwise no writes."
+    },
+    {
+      "id": "NWS-QA-R-BROWSER-HISTORY-state",
+      "area": "BROWSER",
+      "persona": "Guest",
+      "title": "BROWSER HISTORY — state",
+      "steps": "Traverse public home, login/register, booking and account-protected redirects using links, browser Back/Forward, refresh, and direct URLs. Repeat after reload and after switching persona in a clean session.",
+      "uiAssertions": "URL, screen, auth state and draft state stay synchronized; Back never lands on an unrelated role page. Only intended state persists; no cross-user draft/data leakage and no stale role navigation.",
+      "apiDatabaseAssertions": "Inspect the existing route/API and persisted state. Use only isolated synthetic records for writes; verify no unauthorized mutation.",
+      "cleanup": "Delete only this case's tagged synthetic records and verify baseline counts; otherwise no writes."
+    },
+    {
+      "id": "NWS-QA-R-BROWSER-HISTORY-accessibility",
+      "area": "BROWSER",
+      "persona": "Guest",
+      "title": "BROWSER HISTORY — accessibility",
+      "steps": "Traverse public home, login/register, booking and account-protected redirects using links, browser Back/Forward, refresh, and direct URLs. Operate with keyboard and touch; inspect accessible names, focus, text wrapping and page width.",
+      "uiAssertions": "URL, screen, auth state and draft state stay synchronized; Back never lands on an unrelated role page. All actions remain named, keyboard reachable, adequately sized, and free from horizontal overflow.",
+      "apiDatabaseAssertions": "Inspect the existing route/API and persisted state. Use only isolated synthetic records for writes; verify no unauthorized mutation.",
+      "cleanup": "Delete only this case's tagged synthetic records and verify baseline counts; otherwise no writes."
+    },
+    {
+      "id": "NWS-QA-R-SMALL-SCREEN-CONTROLS-back",
+      "area": "SMALL",
+      "persona": "Customer",
+      "title": "SMALL SCREEN CONTROLS — back",
+      "steps": "At 320x568 and 360x800, operate the primary flow with touch and keyboard; open/close dialogs, dropdowns and mobile navigation. Use browser/device Back after the named flow.",
+      "uiAssertions": "No horizontal overflow or clipped controls; overlays fit above the keyboard and bottom navigation; focus remains visible and primary actions are reachable. Return to the correct parent route and retain relevant list/booking state.",
+      "apiDatabaseAssertions": "Inspect the existing route/API and persisted state. Use only isolated synthetic records for writes; verify no unauthorized mutation.",
+      "cleanup": "Delete only this case's tagged synthetic records and verify baseline counts; otherwise no writes."
+    },
+    {
+      "id": "NWS-QA-R-SMALL-SCREEN-CONTROLS-forward",
+      "area": "SMALL",
+      "persona": "Customer",
+      "title": "SMALL SCREEN CONTROLS — forward",
+      "steps": "At 320x568 and 360x800, operate the primary flow with touch and keyboard; open/close dialogs, dropdowns and mobile navigation. Use Forward after Back, then reload the resulting route.",
+      "uiAssertions": "No horizontal overflow or clipped controls; overlays fit above the keyboard and bottom navigation; focus remains visible and primary actions are reachable. URL and visible page agree; no unrelated customer route, blank page, or lost authorized state.",
+      "apiDatabaseAssertions": "Inspect the existing route/API and persisted state. Use only isolated synthetic records for writes; verify no unauthorized mutation.",
+      "cleanup": "Delete only this case's tagged synthetic records and verify baseline counts; otherwise no writes."
+    },
+    {
+      "id": "NWS-QA-R-SMALL-SCREEN-CONTROLS-direct",
+      "area": "SMALL",
+      "persona": "Customer",
+      "title": "SMALL SCREEN CONTROLS — direct",
+      "steps": "At 320x568 and 360x800, operate the primary flow with touch and keyboard; open/close dialogs, dropdowns and mobile navigation. Open the route directly in a fresh context and wait for auth restoration.",
+      "uiAssertions": "No horizontal overflow or clipped controls; overlays fit above the keyboard and bottom navigation; focus remains visible and primary actions are reachable. Role guard and safe fallback are correct; no protected data flashes.",
+      "apiDatabaseAssertions": "Inspect the existing route/API and persisted state. Use only isolated synthetic records for writes; verify no unauthorized mutation.",
+      "cleanup": "Delete only this case's tagged synthetic records and verify baseline counts; otherwise no writes."
+    },
+    {
+      "id": "NWS-QA-R-SMALL-SCREEN-CONTROLS-action",
+      "area": "SMALL",
+      "persona": "Customer",
+      "title": "SMALL SCREEN CONTROLS — action",
+      "steps": "At 320x568 and 360x800, operate the primary flow with touch and keyboard; open/close dialogs, dropdowns and mobile navigation. Inspect and activate each action that is rendered for this persona using synthetic records.",
+      "uiAssertions": "No horizontal overflow or clipped controls; overlays fit above the keyboard and bottom navigation; focus remains visible and primary actions are reachable. Only supported role/status actions appear; successful action persists and forbidden action is absent or safely rejected without mutation.",
+      "apiDatabaseAssertions": "Inspect the existing route/API and persisted state. Use only isolated synthetic records for writes; verify no unauthorized mutation.",
+      "cleanup": "Delete only this case's tagged synthetic records and verify baseline counts; otherwise no writes."
+    },
+    {
+      "id": "NWS-QA-R-SMALL-SCREEN-CONTROLS-failure",
+      "area": "SMALL",
+      "persona": "Customer",
+      "title": "SMALL SCREEN CONTROLS — failure",
+      "steps": "At 320x568 and 360x800, operate the primary flow with touch and keyboard; open/close dialogs, dropdowns and mobile navigation. Repeat the flow with its read request delayed, offline once, and returned as a recoverable server error.",
+      "uiAssertions": "No horizontal overflow or clipped controls; overlays fit above the keyboard and bottom navigation; focus remains visible and primary actions are reachable. A clear loading/error/retry state appears; no stale success, stuck button, or destructive duplicate request.",
+      "apiDatabaseAssertions": "Inspect the existing route/API and persisted state. Use only isolated synthetic records for writes; verify no unauthorized mutation.",
+      "cleanup": "Delete only this case's tagged synthetic records and verify baseline counts; otherwise no writes."
+    },
+    {
+      "id": "NWS-QA-R-SMALL-SCREEN-CONTROLS-state",
+      "area": "SMALL",
+      "persona": "Customer",
+      "title": "SMALL SCREEN CONTROLS — state",
+      "steps": "At 320x568 and 360x800, operate the primary flow with touch and keyboard; open/close dialogs, dropdowns and mobile navigation. Repeat after reload and after switching persona in a clean session.",
+      "uiAssertions": "No horizontal overflow or clipped controls; overlays fit above the keyboard and bottom navigation; focus remains visible and primary actions are reachable. Only intended state persists; no cross-user draft/data leakage and no stale role navigation.",
+      "apiDatabaseAssertions": "Inspect the existing route/API and persisted state. Use only isolated synthetic records for writes; verify no unauthorized mutation.",
+      "cleanup": "Delete only this case's tagged synthetic records and verify baseline counts; otherwise no writes."
+    },
+    {
+      "id": "NWS-QA-R-SMALL-SCREEN-CONTROLS-accessibility",
+      "area": "SMALL",
+      "persona": "Customer",
+      "title": "SMALL SCREEN CONTROLS — accessibility",
+      "steps": "At 320x568 and 360x800, operate the primary flow with touch and keyboard; open/close dialogs, dropdowns and mobile navigation. Operate with keyboard and touch; inspect accessible names, focus, text wrapping and page width.",
+      "uiAssertions": "No horizontal overflow or clipped controls; overlays fit above the keyboard and bottom navigation; focus remains visible and primary actions are reachable. All actions remain named, keyboard reachable, adequately sized, and free from horizontal overflow.",
+      "apiDatabaseAssertions": "Inspect the existing route/API and persisted state. Use only isolated synthetic records for writes; verify no unauthorized mutation.",
+      "cleanup": "Delete only this case's tagged synthetic records and verify baseline counts; otherwise no writes."
+    },
+    {
+      "id": "NWS-QA-R-ADMIN-WORKSPACE-ROUTES-back",
+      "area": "ADMIN",
+      "persona": "Admin",
+      "title": "ADMIN WORKSPACE ROUTES — back",
+      "steps": "Navigate Home, Operations, Analytics, Account, Customers, Suppliers, Tankers, Orders, pricing/lookup management and existing notification route. Use browser/device Back after the named flow.",
+      "uiAssertions": "One selected workspace page is shown at a time; every existing admin capability is reachable, role protected and returns to its correct parent route. Return to the correct parent route and retain relevant list/booking state.",
+      "apiDatabaseAssertions": "Inspect the existing route/API and persisted state. Use only isolated synthetic records for writes; verify no unauthorized mutation.",
+      "cleanup": "Delete only this case's tagged synthetic records and verify baseline counts; otherwise no writes."
+    },
+    {
+      "id": "NWS-QA-R-ADMIN-WORKSPACE-ROUTES-forward",
+      "area": "ADMIN",
+      "persona": "Admin",
+      "title": "ADMIN WORKSPACE ROUTES — forward",
+      "steps": "Navigate Home, Operations, Analytics, Account, Customers, Suppliers, Tankers, Orders, pricing/lookup management and existing notification route. Use Forward after Back, then reload the resulting route.",
+      "uiAssertions": "One selected workspace page is shown at a time; every existing admin capability is reachable, role protected and returns to its correct parent route. URL and visible page agree; no unrelated customer route, blank page, or lost authorized state.",
+      "apiDatabaseAssertions": "Inspect the existing route/API and persisted state. Use only isolated synthetic records for writes; verify no unauthorized mutation.",
+      "cleanup": "Delete only this case's tagged synthetic records and verify baseline counts; otherwise no writes."
+    },
+    {
+      "id": "NWS-QA-R-ADMIN-WORKSPACE-ROUTES-direct",
+      "area": "ADMIN",
+      "persona": "Admin",
+      "title": "ADMIN WORKSPACE ROUTES — direct",
+      "steps": "Navigate Home, Operations, Analytics, Account, Customers, Suppliers, Tankers, Orders, pricing/lookup management and existing notification route. Open the route directly in a fresh context and wait for auth restoration.",
+      "uiAssertions": "One selected workspace page is shown at a time; every existing admin capability is reachable, role protected and returns to its correct parent route. Role guard and safe fallback are correct; no protected data flashes.",
+      "apiDatabaseAssertions": "Inspect the existing route/API and persisted state. Use only isolated synthetic records for writes; verify no unauthorized mutation.",
+      "cleanup": "Delete only this case's tagged synthetic records and verify baseline counts; otherwise no writes."
+    },
+    {
+      "id": "NWS-QA-R-ADMIN-WORKSPACE-ROUTES-action",
+      "area": "ADMIN",
+      "persona": "Admin",
+      "title": "ADMIN WORKSPACE ROUTES — action",
+      "steps": "Navigate Home, Operations, Analytics, Account, Customers, Suppliers, Tankers, Orders, pricing/lookup management and existing notification route. Inspect and activate each action that is rendered for this persona using synthetic records.",
+      "uiAssertions": "One selected workspace page is shown at a time; every existing admin capability is reachable, role protected and returns to its correct parent route. Only supported role/status actions appear; successful action persists and forbidden action is absent or safely rejected without mutation.",
+      "apiDatabaseAssertions": "Inspect the existing route/API and persisted state. Use only isolated synthetic records for writes; verify no unauthorized mutation.",
+      "cleanup": "Delete only this case's tagged synthetic records and verify baseline counts; otherwise no writes."
+    },
+    {
+      "id": "NWS-QA-R-ADMIN-WORKSPACE-ROUTES-failure",
+      "area": "ADMIN",
+      "persona": "Admin",
+      "title": "ADMIN WORKSPACE ROUTES — failure",
+      "steps": "Navigate Home, Operations, Analytics, Account, Customers, Suppliers, Tankers, Orders, pricing/lookup management and existing notification route. Repeat the flow with its read request delayed, offline once, and returned as a recoverable server error.",
+      "uiAssertions": "One selected workspace page is shown at a time; every existing admin capability is reachable, role protected and returns to its correct parent route. A clear loading/error/retry state appears; no stale success, stuck button, or destructive duplicate request.",
+      "apiDatabaseAssertions": "Inspect the existing route/API and persisted state. Use only isolated synthetic records for writes; verify no unauthorized mutation.",
+      "cleanup": "Delete only this case's tagged synthetic records and verify baseline counts; otherwise no writes."
+    },
+    {
+      "id": "NWS-QA-R-ADMIN-WORKSPACE-ROUTES-state",
+      "area": "ADMIN",
+      "persona": "Admin",
+      "title": "ADMIN WORKSPACE ROUTES — state",
+      "steps": "Navigate Home, Operations, Analytics, Account, Customers, Suppliers, Tankers, Orders, pricing/lookup management and existing notification route. Repeat after reload and after switching persona in a clean session.",
+      "uiAssertions": "One selected workspace page is shown at a time; every existing admin capability is reachable, role protected and returns to its correct parent route. Only intended state persists; no cross-user draft/data leakage and no stale role navigation.",
+      "apiDatabaseAssertions": "Inspect the existing route/API and persisted state. Use only isolated synthetic records for writes; verify no unauthorized mutation.",
+      "cleanup": "Delete only this case's tagged synthetic records and verify baseline counts; otherwise no writes."
+    },
+    {
+      "id": "NWS-QA-R-ADMIN-WORKSPACE-ROUTES-accessibility",
+      "area": "ADMIN",
+      "persona": "Admin",
+      "title": "ADMIN WORKSPACE ROUTES — accessibility",
+      "steps": "Navigate Home, Operations, Analytics, Account, Customers, Suppliers, Tankers, Orders, pricing/lookup management and existing notification route. Operate with keyboard and touch; inspect accessible names, focus, text wrapping and page width.",
+      "uiAssertions": "One selected workspace page is shown at a time; every existing admin capability is reachable, role protected and returns to its correct parent route. All actions remain named, keyboard reachable, adequately sized, and free from horizontal overflow.",
+      "apiDatabaseAssertions": "Inspect the existing route/API and persisted state. Use only isolated synthetic records for writes; verify no unauthorized mutation.",
+      "cleanup": "Delete only this case's tagged synthetic records and verify baseline counts; otherwise no writes."
+    }
+  ],
+  "locales": [
+    "en",
+    "hi"
+  ],
+  "viewportMatrix": [
+    {
+      "id": "320x568",
+      "width": 320,
+      "height": 568,
+      "device": "small Android / iPhone SE"
+    },
+    {
+      "id": "360x800",
+      "width": 360,
+      "height": 800,
+      "device": "Android phone"
+    },
+    {
+      "id": "375x812",
+      "width": 375,
+      "height": 812,
+      "device": "iPhone compact"
+    },
+    {
+      "id": "390x844",
+      "width": 390,
+      "height": 844,
+      "device": "iPhone standard"
+    },
+    {
+      "id": "430x932",
+      "width": 430,
+      "height": 932,
+      "device": "large phone"
+    },
+    {
+      "id": "768x1024",
+      "width": 768,
+      "height": 1024,
+      "device": "tablet portrait"
+    },
+    {
+      "id": "1024x768",
+      "width": 1024,
+      "height": 768,
+      "device": "tablet landscape"
+    },
+    {
+      "id": "1440x900",
+      "width": 1440,
+      "height": 900,
+      "device": "desktop"
+    }
+  ],
+  "scenarioCount": 392,
+  "expandedCaseCount": 6272
+}

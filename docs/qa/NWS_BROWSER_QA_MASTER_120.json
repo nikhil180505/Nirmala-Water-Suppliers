@@ -1,0 +1,1265 @@
+{
+  "note": "120 behavioral scenarios expanded to eight viewport variants each; generated cases are a plan and are not pre-marked as passing.",
+  "viewportMatrix": [
+    {
+      "id": "320x568",
+      "width": 320,
+      "height": 568,
+      "device": "small Android / iPhone SE"
+    },
+    {
+      "id": "360x800",
+      "width": 360,
+      "height": 800,
+      "device": "Android phone"
+    },
+    {
+      "id": "375x812",
+      "width": 375,
+      "height": 812,
+      "device": "iPhone compact"
+    },
+    {
+      "id": "390x844",
+      "width": 390,
+      "height": 844,
+      "device": "iPhone standard"
+    },
+    {
+      "id": "430x932",
+      "width": 430,
+      "height": 932,
+      "device": "large phone"
+    },
+    {
+      "id": "768x1024",
+      "width": 768,
+      "height": 1024,
+      "device": "tablet portrait"
+    },
+    {
+      "id": "1024x768",
+      "width": 1024,
+      "height": 768,
+      "device": "tablet landscape"
+    },
+    {
+      "id": "1440x900",
+      "width": 1440,
+      "height": 900,
+      "device": "desktop"
+    }
+  ],
+  "scenarioFields": [
+    "area",
+    "persona",
+    "title",
+    "steps",
+    "uiAssertions",
+    "apiDatabaseAssertions",
+    "cleanup"
+  ],
+  "scenarios": [
+    {
+      "id": "NWS-QA-001",
+      "area": "AUTH",
+      "persona": "Guest",
+      "title": "Home to registration navigation",
+      "steps": "Open home, follow register CTA, return using browser back.",
+      "uiAssertions": "Correct NWS page and URL; no dead links or hydration errors.",
+      "apiDatabaseAssertions": "Public pages return success and make no writes.",
+      "cleanup": "No cleanup."
+    },
+    {
+      "id": "NWS-QA-002",
+      "area": "AUTH",
+      "persona": "Customer",
+      "title": "Valid customer registration",
+      "steps": "Register a unique synthetic customer with valid name, phone, password and optional email.",
+      "uiAssertions": "Success state routes to customer home/orders; role-specific navigation appears.",
+      "apiDatabaseAssertions": "One CUSTOMER and profile created; credentials authenticate.",
+      "cleanup": "Delete only this run's customer, addresses, notifications and dependent rows."
+    },
+    {
+      "id": "NWS-QA-003",
+      "area": "AUTH",
+      "persona": "Supplier",
+      "title": "Valid supplier registration and pending state",
+      "steps": "Register a unique supplier; log out and log back in.",
+      "uiAssertions": "Supplier console opens and shows current pending/review state without stale copy.",
+      "apiDatabaseAssertions": "One SUPPLIER profile remains PENDING until admin review.",
+      "cleanup": "Delete supplier fixtures after review tests."
+    },
+    {
+      "id": "NWS-QA-004",
+      "area": "AUTH",
+      "persona": "Guest",
+      "title": "Phone number format boundaries",
+      "steps": "Try valid normalized formats, too few digits, too many digits, letters and punctuation.",
+      "uiAssertions": "Valid formats normalize consistently; invalid input gets field-level feedback.",
+      "apiDatabaseAssertions": "Invalid registration makes no user row; no server 500.",
+      "cleanup": "Remove successful synthetic account."
+    },
+    {
+      "id": "NWS-QA-005",
+      "area": "AUTH",
+      "persona": "Guest",
+      "title": "Password policy boundaries",
+      "steps": "Try minimum accepted password, one below minimum, maximum, over maximum and missing password.",
+      "uiAssertions": "Only contract-valid password is accepted; accessible error is shown.",
+      "apiDatabaseAssertions": "Rejected payload does not create account or leak internal error.",
+      "cleanup": "Remove successful synthetic account."
+    },
+    {
+      "id": "NWS-QA-006",
+      "area": "AUTH",
+      "persona": "Guest",
+      "title": "Duplicate phone registration",
+      "steps": "Register once, then submit a second role/account with same normalized phone.",
+      "uiAssertions": "Duplicate message is clear and form remains usable.",
+      "apiDatabaseAssertions": "Unique constraint returns safe conflict; user count increases only once.",
+      "cleanup": "Delete the single synthetic user."
+    },
+    {
+      "id": "NWS-QA-007",
+      "area": "AUTH",
+      "persona": "Guest",
+      "title": "Duplicate email registration",
+      "steps": "Register with a unique email, then retry with that email and a different phone.",
+      "uiAssertions": "Duplicate email is surfaced without losing entered form unnecessarily.",
+      "apiDatabaseAssertions": "No duplicate email account is created.",
+      "cleanup": "Delete test user."
+    },
+    {
+      "id": "NWS-QA-008",
+      "area": "AUTH",
+      "persona": "Customer",
+      "title": "Wrong password and unknown account login",
+      "steps": "Try wrong password for a fixture and a nonexistent identifier.",
+      "uiAssertions": "Both show safe generic feedback; neither routes into protected pages.",
+      "apiDatabaseAssertions": "401/validation response; no access/refresh token issued.",
+      "cleanup": "Delete fixture."
+    },
+    {
+      "id": "NWS-QA-009",
+      "area": "AUTH",
+      "persona": "Customer",
+      "title": "Logout and refresh-token invalidation",
+      "steps": "Sign in, logout, reload, and replay the old refresh cookie.",
+      "uiAssertions": "Logout returns to guest UI and protected navigation is unavailable.",
+      "apiDatabaseAssertions": "Refresh token is revoked/invalid after logout.",
+      "cleanup": "Delete fixture and sessions."
+    },
+    {
+      "id": "NWS-QA-010",
+      "area": "AUTH",
+      "persona": "Customer",
+      "title": "Expired access token refresh",
+      "steps": "Expire/reject access token, load protected customer resource, then test invalid refresh token.",
+      "uiAssertions": "Valid refresh restores session once; invalid refresh returns guest safely.",
+      "apiDatabaseAssertions": "Refresh endpoint rotates/invalidates tokens according to contract.",
+      "cleanup": "Delete test user and sessions."
+    },
+    {
+      "id": "NWS-QA-011",
+      "area": "AUTH",
+      "persona": "All roles",
+      "title": "Role landing and route guards",
+      "steps": "Sign in separately as guest, customer, supplier and admin; directly visit each role route.",
+      "uiAssertions": "Each role reaches only authorized areas and receives a stable redirect elsewhere.",
+      "apiDatabaseAssertions": "Protected APIs return 401/403 for wrong role; no cross-role data.",
+      "cleanup": "Delete all role fixtures including temporary admin."
+    },
+    {
+      "id": "NWS-QA-012",
+      "area": "AUTH",
+      "persona": "Customer",
+      "title": "Session persistence across reloads",
+      "steps": "Sign in, reload protected pages, open a second tab, then logout in one tab.",
+      "uiAssertions": "Session behavior is consistent; stale tab cannot perform protected actions.",
+      "apiDatabaseAssertions": "Refresh/session state matches backend revocation.",
+      "cleanup": "Delete fixture."
+    },
+    {
+      "id": "NWS-QA-013",
+      "area": "PROFILE",
+      "persona": "Customer",
+      "title": "Customer profile read and valid update",
+      "steps": "Open account/profile; update name and allowed profile fields; reload.",
+      "uiAssertions": "Saved values rehydrate and validation feedback is accessible.",
+      "apiDatabaseAssertions": "GET/PUT returns persisted values only for current user.",
+      "cleanup": "Delete test user and dependent rows."
+    },
+    {
+      "id": "NWS-QA-014",
+      "area": "PROFILE",
+      "persona": "Supplier",
+      "title": "Supplier profile read and valid update",
+      "steps": "Open supplier profile and update editable business/contact fields.",
+      "uiAssertions": "Updated details persist and do not expose admin-only controls.",
+      "apiDatabaseAssertions": "Profile update is scoped to authenticated supplier.",
+      "cleanup": "Delete supplier fixture."
+    },
+    {
+      "id": "NWS-QA-015",
+      "area": "PROFILE",
+      "persona": "All roles",
+      "title": "Phone update valid and invalid cases",
+      "steps": "Try valid unused phone, malformed phone, duplicate phone and current phone.",
+      "uiAssertions": "Correct success/errors; no stale UI after failed save.",
+      "apiDatabaseAssertions": "Uniqueness and normalization enforced server-side.",
+      "cleanup": "Restore/delete synthetic account."
+    },
+    {
+      "id": "NWS-QA-016",
+      "area": "PROFILE",
+      "persona": "All roles",
+      "title": "Password change negative and positive cases",
+      "steps": "Try wrong current password, mismatch, policy boundaries, then valid change and old/new login.",
+      "uiAssertions": "Inline validation and success state; old password stops working.",
+      "apiDatabaseAssertions": "Current password verified; old sessions invalidated as designed.",
+      "cleanup": "Delete test users."
+    },
+    {
+      "id": "NWS-QA-017",
+      "area": "PROFILE",
+      "persona": "Customer",
+      "title": "Avatar upload type and size validation",
+      "steps": "Upload valid image, renamed non-image, corrupt image, oversized file and empty file.",
+      "uiAssertions": "Valid preview works; invalid uploads show clear messages and no broken image.",
+      "apiDatabaseAssertions": "MIME/signature/size enforced; rejected upload is not persisted.",
+      "cleanup": "Delete uploaded test asset if any."
+    },
+    {
+      "id": "NWS-QA-018",
+      "area": "PROFILE",
+      "persona": "Customer",
+      "title": "Notification list and read states",
+      "steps": "Create notifications, load list, mark one read, mark a batch read, reload.",
+      "uiAssertions": "Unread indicators/count update and remain correct after reload.",
+      "apiDatabaseAssertions": "Only own notifications change; max batch size and invalid IDs are rejected.",
+      "cleanup": "Delete fixture and notifications."
+    },
+    {
+      "id": "NWS-QA-019",
+      "area": "PROFILE",
+      "persona": "Customer",
+      "title": "Notification ownership and unauthorized mutation",
+      "steps": "Attempt to read or mark another user's notification.",
+      "uiAssertions": "No private notification content is rendered.",
+      "apiDatabaseAssertions": "Cross-user access rejected without changing owner data.",
+      "cleanup": "Delete both fixtures."
+    },
+    {
+      "id": "NWS-QA-020",
+      "area": "PROFILE",
+      "persona": "Customer",
+      "title": "Customer account data isolation",
+      "steps": "Create two customers with addresses/orders; switch sessions and browse account/order pages.",
+      "uiAssertions": "Each user sees only their own profile, addresses, notifications and orders.",
+      "apiDatabaseAssertions": "API filters by authenticated customer ID.",
+      "cleanup": "Delete both synthetic users and dependent records."
+    },
+    {
+      "id": "NWS-QA-021",
+      "area": "PROFILE",
+      "persona": "Guest",
+      "title": "Account page guest behavior",
+      "steps": "Open /account directly with no session and after expired session.",
+      "uiAssertions": "Guest is redirected to login or shown safe sign-in prompt.",
+      "apiDatabaseAssertions": "Protected profile API is not exposed.",
+      "cleanup": "No data."
+    },
+    {
+      "id": "NWS-QA-022",
+      "area": "ADDRESS",
+      "persona": "Customer",
+      "title": "Create address with valid coordinates",
+      "steps": "Create address with required label/address/valid latitude and longitude; reload.",
+      "uiAssertions": "Address appears with correct label and selected map location.",
+      "apiDatabaseAssertions": "Address belongs to customer; stored coordinates match submitted pin.",
+      "cleanup": "Delete address/customer."
+    },
+    {
+      "id": "NWS-QA-023",
+      "area": "ADDRESS",
+      "persona": "Customer",
+      "title": "Address required fields and length boundaries",
+      "steps": "Submit missing label/address, whitespace, minimum and maximum lengths, overlong values.",
+      "uiAssertions": "Field errors are readable and focus can reach first invalid field.",
+      "apiDatabaseAssertions": "Zod/API constraints match UI; invalid address creates no row.",
+      "cleanup": "Delete successful address."
+    },
+    {
+      "id": "NWS-QA-024",
+      "area": "ADDRESS",
+      "persona": "Customer",
+      "title": "Coordinate invalid and out-of-range values",
+      "steps": "Test NaN, strings, latitude beyond ±90 and longitude beyond ±180.",
+      "uiAssertions": "Invalid pin cannot be confirmed or saved.",
+      "apiDatabaseAssertions": "Invalid coordinates return validation failure; no malformed DB values.",
+      "cleanup": "Delete fixture."
+    },
+    {
+      "id": "NWS-QA-025",
+      "area": "ADDRESS",
+      "persona": "Customer",
+      "title": "Map pin drag and manual address edit",
+      "steps": "Move map marker, edit address text, save and reopen.",
+      "uiAssertions": "Marker and displayed address remain aligned across reload.",
+      "apiDatabaseAssertions": "Persisted pin coordinates reflect final position.",
+      "cleanup": "Delete address/customer."
+    },
+    {
+      "id": "NWS-QA-026",
+      "area": "ADDRESS",
+      "persona": "Customer",
+      "title": "Set and change default address",
+      "steps": "Create multiple addresses, set each as default, reload customer booking.",
+      "uiAssertions": "Exactly one default is indicated and preselected.",
+      "apiDatabaseAssertions": "Default update is atomic and scoped to owner.",
+      "cleanup": "Delete all addresses/customer."
+    },
+    {
+      "id": "NWS-QA-027",
+      "area": "ADDRESS",
+      "persona": "Customer",
+      "title": "Edit address ownership and values",
+      "steps": "Edit own address; attempt update another customer's address ID.",
+      "uiAssertions": "Own edit updates UI; another user's address is not revealed.",
+      "apiDatabaseAssertions": "Owner can update only own row; unauthorized update is 403/404.",
+      "cleanup": "Delete fixtures."
+    },
+    {
+      "id": "NWS-QA-028",
+      "area": "ADDRESS",
+      "persona": "Customer",
+      "title": "Delete address used by no order",
+      "steps": "Delete an unused address and verify list and booking selection.",
+      "uiAssertions": "Address disappears with confirmation and empty state behaves.",
+      "apiDatabaseAssertions": "Delete affects only selected address.",
+      "cleanup": "Delete fixture."
+    },
+    {
+      "id": "NWS-QA-029",
+      "area": "ADDRESS",
+      "persona": "Customer",
+      "title": "Delete address with historical order",
+      "steps": "Attempt deleting an address referenced by an order.",
+      "uiAssertions": "UI explains restriction or safely allows based on policy; history remains readable.",
+      "apiDatabaseAssertions": "FK/history integrity is preserved; no orphaned order.",
+      "cleanup": "Delete isolated fixture graph."
+    },
+    {
+      "id": "NWS-QA-030",
+      "area": "ADDRESS",
+      "persona": "Customer",
+      "title": "Temporary booking address lifecycle",
+      "steps": "Use temporary address in a booking then cancel/complete flow.",
+      "uiAssertions": "Temporary address is not accidentally added to saved address list.",
+      "apiDatabaseAssertions": "Temporary address scope/lifecycle matches backend contract.",
+      "cleanup": "Remove order and temporary address."
+    },
+    {
+      "id": "NWS-QA-031",
+      "area": "ADDRESS",
+      "persona": "Customer",
+      "title": "Address preference defaults",
+      "steps": "Set preferred capacity/water type, choose address, then choose one without preferences.",
+      "uiAssertions": "Preferences apply only where configured and clear when changing address.",
+      "apiDatabaseAssertions": "Preference IDs are valid and owner-scoped.",
+      "cleanup": "Delete addresses/customer."
+    },
+    {
+      "id": "NWS-QA-032",
+      "area": "BOOKING",
+      "persona": "Customer",
+      "title": "Water type and capacity selection",
+      "steps": "Open request booking, choose available water type/capacity, change both and continue.",
+      "uiAssertions": "Selected options are clear and retained when navigating back/forward.",
+      "apiDatabaseAssertions": "IDs are configured, active and accepted by estimate endpoint.",
+      "cleanup": "Remove booking/request/address."
+    },
+    {
+      "id": "NWS-QA-033",
+      "area": "BOOKING",
+      "persona": "Customer",
+      "title": "Removed site/access questionnaire stays absent",
+      "steps": "Complete booking steps and inspect DOM, payload and confirmation.",
+      "uiAssertions": "No site/vehicle access, storage type, hose distance or road-access fields appear; water type remains.",
+      "apiDatabaseAssertions": "Legacy keys are stripped/rejected and snapshot columns remain unset for new booking.",
+      "cleanup": "Remove synthetic booking/user."
+    },
+    {
+      "id": "NWS-QA-034",
+      "area": "BOOKING",
+      "persona": "Customer",
+      "title": "Quantity boundaries",
+      "steps": "Try minimum quantity, maximum valid quantity, zero, negative, decimal and over-limit values.",
+      "uiAssertions": "Only supported quantity values can proceed; error identifies problem.",
+      "apiDatabaseAssertions": "Server validates and estimates same quantity; rejected calls create nothing.",
+      "cleanup": "Delete test request."
+    },
+    {
+      "id": "NWS-QA-035",
+      "area": "BOOKING",
+      "persona": "Customer",
+      "title": "Water type/capacity compatibility",
+      "steps": "Try all configured capacity and water-type pairs, including unavailable pairs.",
+      "uiAssertions": "Only valid combinations can be selected/booked.",
+      "apiDatabaseAssertions": "Quote/create endpoint enforces compatibility, not just UI.",
+      "cleanup": "Delete created fixtures."
+    },
+    {
+      "id": "NWS-QA-036",
+      "area": "BOOKING",
+      "persona": "Customer",
+      "title": "Quote and price transparency",
+      "steps": "Request quote for each active capacity/type, then inspect booking review total.",
+      "uiAssertions": "Price is visible before final confirmation and totals are understandable.",
+      "apiDatabaseAssertions": "Quote matches admin pricing rules and persisted order amount.",
+      "cleanup": "Remove test order."
+    },
+    {
+      "id": "NWS-QA-037",
+      "area": "BOOKING",
+      "persona": "Customer",
+      "title": "Price rule missing, inactive and invalid",
+      "steps": "Use no matching rule, disabled rule and boundary quantity.",
+      "uiAssertions": "Unavailable booking is explained; UI never shows misleading zero/NaN.",
+      "apiDatabaseAssertions": "API fails closed and returns safe validation/business error.",
+      "cleanup": "Restore any changed rule; delete order."
+    },
+    {
+      "id": "NWS-QA-038",
+      "area": "BOOKING",
+      "persona": "Customer",
+      "title": "Estimate for no nearby tanker",
+      "steps": "Use test location outside service radius or no active fleet.",
+      "uiAssertions": "No availability message is clear and request cannot falsely promise a slot.",
+      "apiDatabaseAssertions": "tankerCount=0 and slots=null/reason contract is correct.",
+      "cleanup": "Remove address/request."
+    },
+    {
+      "id": "NWS-QA-039",
+      "area": "BOOKING",
+      "persona": "Customer",
+      "title": "Estimate radius edge and invalid pin",
+      "steps": "Test just inside, exactly at and just outside configured 6 km radius; invalid coordinates.",
+      "uiAssertions": "UI reflects backend eligibility and handles unavailable state.",
+      "apiDatabaseAssertions": "Distance calculation and configured radius determine exact candidate set.",
+      "cleanup": "Delete fixtures."
+    },
+    {
+      "id": "NWS-QA-040",
+      "area": "BOOKING",
+      "persona": "Customer",
+      "title": "Estimate slots for idle single tanker",
+      "steps": "Estimate one quantity with one eligible idle tanker.",
+      "uiAssertions": "Window is labeled provisional and matches calculated configured cycle/tolerance.",
+      "apiDatabaseAssertions": "Slot fields are valid ISO times and tanker count equals eligible fleet.",
+      "cleanup": "No persistent reservation should remain."
+    },
+    {
+      "id": "NWS-QA-041",
+      "area": "BOOKING",
+      "persona": "Customer",
+      "title": "Estimate multiple units on one tanker",
+      "steps": "Estimate quantity 1, 2 and maximum with one eligible tanker.",
+      "uiAssertions": "Later deliveries have nondecreasing wait/window times.",
+      "apiDatabaseAssertions": "Cycle schedule increments using configured TANKER_CYCLE_MINUTES and tolerance.",
+      "cleanup": "No persistent reservation."
+    },
+    {
+      "id": "NWS-QA-042",
+      "area": "BOOKING",
+      "persona": "Customer",
+      "title": "Estimate across several idle tankers",
+      "steps": "Use 2, 3 and 5 eligible tankers, then request more units than tankers.",
+      "uiAssertions": "Assignments distribute by earliest-ready tanker; windows remain ordered.",
+      "apiDatabaseAssertions": "Deterministic tie-break and tankerCount are correct.",
+      "cleanup": "No persistent reservation."
+    },
+    {
+      "id": "NWS-QA-043",
+      "area": "BOOKING",
+      "persona": "Customer",
+      "title": "Estimate busy tanker with known active start",
+      "steps": "Set active delivery with start before cycle expiry and estimate.",
+      "uiAssertions": "Window accounts for remaining cycle and says estimate only.",
+      "apiDatabaseAssertions": "ReadyAt equals activeStartedAt plus configured cycle duration.",
+      "cleanup": "Restore fixture state."
+    },
+    {
+      "id": "NWS-QA-044",
+      "area": "BOOKING",
+      "persona": "Customer",
+      "title": "Estimate unknown for ambiguous or overdue active work",
+      "steps": "Test multiple active orders, missing start, future start and overdue cycle.",
+      "uiAssertions": "UI states availability is unknown instead of inventing a time.",
+      "apiDatabaseAssertions": "slots=null with correct reason; no fake reservation.",
+      "cleanup": "Restore fixture state."
+    },
+    {
+      "id": "NWS-QA-045",
+      "area": "BOOKING",
+      "persona": "Customer",
+      "title": "Estimate honors direct tanker pin",
+      "steps": "Create direct booking pinned to a tanker; add other earlier requests and estimate.",
+      "uiAssertions": "Only pinned eligible tanker affects that direct booking window.",
+      "apiDatabaseAssertions": "Earlier queue assignment honors tankerId constraint.",
+      "cleanup": "Remove test records."
+    },
+    {
+      "id": "NWS-QA-046",
+      "area": "BOOKING",
+      "persona": "Customer",
+      "title": "Earlier queue ordering and deterministic ties",
+      "steps": "Create queued requests with varied createdAt and same-time IDs; estimate repeatedly.",
+      "uiAssertions": "Stable estimate across reruns and tie cases.",
+      "apiDatabaseAssertions": "Queue sorted by createdAt then ID, with consistent outputs.",
+      "cleanup": "Delete queue fixtures."
+    },
+    {
+      "id": "NWS-QA-047",
+      "area": "BOOKING",
+      "persona": "Customer",
+      "title": "Confirmation uses latest estimate and requires acknowledgement",
+      "steps": "Estimate, change fleet/availability, submit old estimate, refresh and acknowledge.",
+      "uiAssertions": "Outdated estimate is refreshed; confirmation clearly states provisional nature.",
+      "apiDatabaseAssertions": "Server rechecks eligibility; stale quote cannot force unsafe booking.",
+      "cleanup": "Delete request/order."
+    },
+    {
+      "id": "NWS-QA-048",
+      "area": "BOOKING",
+      "persona": "Customer",
+      "title": "Double submit and network retry",
+      "steps": "Double-click confirm, throttle/offline one request, retry after response.",
+      "uiAssertions": "One order/request is presented; button pending state blocks duplicate action.",
+      "apiDatabaseAssertions": "Idempotency/duplicate protection prevents double charge/order.",
+      "cleanup": "Delete all created rows."
+    },
+    {
+      "id": "NWS-QA-049",
+      "area": "BOOKING",
+      "persona": "Customer",
+      "title": "Browser back/forward booking state",
+      "steps": "Move through booking, back, forward, reload and reopen.",
+      "uiAssertions": "No stale address/water/capacity leaks between bookings.",
+      "apiDatabaseAssertions": "Server receives only current selection.",
+      "cleanup": "Delete booking fixture."
+    },
+    {
+      "id": "NWS-QA-050",
+      "area": "BOOKING",
+      "persona": "Customer",
+      "title": "Direct booking unavailable tanker",
+      "steps": "Open /book/:id for pending, inactive, rejected, deleted and foreign tanker IDs.",
+      "uiAssertions": "Invalid/unavailable states are friendly; no final booking possible.",
+      "apiDatabaseAssertions": "API enforces active-approved status and owner-independent access rules.",
+      "cleanup": "Restore fixture state."
+    },
+    {
+      "id": "NWS-QA-051",
+      "area": "WINDOW-CONCURRENCY",
+      "persona": "Customer+Supplier",
+      "title": "Six-customer three-supplier cohort baseline",
+      "steps": "Create 6 customers and 3 nearby approved suppliers with active tankers; submit in known order.",
+      "uiAssertions": "All previews/confirmations show correct provisional windows for each queue state.",
+      "apiDatabaseAssertions": "Counts and slot assignments match an independent schedule oracle.",
+      "cleanup": "Delete all 9 users and their fleet/orders/requests."
+    },
+    {
+      "id": "NWS-QA-052",
+      "area": "WINDOW-CONCURRENCY",
+      "persona": "Customer+Supplier",
+      "title": "Concurrent estimates do not reserve capacity",
+      "steps": "Send 20 simultaneous estimates against an idle fleet.",
+      "uiAssertions": "All return coherent windows; UI labels estimates non-reserving.",
+      "apiDatabaseAssertions": "No booking/queue rows are created by estimate calls.",
+      "cleanup": "No persistent rows."
+    },
+    {
+      "id": "NWS-QA-053",
+      "area": "WINDOW-CONCURRENCY",
+      "persona": "Customer+Supplier",
+      "title": "Concurrent request creation order and slots",
+      "steps": "Submit 10 requests concurrently from distinct customers; capture server order.",
+      "uiAssertions": "Each confirmation reflects authoritative server order and doesn't duplicate a slot promise.",
+      "apiDatabaseAssertions": "Unique IDs, no lost requests, schedule recomputes from persisted createdAt.",
+      "cleanup": "Delete cohort graph."
+    },
+    {
+      "id": "NWS-QA-054",
+      "area": "WINDOW-CONCURRENCY",
+      "persona": "Supplier",
+      "title": "Two suppliers accept the same offer simultaneously",
+      "steps": "Open same incoming request in two browser contexts; accept concurrently.",
+      "uiAssertions": "Exactly one browser sees success; loser sees safe conflict and retains coherent queue.",
+      "apiDatabaseAssertions": "One 200 and one 409; one order/acceptance only.",
+      "cleanup": "Delete request, offer, orders, history and accounts."
+    },
+    {
+      "id": "NWS-QA-055",
+      "area": "WINDOW-CONCURRENCY",
+      "persona": "Customer",
+      "title": "Customer double-accept/cancel race",
+      "steps": "Race duplicate create/cancel actions from two tabs and repeat cancellation.",
+      "uiAssertions": "State transitions remain consistent and messages don't claim contradictory status.",
+      "apiDatabaseAssertions": "Only legal transition commits; idempotent or conflict responses documented.",
+      "cleanup": "Delete fixture graph."
+    },
+    {
+      "id": "NWS-QA-056",
+      "area": "WINDOW-CONCURRENCY",
+      "persona": "Admin+Supplier",
+      "title": "Admin approve races supplier action",
+      "steps": "Race admin supplier approval with supplier availability/tanker creation.",
+      "uiAssertions": "No transient UI grants unauthorized actions.",
+      "apiDatabaseAssertions": "Server serializes/checks approved state; no pending supplier fleet acceptance.",
+      "cleanup": "Delete fixtures and audit history."
+    },
+    {
+      "id": "NWS-QA-057",
+      "area": "WINDOW-CONCURRENCY",
+      "persona": "Customer+Supplier",
+      "title": "Fleet goes unavailable after estimate before order",
+      "steps": "Estimate, pause supplier/tanker, submit booking.",
+      "uiAssertions": "Refresh/retry tells customer no longer available.",
+      "apiDatabaseAssertions": "Create endpoint rechecks availability and creates no invalid assignment.",
+      "cleanup": "Restore fleet and delete request."
+    },
+    {
+      "id": "NWS-QA-058",
+      "area": "WINDOW-CONCURRENCY",
+      "persona": "Customer",
+      "title": "Concurrent booking capacity overrun",
+      "steps": "Submit requests just below, at, and above configured fleet capacity concurrently.",
+      "uiAssertions": "UI doesn't overstate firm slots and reports uncertainty when necessary.",
+      "apiDatabaseAssertions": "No reservation race claims more simultaneous capacity than algorithm allows.",
+      "cleanup": "Delete cohort rows."
+    },
+    {
+      "id": "NWS-QA-059",
+      "area": "WINDOW-CONCURRENCY",
+      "persona": "Customer",
+      "title": "Queue isolation by distance",
+      "steps": "Create queues and fleet in two distant service zones and estimate both.",
+      "uiAssertions": "Each zone shows independent estimates and correct empty state.",
+      "apiDatabaseAssertions": "Out-of-radius queued deliveries/tankers do not influence the other zone.",
+      "cleanup": "Delete both zones' fixtures."
+    },
+    {
+      "id": "NWS-QA-060",
+      "area": "WINDOW-CONCURRENCY",
+      "persona": "Customer",
+      "title": "Window time zone and day boundary",
+      "steps": "Create test clock cases around midnight, month/year boundary and DST-like timezone offsets.",
+      "uiAssertions": "Local display is readable and no day shifts unexpectedly.",
+      "apiDatabaseAssertions": "API timestamps are valid UTC ISO; calculations use instant not locale string.",
+      "cleanup": "No persistent data."
+    },
+    {
+      "id": "NWS-QA-061",
+      "area": "WINDOW-CONCURRENCY",
+      "persona": "Customer",
+      "title": "Estimate changes after active delivery starts/ends",
+      "steps": "Estimate before dispatch, after dispatch, after completion; reload booking screen.",
+      "uiAssertions": "Displayed estimate changes when underlying fleet changes.",
+      "apiDatabaseAssertions": "Active order count/start/completion feed the schedule correctly.",
+      "cleanup": "Restore fixture lifecycle."
+    },
+    {
+      "id": "NWS-QA-062",
+      "area": "WINDOW-CONCURRENCY",
+      "persona": "Customer",
+      "title": "High concurrency repeatability and load",
+      "steps": "Run 50 estimates plus 20 request creates in bounded parallel batches.",
+      "uiAssertions": "No broken/loading-stuck UI; retries are bounded.",
+      "apiDatabaseAssertions": "No 5xx, duplicated records, deadlocks or cross-customer leaks; report latency.",
+      "cleanup": "Delete run-scoped dataset."
+    },
+    {
+      "id": "NWS-QA-063",
+      "area": "ORDER-DELIVERY",
+      "persona": "Customer+Supplier",
+      "title": "Marketplace booking to order detail",
+      "steps": "Book a valid active tanker, then open order detail/list and reload.",
+      "uiAssertions": "Order identifiers, address, quantity, water and amount agree across screens.",
+      "apiDatabaseAssertions": "Persisted order matches accepted quote and owner IDs.",
+      "cleanup": "Delete order graph."
+    },
+    {
+      "id": "NWS-QA-064",
+      "area": "ORDER-DELIVERY",
+      "persona": "Supplier",
+      "title": "Accept and reject incoming offer",
+      "steps": "Accept one request; reject another with valid reason; inspect incoming queue.",
+      "uiAssertions": "Accepted item moves to active work; rejected item leaves active queue with explanation.",
+      "apiDatabaseAssertions": "Only owner supplier can respond; statuses/history reflect action.",
+      "cleanup": "Delete test requests/offers/orders."
+    },
+    {
+      "id": "NWS-QA-065",
+      "area": "ORDER-DELIVERY",
+      "persona": "Supplier",
+      "title": "Dispatch transition and timing",
+      "steps": "Accept order, dispatch, reload customer and supplier tracking pages.",
+      "uiAssertions": "Timeline advances and dispatch time displays coherently.",
+      "apiDatabaseAssertions": "Only valid state transition; timestamps monotonic.",
+      "cleanup": "Delete order graph."
+    },
+    {
+      "id": "NWS-QA-066",
+      "area": "ORDER-DELIVERY",
+      "persona": "Supplier",
+      "title": "Arrival, OTP reveal and verification",
+      "steps": "Dispatch, mark arrived, test OTP before/after reveal and wrong/correct codes.",
+      "uiAssertions": "OTP visibility follows arrival rule; errors do not expose secret.",
+      "apiDatabaseAssertions": "Attempt limits/rate limiting/audit recovery verified.",
+      "cleanup": "Delete order and OTP records."
+    },
+    {
+      "id": "NWS-QA-067",
+      "area": "ORDER-DELIVERY",
+      "persona": "Supplier",
+      "title": "Complete delivery with valid and invalid OTP",
+      "steps": "Complete with valid OTP; try invalid/empty/malformed/replayed OTP.",
+      "uiAssertions": "Success is clear; invalid attempts leave order pending.",
+      "apiDatabaseAssertions": "Completion requires verification unless explicit audited admin recovery.",
+      "cleanup": "Delete order history."
+    },
+    {
+      "id": "NWS-QA-068",
+      "area": "ORDER-DELIVERY",
+      "persona": "Supplier",
+      "title": "Illegal state transitions",
+      "steps": "Try dispatch before accept, arrival before dispatch, completion before arrival, repeated transitions.",
+      "uiAssertions": "UI actions are hidden/disabled or show errors.",
+      "apiDatabaseAssertions": "API rejects illegal transitions and leaves state unchanged.",
+      "cleanup": "Delete test order."
+    },
+    {
+      "id": "NWS-QA-069",
+      "area": "ORDER-DELIVERY",
+      "persona": "Customer",
+      "title": "Cancel pending order with reason",
+      "steps": "Cancel before dispatch with valid/blank/overlong reason; reload.",
+      "uiAssertions": "Confirmation and resulting status are clear.",
+      "apiDatabaseAssertions": "Only allowed states cancel; reason stored with length validation.",
+      "cleanup": "Delete order graph."
+    },
+    {
+      "id": "NWS-QA-070",
+      "area": "ORDER-DELIVERY",
+      "persona": "Customer",
+      "title": "Cancel after dispatch boundary",
+      "steps": "Attempt cancellation after dispatch/arrival/completion.",
+      "uiAssertions": "UI explains unavailable action and preserves timeline.",
+      "apiDatabaseAssertions": "API refuses disallowed transition; no payment/order corruption.",
+      "cleanup": "Delete fixture."
+    },
+    {
+      "id": "NWS-QA-071",
+      "area": "ORDER-DELIVERY",
+      "persona": "Customer+Supplier",
+      "title": "Tracking ownership and live-location update",
+      "steps": "Supplier enables sharing, sends valid/invalid coordinates; customer tracks; third party probes.",
+      "uiAssertions": "Map/status updates and privacy messaging work; no horizontal overflow.",
+      "apiDatabaseAssertions": "Only assigned supplier can update; only authorized customer/supplier can read; admin denied if policy says so.",
+      "cleanup": "Delete order/location rows."
+    },
+    {
+      "id": "NWS-QA-072",
+      "area": "ORDER-DELIVERY",
+      "persona": "Customer",
+      "title": "Delivery timeline ordering and missing events",
+      "steps": "Inspect normal order and test partial/missing historical events.",
+      "uiAssertions": "Timeline is chronological, labels match current statuses, no crash on missing optional event.",
+      "apiDatabaseAssertions": "History API event order/timestamps match persisted transitions.",
+      "cleanup": "Delete fixtures."
+    },
+    {
+      "id": "NWS-QA-073",
+      "area": "ORDER-DELIVERY",
+      "persona": "Customer",
+      "title": "Review creation, duplicate and validation",
+      "steps": "Submit valid review after completed order; try pre-completion, duplicate, stars out of range, long text.",
+      "uiAssertions": "Review prompt appears only when eligible; confirmation and error are clear.",
+      "apiDatabaseAssertions": "One authorized review per completed order; aggregation updates once.",
+      "cleanup": "Delete review/order."
+    },
+    {
+      "id": "NWS-QA-074",
+      "area": "ORDER-DELIVERY",
+      "persona": "Admin",
+      "title": "Admin completion override audit",
+      "steps": "Use temp admin to complete an eligible stuck order with/without reason.",
+      "uiAssertions": "Confirmation dialog and audit reason are displayed/stored.",
+      "apiDatabaseAssertions": "Override records actor/reason and prevents normal invalid state corruption.",
+      "cleanup": "Delete order and audit rows in isolated DB."
+    },
+    {
+      "id": "NWS-QA-075",
+      "area": "PAYMENT-PREMIUM",
+      "persona": "Admin+Customer",
+      "title": "Premium upgrade without payment",
+      "steps": "Admin grants premium with 7-day term, then 30-day term; customer opens account.",
+      "uiAssertions": "No money/payment form is requested for the upgrade; correct term is visible.",
+      "apiDatabaseAssertions": "Admin-only term update persists exactly; no payment transaction is created.",
+      "cleanup": "Delete test customer/admin and audit fixture."
+    },
+    {
+      "id": "NWS-QA-076",
+      "area": "PAYMENT-PREMIUM",
+      "persona": "Admin+Customer",
+      "title": "Premium removal and standard conversion",
+      "steps": "Remove premium term; create a later order and inspect payment behavior.",
+      "uiAssertions": "Customer returns to standard COD/payment UI.",
+      "apiDatabaseAssertions": "New order snapshot is null/default; historical snapshots remain unchanged.",
+      "cleanup": "Delete customer/orders."
+    },
+    {
+      "id": "NWS-QA-077",
+      "area": "PAYMENT-PREMIUM",
+      "persona": "Customer+Supplier",
+      "title": "Premium checkout does not collect upfront",
+      "steps": "Premium customer books using deferred terms.",
+      "uiAssertions": "No upfront paid/received confirmation is shown; due term is stated clearly.",
+      "apiDatabaseAssertions": "Order stores term snapshot and does not mark payment complete.",
+      "cleanup": "Delete order/customer."
+    },
+    {
+      "id": "NWS-QA-078",
+      "area": "PAYMENT-PREMIUM",
+      "persona": "Supplier",
+      "title": "Hide payment received before premium delivery completion",
+      "steps": "Supplier reaches ARRIVED on premium order.",
+      "uiAssertions": "Mark Payment Received control is absent for premium customer.",
+      "apiDatabaseAssertions": "API payment-received call returns conflict before completion.",
+      "cleanup": "Delete order."
+    },
+    {
+      "id": "NWS-QA-079",
+      "area": "PAYMENT-PREMIUM",
+      "persona": "Supplier",
+      "title": "Premium payment after delivery completion",
+      "steps": "Complete premium order, then confirm payment received.",
+      "uiAssertions": "Payment control appears only after delivery completion and reflects state.",
+      "apiDatabaseAssertions": "paymentDueAt equals completedAt plus stored term; payment completes once.",
+      "cleanup": "Delete payment/order rows."
+    },
+    {
+      "id": "NWS-QA-080",
+      "area": "PAYMENT-PREMIUM",
+      "persona": "Customer+Supplier",
+      "title": "Seven-day due-date math",
+      "steps": "Complete premium 7-day order around midnight/month/year boundary.",
+      "uiAssertions": "Due-date text uses correct local timezone and calendar date.",
+      "apiDatabaseAssertions": "Due date is exact completion instant plus 7 days in UTC.",
+      "cleanup": "Delete fixture."
+    },
+    {
+      "id": "NWS-QA-081",
+      "area": "PAYMENT-PREMIUM",
+      "persona": "Customer+Supplier",
+      "title": "Thirty-day due-date math and snapshot",
+      "steps": "Set 30-day term, create order, change customer's term, complete old order.",
+      "uiAssertions": "Old order retains original 30-day promise; future orders use new term.",
+      "apiDatabaseAssertions": "Immutable per-order term snapshot drives due date.",
+      "cleanup": "Delete all related data."
+    },
+    {
+      "id": "NWS-QA-082",
+      "area": "PAYMENT-PREMIUM",
+      "persona": "Supplier",
+      "title": "Standard customer COD remains unchanged",
+      "steps": "Run standard customer through arrival and COD payment receipt.",
+      "uiAssertions": "Standard flow still presents payment received at its intended point.",
+      "apiDatabaseAssertions": "Premium checks do not change standard payment state semantics.",
+      "cleanup": "Delete fixture."
+    },
+    {
+      "id": "NWS-QA-083",
+      "area": "PAYMENT-PREMIUM",
+      "persona": "Admin",
+      "title": "Premium term validation and role protection",
+      "steps": "Try 0, negative, fractional, unsupported and excessive terms; call as customer/supplier.",
+      "uiAssertions": "Admin form validates and shows safe errors.",
+      "apiDatabaseAssertions": "Only configured allowed terms/admin role accepted; invalid updates do not persist.",
+      "cleanup": "Restore customer state."
+    },
+    {
+      "id": "NWS-QA-084",
+      "area": "PAYMENT-PREMIUM",
+      "persona": "Customer+Supplier",
+      "title": "Payment idempotency and duplicate confirmation",
+      "steps": "Submit receipt twice concurrently; reopen payment screen.",
+      "uiAssertions": "One success and consistent paid status; no duplicate toast loop.",
+      "apiDatabaseAssertions": "One payment completion record; duplicate receives idempotent result/conflict.",
+      "cleanup": "Delete payment/order."
+    },
+    {
+      "id": "NWS-QA-085",
+      "area": "PAYMENT-PREMIUM",
+      "persona": "Admin+Customer",
+      "title": "Customer premium list and filters",
+      "steps": "Search premium and standard customers, change terms, paginate/reload.",
+      "uiAssertions": "Badges/term values and filters remain correct.",
+      "apiDatabaseAssertions": "Admin list totals and term fields match database.",
+      "cleanup": "Delete synthetic customer."
+    },
+    {
+      "id": "NWS-QA-086",
+      "area": "PAYMENT-PREMIUM",
+      "persona": "Customer",
+      "title": "Payment helper copy matches term snapshot",
+      "steps": "Open premium order before/after delivery and standard order.",
+      "uiAssertions": "No COD/upfront copy contradicts deferred banner or status.",
+      "apiDatabaseAssertions": "Rendered helper derives from order snapshot, not mutable customer flag.",
+      "cleanup": "Delete orders."
+    },
+    {
+      "id": "NWS-QA-087",
+      "area": "SUPPLIER",
+      "persona": "Supplier",
+      "title": "Supplier dashboard request queue",
+      "steps": "Sign in as approved supplier; inspect pending, accepted, rejected and empty queues.",
+      "uiAssertions": "Counts, tabs, loading and empty states match visible rows.",
+      "apiDatabaseAssertions": "Requests limited to supplier's eligible service area/fleet.",
+      "cleanup": "Delete supplier and queue fixtures."
+    },
+    {
+      "id": "NWS-QA-088",
+      "area": "SUPPLIER",
+      "persona": "Supplier",
+      "title": "Availability toggle pending versus approved",
+      "steps": "Toggle availability before and after admin approval.",
+      "uiAssertions": "Pending supplier cannot claim active service; approved supplier toggle reflects immediately.",
+      "apiDatabaseAssertions": "Backend rejects availability for pending supplier.",
+      "cleanup": "Restore/delete supplier."
+    },
+    {
+      "id": "NWS-QA-089",
+      "area": "SUPPLIER",
+      "persona": "Supplier",
+      "title": "Service location create, update and reload",
+      "steps": "Save new service pin, update it, reload, test invalid location.",
+      "uiAssertions": "Map and saved coordinates stay consistent.",
+      "apiDatabaseAssertions": "Only authenticated owner changes profile; validation applied.",
+      "cleanup": "Delete supplier."
+    },
+    {
+      "id": "NWS-QA-090",
+      "area": "SUPPLIER",
+      "persona": "Supplier",
+      "title": "One tanker per supplier account constraint",
+      "steps": "Create first tanker, then attempt second through UI, API and parallel requests.",
+      "uiAssertions": "UI explains fleet limit and does not display duplicate vehicle.",
+      "apiDatabaseAssertions": "DB/API enforce one tanker even under race.",
+      "cleanup": "Delete tankers and supplier."
+    },
+    {
+      "id": "NWS-QA-091",
+      "area": "SUPPLIER",
+      "persona": "Supplier",
+      "title": "Tanker creation required fields and boundaries",
+      "steps": "Test missing/invalid capacity, type, registration number and description limits.",
+      "uiAssertions": "Validation is field-specific; corrected form submits.",
+      "apiDatabaseAssertions": "Server strict schema rejects unknown/invalid fields.",
+      "cleanup": "Delete successful tanker."
+    },
+    {
+      "id": "NWS-QA-092",
+      "area": "SUPPLIER",
+      "persona": "Supplier",
+      "title": "Tanker photos upload/order/cover/delete",
+      "steps": "Upload valid photos, reorder, set cover, delete; try invalid signature/size.",
+      "uiAssertions": "Gallery order and cover persist; invalid files fail accessibly.",
+      "apiDatabaseAssertions": "Owner-only photo operations; object metadata and DB rows agree.",
+      "cleanup": "Remove test files/metadata."
+    },
+    {
+      "id": "NWS-QA-093",
+      "area": "SUPPLIER",
+      "persona": "Supplier",
+      "title": "Maintenance/paused tanker behavior",
+      "steps": "Set tanker inactive/maintenance then active; attempt customer booking while paused.",
+      "uiAssertions": "Status label and booking availability update.",
+      "apiDatabaseAssertions": "Inactive tanker excluded from estimate/marketplace.",
+      "cleanup": "Restore tanker status."
+    },
+    {
+      "id": "NWS-QA-094",
+      "area": "SUPPLIER",
+      "persona": "Supplier",
+      "title": "Supplier period analytics filters",
+      "steps": "Select daily, weekly, monthly and yearly analytics with synthetic delivered orders.",
+      "uiAssertions": "Counts/earnings change per filter and show empty/zero states correctly.",
+      "apiDatabaseAssertions": "Totals equal eligible delivered records only; date boundaries are correct.",
+      "cleanup": "Delete orders."
+    },
+    {
+      "id": "NWS-QA-095",
+      "area": "SUPPLIER",
+      "persona": "Supplier",
+      "title": "Per-tanker analytics selection",
+      "steps": "Select each tanker and compare to aggregate fleet and no-selection states.",
+      "uiAssertions": "Selected tanker label/chart/table agree.",
+      "apiDatabaseAssertions": "Tanker scope filters orders and earnings without cross-supplier leakage.",
+      "cleanup": "Delete fixtures."
+    },
+    {
+      "id": "NWS-QA-096",
+      "area": "SUPPLIER",
+      "persona": "Supplier",
+      "title": "Supplier cannot view another supplier's data",
+      "steps": "Change tanker/order IDs and query params to other supplier fixtures.",
+      "uiAssertions": "Private data remains unavailable in UI.",
+      "apiDatabaseAssertions": "API enforces owner relationship on profile, analytics and fleet operations.",
+      "cleanup": "Delete both suppliers."
+    },
+    {
+      "id": "NWS-QA-097",
+      "area": "SUPPLIER",
+      "persona": "Supplier",
+      "title": "Supplier order detail and customer privacy",
+      "steps": "Open own assigned order and another order; inspect address/contact visibility.",
+      "uiAssertions": "Only operationally required customer details appear.",
+      "apiDatabaseAssertions": "Authorization checks ownership/assignment and redacts unauthorized fields.",
+      "cleanup": "Delete fixtures."
+    },
+    {
+      "id": "NWS-QA-098",
+      "area": "SUPPLIER",
+      "persona": "Supplier",
+      "title": "Minimal supplier navigation and mobile actions",
+      "steps": "Traverse supplier dashboard at all viewports; use queue and primary actions.",
+      "uiAssertions": "Only essential supplier tools are prominent; touch targets and layout work.",
+      "apiDatabaseAssertions": "No unrelated admin/customer data calls leak to supplier.",
+      "cleanup": "No data."
+    },
+    {
+      "id": "NWS-QA-099",
+      "area": "ADMIN",
+      "persona": "Admin",
+      "title": "Temporary admin login, dashboard and logout",
+      "steps": "Create unique local test admin; navigate all admin sections; logout and replay token.",
+      "uiAssertions": "Admin pages load and session closes securely.",
+      "apiDatabaseAssertions": "ADMIN endpoints accept only valid admin; cleanup removes admin afterward.",
+      "cleanup": "Delete temp admin and its test audit rows."
+    },
+    {
+      "id": "NWS-QA-100",
+      "area": "ADMIN",
+      "persona": "Admin",
+      "title": "Supplier approval UI and API audit",
+      "steps": "Approve a pending synthetic supplier from review queue.",
+      "uiAssertions": "Row leaves pending list and approved filter includes supplier.",
+      "apiDatabaseAssertions": "Status changes once; actor/notification recorded as defined.",
+      "cleanup": "Delete fixture/audit."
+    },
+    {
+      "id": "NWS-QA-101",
+      "area": "ADMIN",
+      "persona": "Admin",
+      "title": "Supplier rejection requires reason",
+      "steps": "Try empty rejection then valid reason; inspect rejected filter and supplier view.",
+      "uiAssertions": "Empty reason blocks; valid decision and explanation persist.",
+      "apiDatabaseAssertions": "Reject endpoint validates notes and status.",
+      "cleanup": "Delete fixture."
+    },
+    {
+      "id": "NWS-QA-102",
+      "area": "ADMIN",
+      "persona": "Admin",
+      "title": "Supplier re-review/reapproval",
+      "steps": "Reject then approve eligible supplier; inspect status history/notification.",
+      "uiAssertions": "Reapproval action is available only when permitted and status updates.",
+      "apiDatabaseAssertions": "Audit events preserve both transitions.",
+      "cleanup": "Delete fixture and test-only audit rows."
+    },
+    {
+      "id": "NWS-QA-103",
+      "area": "ADMIN",
+      "persona": "Admin",
+      "title": "Tanker approval and history actor",
+      "steps": "Approve pending tanker via UI; open review history and API history.",
+      "uiAssertions": "Active filter contains tanker and history names correct admin actor.",
+      "apiDatabaseAssertions": "One history row with actor/status transition; active fleet now includes tanker.",
+      "cleanup": "Delete tanker and local test history."
+    },
+    {
+      "id": "NWS-QA-104",
+      "area": "ADMIN",
+      "persona": "Admin",
+      "title": "Tanker rejection reason and reapproval",
+      "steps": "Reject with reason, view rejected filter, reapprove, inspect history.",
+      "uiAssertions": "Reason and status badge update through each transition.",
+      "apiDatabaseAssertions": "History sequence and actor IDs correct.",
+      "cleanup": "Delete tanker/history in isolated test DB."
+    },
+    {
+      "id": "NWS-QA-105",
+      "area": "ADMIN",
+      "persona": "Admin",
+      "title": "Tanker approval concurrency",
+      "steps": "Two admins approve/reject same tanker concurrently.",
+      "uiAssertions": "UI resolves stale row and displays one authoritative result.",
+      "apiDatabaseAssertions": "One valid transition; no duplicate conflicting history.",
+      "cleanup": "Delete fixture/audit."
+    },
+    {
+      "id": "NWS-QA-106",
+      "area": "ADMIN",
+      "persona": "Admin",
+      "title": "Pricing rule create/edit/disable",
+      "steps": "Create valid rule, edit price/scope, disable; inspect quote after each.",
+      "uiAssertions": "Changes reflect after reload and totals are formatted.",
+      "apiDatabaseAssertions": "Only admins mutate; quote uses active matching rule; history retained.",
+      "cleanup": "Restore original rules; delete temporary rule/history."
+    },
+    {
+      "id": "NWS-QA-107",
+      "area": "ADMIN",
+      "persona": "Admin",
+      "title": "Pricing rule overlap and boundary precedence",
+      "steps": "Create overlapping capacity/water/radius/quantity rules and boundary quotes.",
+      "uiAssertions": "Quote identifies stable applicable price and no confusing duplicate price.",
+      "apiDatabaseAssertions": "Precedence/overlap contract deterministic; no zero/negative price.",
+      "cleanup": "Delete temporary rules."
+    },
+    {
+      "id": "NWS-QA-108",
+      "area": "ADMIN",
+      "persona": "Admin",
+      "title": "Admin dashboard counts and filters",
+      "steps": "Create known users/orders/suppliers; compare cards and filters.",
+      "uiAssertions": "Counts, status tabs and page totals agree.",
+      "apiDatabaseAssertions": "Dashboard data aggregates correct records and excludes unrelated statuses.",
+      "cleanup": "Delete synthetic data."
+    },
+    {
+      "id": "NWS-QA-109",
+      "area": "ADMIN",
+      "persona": "Admin",
+      "title": "Admin order search, status filters and pagination",
+      "steps": "Search exact/partial IDs, filter statuses, paginate and clear search.",
+      "uiAssertions": "Rows and empty states match filters; no stale results.",
+      "apiDatabaseAssertions": "Query filtering/pagination totals and ownership/admin scope correct.",
+      "cleanup": "Delete test orders."
+    },
+    {
+      "id": "NWS-QA-110",
+      "area": "ADMIN",
+      "persona": "Admin",
+      "title": "Admin order completion override",
+      "steps": "Complete eligible order, reject invalid target, retry completed target.",
+      "uiAssertions": "Dialog requires intended confirmation and records reason.",
+      "apiDatabaseAssertions": "Only allowed override; audit actor/reason and status history correct.",
+      "cleanup": "Delete order/audit."
+    },
+    {
+      "id": "NWS-QA-111",
+      "area": "ADMIN",
+      "persona": "Admin",
+      "title": "Customer premium term management",
+      "steps": "Search customer, grant 7/30-day, change term, remove premium.",
+      "uiAssertions": "Badge and term controls reflect exact state after reload.",
+      "apiDatabaseAssertions": "Admin-only endpoint validates allowed terms and future order snapshot.",
+      "cleanup": "Delete customer."
+    },
+    {
+      "id": "NWS-QA-112",
+      "area": "ADMIN",
+      "persona": "Admin",
+      "title": "Suspend and restore customer/supplier",
+      "steps": "Suspend synthetic account; verify login/action blocked; unsuspend and retry.",
+      "uiAssertions": "Status is visible and access recovers on unsuspend.",
+      "apiDatabaseAssertions": "Role-specific suspension enforced consistently; history/notification recorded.",
+      "cleanup": "Delete synthetic user."
+    },
+    {
+      "id": "NWS-QA-113",
+      "area": "ADMIN",
+      "persona": "Admin",
+      "title": "Admin analytics fleet/tanker selection",
+      "steps": "Choose each tanker and daily/weekly/monthly/yearly filter.",
+      "uiAssertions": "Charts, delivered counts, revenue and payments update with selection.",
+      "apiDatabaseAssertions": "Numbers match synthetic delivered/payment rows and period boundaries.",
+      "cleanup": "Delete fixture data."
+    },
+    {
+      "id": "NWS-QA-114",
+      "area": "ADMIN",
+      "persona": "Admin",
+      "title": "Admin responsive information architecture",
+      "steps": "Navigate dashboard, orders, customers, tankers, suppliers, pricing and analytics at all viewports.",
+      "uiAssertions": "Sections remain findable; tables/cards adapt; no clipped controls.",
+      "apiDatabaseAssertions": "All API calls remain authorized and only selected filters are sent.",
+      "cleanup": "No data."
+    },
+    {
+      "id": "NWS-QA-115",
+      "area": "ADMIN",
+      "persona": "Admin",
+      "title": "Admin role exclusion and invalid IDs",
+      "steps": "Customer/supplier call admin routes; admin supplies malformed/nonexistent resource IDs.",
+      "uiAssertions": "No unauthorized controls or crashes.",
+      "apiDatabaseAssertions": "401/403/404/validation responses are safe and state unchanged.",
+      "cleanup": "No data."
+    },
+    {
+      "id": "NWS-QA-116",
+      "area": "PLATFORM",
+      "persona": "All roles",
+      "title": "Network failure, timeout and retry",
+      "steps": "Block selected API calls, timeout, recover network, retry.",
+      "uiAssertions": "Loading ends, error is actionable, retry recovers without duplicate mutation.",
+      "apiDatabaseAssertions": "No writes on failed requests; retries safe/idempotent.",
+      "cleanup": "Delete any run-scoped rows."
+    },
+    {
+      "id": "NWS-QA-117",
+      "area": "PLATFORM",
+      "persona": "All roles",
+      "title": "Slow API loading and empty states",
+      "steps": "Delay APIs on public, customer, supplier and admin pages; test zero data.",
+      "uiAssertions": "Skeleton/spinner does not shift badly; empty state is clear.",
+      "apiDatabaseAssertions": "No repeated request storm; API errors handled.",
+      "cleanup": "No data."
+    },
+    {
+      "id": "NWS-QA-118",
+      "area": "PLATFORM",
+      "persona": "All roles",
+      "title": "Accessibility keyboard and screen-reader semantics",
+      "steps": "Keyboard-only traverse forms/dialogs/navigation; inspect labels, errors, landmarks and focus.",
+      "uiAssertions": "Visible focus, logical order, semantic names, dialog focus management and contrast.",
+      "apiDatabaseAssertions": "Forms expose validation without bypassing backend rules.",
+      "cleanup": "No data."
+    },
+    {
+      "id": "NWS-QA-119",
+      "area": "PLATFORM",
+      "persona": "All roles",
+      "title": "XSS, injection and unsafe text",
+      "steps": "Enter HTML/script/SQL-like payload in names, notes, address, rejection and review fields.",
+      "uiAssertions": "Text renders escaped; no script execution or broken layout.",
+      "apiDatabaseAssertions": "Parameterized queries; output stored as data; error responses reveal no stack/secrets.",
+      "cleanup": "Delete fixtures."
+    },
+    {
+      "id": "NWS-QA-120",
+      "area": "PLATFORM",
+      "persona": "All roles",
+      "title": "Refresh, deep link and browser-history resilience",
+      "steps": "Deep-link to public/protected detail, reload, back/forward, open second tab.",
+      "uiAssertions": "Correct route/session behavior; no blank page/hydration errors.",
+      "apiDatabaseAssertions": "API authorization remains enforced independent of client routing.",
+      "cleanup": "Delete fixtures."
+    }
+  ],
+  "expandedCaseCount": 960
+}

@@ -1,0 +1,16 @@
+{
+  "name": "nws-browser-audit",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Browser checks for NWS customer, supplier, and admin workflows.",
+  "scripts": {
+    "test": "powershell -NoProfile -ExecutionPolicy Bypass -File .\\scripts\\run-tests.ps1",
+    "test:raw": "playwright test --project=chrome",
+    "test:headed": "playwright test --headed --project=chrome",
+    "report": "playwright show-report playwright-report",
+    "evidence:zip": "powershell -NoProfile -ExecutionPolicy Bypass -File .\\scripts\\package-evidence.ps1"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.55.0"
+  }
+}

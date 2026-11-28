@@ -1,0 +1,79 @@
+# OPTIONAL self-contained setup: starts its OWN PostgreSQL with its OWN named
+# volume (water_tanker_standalone_pgdata) under a separate Compose project
+# name, so it never touches the existing database/network used by
+# docker-compose.yml. It starts EMPTY — run the seed and create-admin
+# commands from README.md afterwards.
+#
+#   docker compose -f docker-compose.standalone.yml up -d --build
+#
+# Never add -v to "down" unless you intend to delete THIS stack's data.
+name: water-tanker-standalone
+
+services:
+  postgres:
+    image: postgres:16-alpine
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: ${POSTGRES_USER:-water_tanker}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?Set POSTGRES_PASSWORD in your .env file}
+      POSTGRES_DB: ${POSTGRES_DB:-water_tanker_db}
+    volumes:
+      - water_tanker_standalone_pgdata:/var/lib/postgresql/data
+    ports:
+      - "5432:5432"
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER:-water_tanker} -d ${POSTGRES_DB:-water_tanker_db}"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+  backend:
+    build:
+      context: ./backend
+      dockerfile: Dockerfile
+    restart: unless-stopped
+    depends_on:
+      postgres:
+        condition: service_healthy
+    environment:
+      # Local browser runs use HTTP; production mode would mark refresh cookies
+      # Secure and browsers would not send them back on localhost.
+      NODE_ENV: development
+      PORT: 4000
+      CLIENT_ORIGIN: ${CLIENT_ORIGIN:-http://localhost:3000}
+      DATABASE_URL: postgresql://${POSTGRES_USER:-water_tanker}:${POSTGRES_PASSWORD}@postgres:5432/${POSTGRES_DB:-water_tanker_db}?schema=public&connection_limit=70
+      JWT_ACCESS_SECRET: ${JWT_ACCESS_SECRET:?Set JWT_ACCESS_SECRET in your .env file}
+      JWT_ACCESS_EXPIRES_IN: ${JWT_ACCESS_EXPIRES_IN:-15m}
+      JWT_REFRESH_SECRET: ${JWT_REFRESH_SECRET:?Set JWT_REFRESH_SECRET in your .env file}
+      JWT_REFRESH_EXPIRES_IN: ${JWT_REFRESH_EXPIRES_IN:-7d}
+      CLOUDINARY_CLOUD_NAME: ${CLOUDINARY_CLOUD_NAME:-}
+      CLOUDINARY_API_KEY: ${CLOUDINARY_API_KEY:-}
+      CLOUDINARY_API_SECRET: ${CLOUDINARY_API_SECRET:-}
+      RATE_LIMIT_WINDOW_MS: ${RATE_LIMIT_WINDOW_MS:-900000}
+      RATE_LIMIT_MAX_REQUESTS: ${RATE_LIMIT_MAX_REQUESTS:-1500}
+      AUTH_RATE_LIMIT_MAX: ${AUTH_RATE_LIMIT_MAX:-10}
+      TRUST_PROXY: ${TRUST_PROXY:-}
+      ADMIN_BOOTSTRAP_TOKEN: ${ADMIN_BOOTSTRAP_TOKEN:-}
+      SEARCH_RADIUS_KM: ${SEARCH_RADIUS_KM:-6}
+      SERVICE_TIME_ZONE: ${SERVICE_TIME_ZONE:-Asia/Kolkata}
+      SERVICE_OPEN_HOUR: ${SERVICE_OPEN_HOUR:-0}
+      SERVICE_CLOSE_HOUR: ${SERVICE_CLOSE_HOUR:-24}
+      TANKER_CYCLE_MINUTES: ${TANKER_CYCLE_MINUTES:-90}
+      INTERNAL_CRON_SECRET: ${INTERNAL_CRON_SECRET:-test-internal-cron-secret-32-chars-long}
+    ports:
+      - "${BACKEND_PORT:-4000}:4000"
+
+  web:
+    build:
+      context: ./web
+      dockerfile: Dockerfile
+      args:
+        NEXT_PUBLIC_API_URL: ${NEXT_PUBLIC_API_URL:-http://localhost:4000}
+    restart: unless-stopped
+    depends_on:
+      - backend
+    ports:
+      - "${WEB_PORT:-3000}:3000"
+
+volumes:
+  water_tanker_standalone_pgdata:

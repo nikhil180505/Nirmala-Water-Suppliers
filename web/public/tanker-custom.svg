@@ -1,0 +1,82 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 650 360" width="100%" height="100%">
+  <defs>
+    <linearGradient id="tcTank" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#F0FDFA" />
+      <stop offset="25%" stop-color="#2DD4BF" />
+      <stop offset="70%" stop-color="#0F766E" />
+      <stop offset="100%" stop-color="#115E59" />
+    </linearGradient>
+    <linearGradient id="tcCab" x1="0%" y1="0%" x2="100%" y2="60%">
+      <stop offset="0%" stop-color="#FFFFFF" />
+      <stop offset="60%" stop-color="#F1F5F9" />
+      <stop offset="100%" stop-color="#94A3B8" />
+    </linearGradient>
+    <linearGradient id="tcWheel" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#1E293B" />
+      <stop offset="100%" stop-color="#0F172A" />
+    </linearGradient>
+    <filter id="tcShadow">
+      <feDropShadow dx="0" dy="8" stdDeviation="10" flood-color="#000000" flood-opacity="0.35" />
+    </filter>
+  </defs>
+
+  <ellipse cx="325" cy="315" rx="290" ry="16" fill="#000000" opacity="0.4" filter="blur(6px)" />
+
+  <g filter="url(#tcShadow)">
+    <rect x="60" y="255" width="520" height="20" rx="3" fill="#475569" />
+    <rect x="65" y="215" width="40" height="42" rx="4" fill="#1E293B" stroke="#0D9488" stroke-width="1.5" />
+    <circle cx="85" cy="236" r="10" fill="#0F766E" />
+
+    <rect x="100" y="120" width="310" height="142" rx="30" fill="url(#tcTank)" stroke="#99F6E4" stroke-width="1.5" />
+    <path d="M 110 120 C 65 120 65 262 110 262 Z" fill="#0F766E" stroke="#99F6E4" stroke-width="1.5" />
+    <path d="M 105 128 Q 250 123 400 128 L 395 142 Q 250 137 110 142 Z" fill="#FFFFFF" opacity="0.75" />
+    
+    <line x1="200" y1="120" x2="200" y2="262" stroke="#FFFFFF" stroke-opacity="0.35" stroke-width="2.5" />
+    <line x1="300" y1="120" x2="300" y2="262" stroke="#FFFFFF" stroke-opacity="0.35" stroke-width="2.5" />
+
+    <!-- NWS Logo on Tank -->
+    <text x="210" y="195" font-family="'Segoe UI', sans-serif" font-size="30" font-weight="900" fill="#FFFFFF">
+      NWS
+    </text>
+    <rect x="210" y="212" width="115" height="18" rx="9" fill="#134E4A" opacity="0.85" />
+    <text x="267" y="224" font-family="'Segoe UI', sans-serif" font-size="9" font-weight="700" fill="#2DD4BF" text-anchor="middle">
+      CUSTOM FLEET
+    </text>
+
+    <!-- Top Manholes -->
+    <rect x="180" y="106" width="35" height="14" rx="3" fill="#CBD5E1" stroke="#334155" stroke-width="1.5" />
+    <rect x="280" y="106" width="35" height="14" rx="3" fill="#CBD5E1" stroke="#334155" stroke-width="1.5" />
+
+    <!-- Truck Cab -->
+    <path d="M 410 260 L 410 138 Q 412 125 425 122 L 505 122 Q 535 130 550 165 L 585 220 Q 595 240 595 265 L 595 272 L 565 272 L 555 260 Z" fill="url(#tcCab)" stroke="#CBD5E1" />
+    <path d="M 410 140 L 410 122 Q 415 115 430 112 L 495 112 Q 515 115 530 132 L 542 152 L 515 136 Z" fill="#0D9488" />
+    <!-- Windshield -->
+    <path d="M 500 130 L 542 160 L 570 210 L 495 210 Z" fill="#0F172A" />
+    <path d="M 505 136 L 536 162 L 522 205 L 500 205 Z" fill="#2DD4BF" opacity="0.35" />
+    <!-- Side window -->
+    <rect x="425" y="138" width="60" height="68" rx="3" fill="#0F172A" />
+    <!-- Headlight -->
+    <polygon points="585,220 595,220 593,235 580,235" fill="#F8FAFC" stroke="#2DD4BF" />
+    <rect x="550" y="260" width="50" height="15" rx="3" fill="#64748B" />
+
+    <!-- Wheels -->
+    <g transform="translate(150, 275)">
+      <circle cx="0" cy="0" r="34" fill="url(#tcWheel)" />
+      <circle cx="0" cy="0" r="20" fill="#94A3B8" stroke="#1E293B" stroke-width="2" />
+      <circle cx="0" cy="0" r="10" fill="#0F172A" />
+      <circle cx="0" cy="0" r="4" fill="#2DD4BF" />
+    </g>
+    <g transform="translate(230, 275)">
+      <circle cx="0" cy="0" r="34" fill="url(#tcWheel)" />
+      <circle cx="0" cy="0" r="20" fill="#94A3B8" stroke="#1E293B" stroke-width="2" />
+      <circle cx="0" cy="0" r="10" fill="#0F172A" />
+      <circle cx="0" cy="0" r="4" fill="#2DD4BF" />
+    </g>
+    <g transform="translate(510, 275)">
+      <circle cx="0" cy="0" r="34" fill="url(#tcWheel)" />
+      <circle cx="0" cy="0" r="20" fill="#94A3B8" stroke="#1E293B" stroke-width="2" />
+      <circle cx="0" cy="0" r="10" fill="#0F172A" />
+      <circle cx="0" cy="0" r="4" fill="#2DD4BF" />
+    </g>
+  </g>
+</svg>

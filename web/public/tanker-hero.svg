@@ -1,0 +1,238 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 450" width="100%" height="100%">
+  <defs>
+    <linearGradient id="skyGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#071328" />
+      <stop offset="50%" stop-color="#0B1E3F" />
+      <stop offset="100%" stop-color="#082952" />
+    </linearGradient>
+    <linearGradient id="cabGrad" x1="0%" y1="0%" x2="100%" y2="50%">
+      <stop offset="0%" stop-color="#FFFFFF" />
+      <stop offset="50%" stop-color="#E2E8F0" />
+      <stop offset="100%" stop-color="#94A3B8" />
+    </linearGradient>
+    <linearGradient id="cabBlue" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#1E6DEB" />
+      <stop offset="100%" stop-color="#0D47A1" />
+    </linearGradient>
+    <linearGradient id="tankGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#E0F2FE" />
+      <stop offset="18%" stop-color="#BAE6FD" />
+      <stop offset="45%" stop-color="#38BDF8" />
+      <stop offset="70%" stop-color="#0284C7" />
+      <stop offset="100%" stop-color="#0369A1" />
+    </linearGradient>
+    <linearGradient id="tankHighlight" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.9" />
+      <stop offset="100%" stop-color="#FFFFFF" stop-opacity="0" />
+    </linearGradient>
+    <linearGradient id="metalGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#64748B" />
+      <stop offset="50%" stop-color="#CBD5E1" />
+      <stop offset="100%" stop-color="#475569" />
+    </linearGradient>
+    <linearGradient id="wheelGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#1E293B" />
+      <stop offset="100%" stop-color="#0F172A" />
+    </linearGradient>
+    <linearGradient id="rimGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#E2E8F0" />
+      <stop offset="50%" stop-color="#94A3B8" />
+      <stop offset="100%" stop-color="#475569" />
+    </linearGradient>
+    <linearGradient id="glowAqua" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#38BDF8" stop-opacity="0.4" />
+      <stop offset="100%" stop-color="#06B6D4" stop-opacity="0" />
+    </linearGradient>
+    <filter id="shadowDrop" x="-10%" y="-10%" width="120%" height="130%">
+      <feDropShadow dx="0" dy="12" stdDeviation="16" flood-color="#000000" flood-opacity="0.45" />
+    </filter>
+  </defs>
+
+  <!-- Ambient Shadow underneath -->
+  <ellipse cx="400" cy="385" rx="350" ry="24" fill="#000000" opacity="0.6" filter="blur(8px)" />
+
+  <g filter="url(#shadowDrop)">
+    <!-- Chassis / Frame -->
+    <rect x="90" y="315" width="620" height="26" rx="4" fill="url(#metalGrad)" />
+    <!-- Rear Bumper & Mudguards -->
+    <path d="M 80 300 L 110 300 L 110 335 L 75 335 Z" fill="#334155" />
+    <rect x="75" y="332" width="25" height="12" rx="2" fill="#DC2626" />
+    <rect x="75" y="334" width="8" height="8" rx="1" fill="#F59E0B" />
+
+    <!-- Storage boxes / Side panels -->
+    <rect x="235" y="318" width="130" height="28" rx="4" fill="#1E293B" stroke="#475569" stroke-width="1.5" />
+    <rect x="245" y="325" width="45" height="14" rx="2" fill="#334155" />
+    <circle cx="282" cy="332" r="2" fill="#94A3B8" />
+
+    <!-- Water Delivery Hose Reel & Valves -->
+    <rect x="95" y="275" width="45" height="42" rx="6" fill="#1E293B" stroke="#0284C7" stroke-width="2" />
+    <circle cx="117" cy="296" r="14" fill="#0369A1" stroke="#38BDF8" stroke-width="2" />
+    <circle cx="117" cy="296" r="6" fill="#E0F2FE" />
+    <path d="M 125 310 Q 140 335 170 330" fill="none" stroke="#F59E0B" stroke-width="5" stroke-linecap="round" />
+
+    <!-- TANK BODY -->
+    <!-- Tank Supports -->
+    <path d="M 160 315 L 175 250 L 195 250 L 210 315 Z" fill="#334155" />
+    <path d="M 370 315 L 385 250 L 405 250 L 420 315 Z" fill="#334155" />
+    <!-- Main Tank Ellipse Cylinder -->
+    <rect x="135" y="140" width="375" height="175" rx="36" fill="url(#tankGrad)" stroke="#E0F2FE" stroke-width="2" />
+    <!-- Rear Domed End -->
+    <path d="M 145 140 C 95 140 95 315 145 315 Z" fill="#0284C7" stroke="#E0F2FE" stroke-width="2" />
+    <!-- Front Dome -->
+    <path d="M 500 140 C 515 140 520 315 500 315 Z" fill="#0369A1" opacity="0.6" />
+
+    <!-- Tank Specular Highlight -->
+    <path d="M 140 148 Q 320 142 500 148 L 495 168 Q 320 162 145 168 Z" fill="url(#tankHighlight)" />
+    <path d="M 145 176 Q 320 172 490 176 L 485 184 Q 320 180 150 184 Z" fill="#FFFFFF" opacity="0.3" />
+
+    <!-- Tank Structural Ribs -->
+    <line x1="230" y1="140" x2="230" y2="315" stroke="#FFFFFF" stroke-opacity="0.35" stroke-width="3" />
+    <line x1="335" y1="140" x2="335" y2="315" stroke="#FFFFFF" stroke-opacity="0.35" stroke-width="3" />
+    <line x1="435" y1="140" x2="435" y2="315" stroke="#FFFFFF" stroke-opacity="0.35" stroke-width="3" />
+
+    <!-- Top Manholes / Catwalk -->
+    <rect x="180" y="130" width="280" height="10" rx="3" fill="#64748B" />
+    <rect x="220" y="118" width="40" height="14" rx="4" fill="#CBD5E1" stroke="#334155" stroke-width="2" />
+    <rect x="345" y="118" width="40" height="14" rx="4" fill="#CBD5E1" stroke="#334155" stroke-width="2" />
+    <!-- Top Safety Railing -->
+    <line x1="170" y1="120" x2="470" y2="120" stroke="#94A3B8" stroke-width="3" />
+    <line x1="200" y1="120" x2="200" y2="135" stroke="#94A3B8" stroke-width="2.5" />
+    <line x1="310" y1="120" x2="310" y2="135" stroke="#94A3B8" stroke-width="2.5" />
+    <line x1="420" y1="120" x2="420" y2="135" stroke="#94A3B8" stroke-width="2.5" />
+    <!-- Rear Ladder -->
+    <line x1="130" y1="130" x2="130" y2="315" stroke="#94A3B8" stroke-width="3" />
+    <line x1="140" y1="130" x2="140" y2="315" stroke="#94A3B8" stroke-width="3" />
+    <line x1="130" y1="170" x2="140" y2="170" stroke="#94A3B8" stroke-width="2" />
+    <line x1="130" y1="210" x2="140" y2="210" stroke="#94A3B8" stroke-width="2" />
+    <line x1="130" y1="250" x2="140" y2="250" stroke="#94A3B8" stroke-width="2" />
+    <line x1="130" y1="290" x2="140" y2="290" stroke="#94A3B8" stroke-width="2" />
+
+    <!-- NWS BRANDING ON TANK -->
+    <!-- Water Drop Emblem -->
+    <g transform="translate(245, 195) scale(0.42)">
+      <circle cx="45" cy="45" r="42" fill="#FFFFFF" opacity="0.95" />
+      <path d="M45 10 C34 26 16 48 16 68 A29 29 0 0 0 74 68 C74 48 56 26 45 10 Z" fill="#1E6DEB" />
+      <path d="M45 22 C37 34 25 50 25 64 A20 20 0 0 0 65 64 C65 50 53 34 45 22 Z" fill="#38BDF8" />
+    </g>
+    <!-- Brand Typography -->
+    <text x="290" y="228" font-family="'Segoe UI', 'Montserrat', sans-serif" font-size="44" font-weight="900" fill="#FFFFFF" letter-spacing="-1">
+      NWS
+    </text>
+    <text x="292" y="248" font-family="'Segoe UI', sans-serif" font-size="11" font-weight="700" fill="#E0F2FE" letter-spacing="3.5">
+      CLEAN WATER LOGISTICS
+    </text>
+    <!-- Potable Water Badge on Tank -->
+    <rect x="245" y="260" width="165" height="22" rx="11" fill="#082F49" opacity="0.8" stroke="#38BDF8" stroke-width="1.2" />
+    <circle cx="258" cy="271" r="5" fill="#10B981" />
+    <text x="270" y="275" font-family="'Segoe UI', sans-serif" font-size="10" font-weight="700" fill="#FFFFFF" letter-spacing="0.5">
+      WATER DELIVERY · 6,000 L DEFAULT
+    </text>
+
+    <!-- TRUCK CAB (MODERN AERODYNAMIC CAB) -->
+    <!-- Cab Main Body -->
+    <path d="M 510 320 
+             L 510 155 
+             Q 512 140 528 135 
+             L 625 135 
+             Q 660 142 680 180 
+             L 720 250 
+             Q 735 275 735 305 
+             L 735 330 
+             L 700 330 
+             L 685 320 
+             Z" fill="url(#cabGrad)" stroke="#CBD5E1" stroke-width="1.5" />
+
+    <!-- Blue Aerodynamic Fairing / Roof Accent -->
+    <path d="M 510 160 L 510 135 Q 515 125 530 120 L 610 120 Q 640 123 660 145 L 675 170 L 640 150 Q 625 142 590 142 Z" fill="url(#cabBlue)" />
+
+    <!-- Windshield with Reflection -->
+    <path d="M 620 145 L 670 178 L 705 240 L 610 240 L 600 155 Z" fill="#0F172A" stroke="#475569" stroke-width="2" />
+    <path d="M 625 152 L 665 183 L 645 235 L 615 235 Z" fill="#38BDF8" opacity="0.3" />
+    <line x1="635" y1="155" x2="685" y2="230" stroke="#FFFFFF" stroke-width="2" opacity="0.6" stroke-linecap="round" />
+
+    <!-- Side Window & Door Line -->
+    <path d="M 530 160 L 595 160 L 602 238 L 530 238 Z" fill="#0F172A" stroke="#334155" stroke-width="1.5" />
+    <path d="M 535 165 L 575 165 L 580 230 L 535 230 Z" fill="#38BDF8" opacity="0.25" />
+    <line x1="528" y1="155" x2="528" y2="310" stroke="#94A3B8" stroke-width="2" />
+    <!-- Door Handle -->
+    <rect x="540" y="250" width="22" height="7" rx="3" fill="#1E293B" stroke="#94A3B8" stroke-width="1" />
+
+    <!-- Side Mirror -->
+    <rect x="625" y="175" width="10" height="38" rx="4" fill="#0F172A" stroke="#CBD5E1" stroke-width="1.5" />
+    <line x1="610" y1="182" x2="625" y2="182" stroke="#475569" stroke-width="3" />
+    <line x1="610" y1="205" x2="625" y2="205" stroke="#475569" stroke-width="3" />
+
+    <!-- Front Grille & Bumper -->
+    <path d="M 700 260 L 732 260 L 735 325 L 690 325 Z" fill="#1E293B" />
+    <!-- Grille Slats -->
+    <line x1="710" y1="275" x2="732" y2="275" stroke="#38BDF8" stroke-width="2.5" />
+    <line x1="708" y1="285" x2="733" y2="285" stroke="#38BDF8" stroke-width="2.5" />
+    <line x1="705" y1="295" x2="734" y2="295" stroke="#38BDF8" stroke-width="2.5" />
+    <line x1="702" y1="305" x2="733" y2="305" stroke="#38BDF8" stroke-width="2.5" />
+    <!-- Chrome Front Bumper -->
+    <path d="M 685 320 L 745 320 L 742 342 L 675 342 Z" fill="url(#metalGrad)" stroke="#E2E8F0" stroke-width="1.5" />
+
+    <!-- Headlights (Modern LED Strip) -->
+    <polygon points="720,250 735,250 733,266 715,266" fill="#F8FAFC" stroke="#38BDF8" stroke-width="1.5" />
+    <polygon points="722,253 732,253 730,263 718,263" fill="#38BDF8" opacity="0.8" />
+    <!-- Fog Light -->
+    <circle cx="725" cy="330" r="5" fill="#FEF08A" stroke="#E2E8F0" stroke-width="1" />
+
+    <!-- Steps -->
+    <rect x="540" y="315" width="40" height="6" rx="2" fill="#475569" />
+    <rect x="545" y="325" width="35" height="6" rx="2" fill="#475569" />
+
+    <!-- WHEELS -->
+    <!-- Wheel 1: Rear-most (Left) -->
+    <g transform="translate(160, 345)">
+      <circle cx="0" cy="0" r="42" fill="url(#wheelGrad)" stroke="#0F172A" stroke-width="3" />
+      <!-- Tire Tread Pattern Accents -->
+      <circle cx="0" cy="0" r="38" fill="none" stroke="#334155" stroke-width="2" stroke-dasharray="6,4" />
+      <circle cx="0" cy="0" r="26" fill="url(#rimGrad)" stroke="#1E293B" stroke-width="2" />
+      <circle cx="0" cy="0" r="14" fill="#0F172A" />
+      <circle cx="0" cy="0" r="6" fill="#38BDF8" />
+      <!-- Lug nuts -->
+      <circle cx="0" cy="-19" r="2.5" fill="#E2E8F0" />
+      <circle cx="16" cy="-10" r="2.5" fill="#E2E8F0" />
+      <circle cx="16" cy="10" r="2.5" fill="#E2E8F0" />
+      <circle cx="0" cy="19" r="2.5" fill="#E2E8F0" />
+      <circle cx="-16" cy="10" r="2.5" fill="#E2E8F0" />
+      <circle cx="-16" cy="-10" r="2.5" fill="#E2E8F0" />
+    </g>
+
+    <!-- Wheel 2: Middle Rear -->
+    <g transform="translate(260, 345)">
+      <circle cx="0" cy="0" r="42" fill="url(#wheelGrad)" stroke="#0F172A" stroke-width="3" />
+      <circle cx="0" cy="0" r="38" fill="none" stroke="#334155" stroke-width="2" stroke-dasharray="6,4" />
+      <circle cx="0" cy="0" r="26" fill="url(#rimGrad)" stroke="#1E293B" stroke-width="2" />
+      <circle cx="0" cy="0" r="14" fill="#0F172A" />
+      <circle cx="0" cy="0" r="6" fill="#38BDF8" />
+      <circle cx="0" cy="-19" r="2.5" fill="#E2E8F0" />
+      <circle cx="16" cy="-10" r="2.5" fill="#E2E8F0" />
+      <circle cx="16" cy="10" r="2.5" fill="#E2E8F0" />
+      <circle cx="0" cy="19" r="2.5" fill="#E2E8F0" />
+      <circle cx="-16" cy="10" r="2.5" fill="#E2E8F0" />
+      <circle cx="-16" cy="-10" r="2.5" fill="#E2E8F0" />
+    </g>
+
+    <!-- Wheel 3: Front Steering Wheel -->
+    <g transform="translate(635, 345)">
+      <circle cx="0" cy="0" r="42" fill="url(#wheelGrad)" stroke="#0F172A" stroke-width="3" />
+      <circle cx="0" cy="0" r="38" fill="none" stroke="#334155" stroke-width="2" stroke-dasharray="6,4" />
+      <circle cx="0" cy="0" r="26" fill="url(#rimGrad)" stroke="#1E293B" stroke-width="2" />
+      <circle cx="0" cy="0" r="14" fill="#0F172A" />
+      <circle cx="0" cy="0" r="6" fill="#38BDF8" />
+      <circle cx="0" cy="-19" r="2.5" fill="#E2E8F0" />
+      <circle cx="16" cy="-10" r="2.5" fill="#E2E8F0" />
+      <circle cx="16" cy="10" r="2.5" fill="#E2E8F0" />
+      <circle cx="0" cy="19" r="2.5" fill="#E2E8F0" />
+      <circle cx="-16" cy="10" r="2.5" fill="#E2E8F0" />
+      <circle cx="-16" cy="-10" r="2.5" fill="#E2E8F0" />
+    </g>
+
+    <!-- Mudguards above wheels -->
+    <path d="M 105 340 A 50 50 0 0 1 215 340" fill="none" stroke="#1E293B" stroke-width="6" />
+    <path d="M 205 340 A 50 50 0 0 1 315 340" fill="none" stroke="#1E293B" stroke-width="6" />
+    <path d="M 580 340 A 50 50 0 0 1 690 340" fill="none" stroke="#1E293B" stroke-width="6" />
+  </g>
+</svg>

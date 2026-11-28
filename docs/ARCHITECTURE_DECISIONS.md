@@ -1,0 +1,18 @@
+# Architecture decisions
+
+| Decision | Reason and evidence | Consequence / revisit when |
+|---|---|---|
+| Keep the inspected modular monolith | The reference already has customer/supplier/admin workflows in Next.js + Express + Prisma; splitting services adds operational burden without evidence of need. | Scale web/API independently; extract asynchronous work if measured load requires it. |
+| PostgreSQL + Prisma | Existing schema and migrations model transactional order workflows and relational integrity. | PostGIS is not enabled. Current matching computes Haversine distance in application logic; evaluate spatial indexing when supplier data volume justifies it. |
+| Use HTTP-only cookie refresh/session handling and short-lived access JWTs | Existing auth contract and browser session restoration use cookies. | Cross-site deployments need exact CORS, SameSite, Secure, and CSRF review. |
+| Keep separate direct booking and nearby request paths | Both workflows exist in the inspected UI/API and imply different assignment behavior. | Product owner should decide whether one should be retired before simplifying contracts. |
+| Treat payment as independently confirmed | Existing implementation has no payment gateway. It correctly avoids marking COD paid on delivery completion. | Gateway, refunds, reconciliation, fees, and settlement require provider/product decisions. |
+| Use configurable 6 km default request matching, durable queue, and 200 m completion check | The product default is 6 km; `SEARCH_RADIUS_KM` is validated server-side for controlled changes. | Matching uses server-side Haversine checks; requests persist until accepted or cancelled. |
+| Show customer capacity and water type options only when eligible active inventory supports them | Prevents search controls from offering unavailable categories while preserving admin-configured lookup rows and supplier onboarding. | Suppliers see active configured options; customer listing and request validation both enforce inventory support. |
+| Keep a separate standalone Compose database | Explicit isolation from any existing database and safe local reproducibility. | Never point it at a real database without explicit migration/backup review. |
+| Avoid copying environment files, dependencies, and run artifacts | Protect secrets and reduce workspace noise; reference is read-only. | Install fresh from lockfiles and configure secrets locally. |
+| Maintain one tanker per supplier account for early launch | Individual driver-operated supplier accounts simplify identity, single-winner assignment, GPS tracking, and OTP verification without multi-level organizational authorization overhead. | Database enforces `UNIQUE(supplierId)` on `tankers`. Future expansion roadmap: `Supplier Organization → Drivers → Tankers`. |
+| Future fleet management architecture: `Supplier Organization → Drivers → Tankers` | Fleet management requires separate organizational entities, individual driver logins, dispatch routing, and role-based permissions tied to driver/tanker assignments. | Revisit post-early-launch; do not build organizational multi-tanker fleet management prematurely. |
+| Keep scheduled deliveries safely dormant for early launch | Scheduled delivery processing requires external cron orchestration (`x-cron-secret`) and dedicated background worker infrastructure not yet provisioned. | Feature flag `ENABLE_SCHEDULED_DELIVERIES=false` by default. UI prevents schedule creation and warns customers that scheduled processing is paused, avoiding misleading customers into relying on unprocessed deliveries. Revisit when production cron scheduler is configured and verified. |
+
+

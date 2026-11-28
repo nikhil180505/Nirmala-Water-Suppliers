@@ -1,0 +1,7 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <string name="app_name">Nirmala Water Supplier</string>
+    <string name="title_activity_main">Nirmala Water Supplier</string>
+    <string name="package_name">com.nirmalawatersupplier.app</string>
+    <string name="custom_url_scheme">com.nirmalawatersupplier.app</string>
+</resources>

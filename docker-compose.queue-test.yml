@@ -1,0 +1,23 @@
+# Disposable, project-isolated PostgreSQL for queue integration and race tests.
+# Bind only to loopback and never point this stack at the production database.
+name: nws-queue-test
+
+services:
+  postgres:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_USER: nws_test
+      POSTGRES_DB: nws_queue_test
+      POSTGRES_HOST_AUTH_METHOD: trust
+    ports:
+      - "127.0.0.1:55432:5432"
+    volumes:
+      - nws_queue_test_pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U nws_test -d nws_queue_test"]
+      interval: 3s
+      timeout: 3s
+      retries: 20
+
+volumes:
+  nws_queue_test_pgdata:

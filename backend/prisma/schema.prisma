@@ -1,0 +1,918 @@
+// ============================================================================
+// Water Tanker Supply Platform — Database Schema
+// ============================================================================
+// Generated per Master Development Specification, Step 2 (Database Schema)
+// ORM: Prisma  |  Database: PostgreSQL
+// ============================================================================
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+// ============================================================================
+// ENUMS
+// ============================================================================
+
+enum UserRole {
+  CUSTOMER
+  SUPPLIER
+  ADMIN
+}
+
+enum UserStatus {
+  ACTIVE
+  SUSPENDED
+}
+
+enum SupplierVerificationStatus {
+  PENDING
+  APPROVED
+  REJECTED
+}
+
+enum TankerStatus {
+  PENDING_APPROVAL // waiting on admin review, if required
+  ACTIVE // visible to customers, bookable
+  INACTIVE // supplier has paused it (not deleted)
+  REJECTED // admin rejected it
+  RETIRED // removed from the active fleet while retaining history
+}
+
+enum TankerApprovalAction {
+  APPROVED
+  REJECTED
+  RETIRED
+}
+
+// Order state machine — transitions are enforced in the service layer,
+// NOT by the database. This enum only defines the valid states.
+enum TankerRequestStatus {
+  SEARCHING
+  ACCEPTED
+  EXPIRED
+  CANCELLED
+}
+
+enum TankerRequestOfferStatus {
+  PENDING
+  ACCEPTED
+  REJECTED
+  EXPIRED
+}
+
+enum TankerRequestSupplierDecisionStatus {
+  REJECTED
+  TIMED_OUT
+}
+
+enum OrderStatus {
+  PENDING
+  ACCEPTED
+  REJECTED
+  CANCELLED
+  DISPATCHED
+  ARRIVED
+  DELIVERING
+  COMPLETED
+}
+
+// COD is shown to users as "Cash". ONLINE is recorded as the customer's
+// chosen method; no payment gateway is integrated yet, so an ONLINE payment
+// is only ever marked paid by the supplier confirming receipt (see
+// order.service.ts markPaymentReceived).
+enum PaymentMethod {
+  COD
+  ONLINE
+}
+
+// COMPLETED is shown to users as "Paid". FAILED/REFUNDED are reserved for a
+// future gateway integration and are not set by any current code path.
+enum PaymentStatus {
+  PENDING
+  COMPLETED
+  FAILED
+  REFUNDED
+}
+
+enum PremiumPaymentMethod {
+  CASH
+  UPI
+  BANK_TRANSFER
+  CHEQUE
+  OTHER
+}
+
+enum PremiumInvoiceState {
+  DRAFT
+  ISSUED
+  VOID
+}
+
+// ============================================================================
+// CORE IDENTITY
+// ============================================================================
+
+model User {
+  id             String     @id @default(uuid())
+  email          String?    @unique
+  phone          String?    @unique
+  passwordHash   String
+  role           UserRole
+  status         UserStatus @default(ACTIVE)
+  avatarUrl      String?
+  avatarPublicId String?
+  tokenVersion   Int        @default(0)
+
+  customerProfile         CustomerProfile?
+  supplierProfile         SupplierProfile?
+  notifications           Notification[]
+  passwordResetOtps       PasswordResetOtp[]
+  tankerPricingChanges    TankerPricingRuleHistory[]
+  tankerApprovalActions   TankerApprovalHistory[]     @relation("TankerApprovalActor")
+  completedOrders         Order[]                     @relation("OrderCompleter")
+  premiumPaymentsRecorded PremiumPaymentTransaction[] @relation("PremiumPaymentRecorder")
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  @@index([role])
+  @@map("users")
+}
+
+model CustomerProfile {
+  id     String @id @default(uuid())
+  userId String @unique
+  user   User   @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  name                     String
+  // Admin granted credit terms: null means standard payment; only 7 or 30 days are supported.
+  premiumPaymentTermDays   Int?
+  premiumCreditLimit       Decimal? @db.Decimal(12, 2)
+  premiumBookingsSuspended Boolean  @default(false)
+
+  addresses              Address[]
+  orders                 Order[]
+  reviews                Review[]
+  tankerRequests         TankerRequest[]
+  tankerBookingGroups    TankerBookingGroup[]
+  deliverySchedules      DeliverySchedule[]
+  premiumDeliveryCharges PremiumDeliveryCharge[]
+  premiumInvoices        PremiumInvoice[]
+  premiumPayments        PremiumPaymentTransaction[]
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  @@map("customer_profiles")
+}
+
+model SupplierProfile {
+  id     String @id @default(uuid())
+  userId String @unique
+  user   User   @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  businessName       String
+  verificationStatus SupplierVerificationStatus @default(PENDING)
+  isAvailable        Boolean                    @default(false)
+  verificationNotes  String? // admin remarks on approval/rejection
+  latitude           Decimal?                   @db.Decimal(9, 6)
+  longitude          Decimal?                   @db.Decimal(9, 6)
+
+  tankers          Tanker[]
+  orders           Order[]
+  reviews          Review[]
+  requestOffers    TankerRequestOffer[]            @relation("RequestOfferSupplier")
+  requestDecisions TankerRequestSupplierDecision[]
+  acceptedRequests TankerRequest[]                 @relation("AcceptedRequestSupplier")
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  @@index([verificationStatus])
+  @@map("supplier_profiles")
+}
+
+// ============================================================================
+// ADMIN-CONFIGURABLE LOOKUP TABLES
+// ----------------------------------------------------------------------------
+// Both tanker capacity and water type are admin-manageable per the spec
+// (sections 4 and 6). They are modeled identically as lookup tables so
+// neither becomes a hardcoded enum that later needs a breaking migration.
+// Rows are never hard-deleted (isActive = false instead), so historical
+// Tankers/Orders that reference them never break.
+// ============================================================================
+
+model TankerCapacity {
+  id     String @id @default(uuid())
+  label  String @unique // e.g. "5000 L" — shown in UI
+  liters Int // e.g. 5000 — used for sorting/filtering, kept
+  // separate from the label so the label can be
+  // localized/reformatted without breaking sort order
+
+  isActive     Boolean @default(true)
+  displayOrder Int     @default(0)
+
+  tankers            Tanker[]
+  tankerRequests     TankerRequest[]
+  bookingGroups      TankerBookingGroup[]
+  pricingRules       TankerPricingRule[]
+  deliverySchedules  DeliverySchedule[]
+  preferredAddresses Address[]            @relation("AddressPreferredCapacity")
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  @@index([isActive])
+  @@map("tanker_capacities")
+}
+
+model WaterType {
+  id          String  @id @default(uuid())
+  name        String  @unique // e.g. "Drinking/Potable"
+  description String?
+
+  isActive     Boolean @default(true)
+  displayOrder Int     @default(0)
+
+  tankers            Tanker[]
+  tankerRequests     TankerRequest[]
+  bookingGroups      TankerBookingGroup[]
+  pricingRules       TankerPricingRule[]
+  deliverySchedules  DeliverySchedule[]
+  preferredAddresses Address[]            @relation("AddressPreferredWaterType")
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  @@index([isActive])
+  @@map("water_types")
+}
+
+// Admin-owned tariff for a capacity and water-type combination. Changes
+// are audited; each order stores its applied price basis separately.
+model TankerPricingRule {
+  id             String                     @id @default(uuid())
+  capacityId     String
+  capacity       TankerCapacity             @relation(fields: [capacityId], references: [id], onDelete: Restrict)
+  waterTypeId    String
+  waterType      WaterType                  @relation(fields: [waterTypeId], references: [id], onDelete: Restrict)
+  tankerPrice    Decimal                    @db.Decimal(10, 2)
+  deliveryCharge Decimal                    @default(0) @db.Decimal(10, 2)
+  isActive       Boolean                    @default(true)
+  history        TankerPricingRuleHistory[]
+  createdAt      DateTime                   @default(now())
+  updatedAt      DateTime                   @updatedAt
+
+  @@unique([capacityId, waterTypeId])
+  @@index([isActive])
+  @@map("tanker_pricing_rules")
+}
+
+model TankerPricingRuleHistory {
+  id              String            @id @default(uuid())
+  pricingRuleId   String
+  pricingRule     TankerPricingRule @relation(fields: [pricingRuleId], references: [id], onDelete: Restrict)
+  changedByUserId String
+  changedBy       User              @relation(fields: [changedByUserId], references: [id], onDelete: Restrict)
+  tankerPrice     Decimal           @db.Decimal(10, 2)
+  deliveryCharge  Decimal           @db.Decimal(10, 2)
+  isActive        Boolean
+  createdAt       DateTime          @default(now())
+
+  @@index([pricingRuleId, createdAt])
+  @@map("tanker_pricing_rule_history")
+}
+
+// ============================================================================
+// TANKER MANAGEMENT
+// ============================================================================
+
+model Tanker {
+  id         String          @id @default(uuid())
+  supplierId String
+  supplier   SupplierProfile @relation(fields: [supplierId], references: [id], onDelete: Cascade)
+
+  registrationNumber String @unique
+
+  capacityId String
+  capacity   TankerCapacity @relation(fields: [capacityId], references: [id], onDelete: Restrict)
+
+  waterTypeId String
+  waterType   WaterType @relation(fields: [waterTypeId], references: [id], onDelete: Restrict)
+
+  price           Decimal      @db.Decimal(10, 2)
+  description     String?
+  status          TankerStatus @default(PENDING_APPROVAL)
+  rejectionReason String? // set by admin when status is REJECTED; mirrors SupplierProfile.verificationNotes
+  adminNotes      String? // set when admin rejects a tanker, mirrors SupplierProfile.verificationNotes
+
+  tankerPhotos     TankerPhoto[]
+  orders           Order[]
+  requestOffers    TankerRequestOffer[]    @relation("RequestOfferTanker")
+  acceptedRequests TankerRequest[]         @relation("AcceptedRequestTanker")
+  approvalHistory  TankerApprovalHistory[]
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  @@index([supplierId])
+  @@index([capacityId])
+  @@index([waterTypeId])
+  @@index([status])
+  @@map("tankers")
+}
+
+// Append-only administrative tanker review trail. The database trigger in
+// the additive migration prevents later updates/deletes of recorded decisions.
+model TankerApprovalHistory {
+  id             String               @id @default(uuid())
+  tankerId       String
+  tanker         Tanker               @relation(fields: [tankerId], references: [id], onDelete: Restrict)
+  actorUserId    String
+  actor          User                 @relation("TankerApprovalActor", fields: [actorUserId], references: [id], onDelete: Restrict)
+  action         TankerApprovalAction
+  previousStatus TankerStatus
+  newStatus      TankerStatus
+  reason         String?              @db.VarChar(1000)
+  createdAt      DateTime             @default(now())
+
+  @@index([tankerId, createdAt])
+  @@index([actorUserId, createdAt])
+  @@map("tanker_approval_history")
+}
+
+model TankerPhoto {
+  id       String @id @default(uuid())
+  tankerId String
+  tanker   Tanker @relation(fields: [tankerId], references: [id], onDelete: Cascade)
+
+  photoUrl     String
+  publicId     String // Cloudinary public_id, needed to delete the asset cleanly
+  displayOrder Int     @default(0)
+  isPrimary    Boolean @default(false)
+
+  createdAt DateTime @default(now())
+
+  @@index([tankerId])
+  @@map("tanker_photos")
+}
+
+// ============================================================================
+// ADDRESSES
+// ----------------------------------------------------------------------------
+// Stores BOTH a human-readable string and coordinates. The string is what
+// the customer typed/selected for display; the coordinates are what the
+// supplier and any future map/GPS features actually navigate by.
+// ============================================================================
+
+model Address {
+  id         String          @id @default(uuid())
+  customerId String
+  customer   CustomerProfile @relation(fields: [customerId], references: [id], onDelete: Cascade)
+
+  label                  String // "Home", "Work", "Other"
+  formattedAddress       String // free-text address as entered/selected by the user
+  landmark               String? // optional, improves real-world findability
+  latitude               Decimal         @db.Decimal(9, 6)
+  longitude              Decimal         @db.Decimal(9, 6)
+  isDefault              Boolean         @default(false)
+  isSaved                Boolean         @default(true)
+  locationAccuracyMeters Decimal?        @db.Decimal(10, 2)
+  locationCapturedAt     DateTime?
+  preferredCapacityId    String?
+  preferredCapacity      TankerCapacity? @relation("AddressPreferredCapacity", fields: [preferredCapacityId], references: [id], onDelete: SetNull)
+  preferredWaterTypeId   String?
+  preferredWaterType     WaterType?      @relation("AddressPreferredWaterType", fields: [preferredWaterTypeId], references: [id], onDelete: SetNull)
+
+  orders            Order[]
+  tankerRequests    TankerRequest[]
+  bookingGroups     TankerBookingGroup[]
+  deliverySchedules DeliverySchedule[]
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  @@index([customerId])
+  @@index([customerId, isSaved])
+  @@map("addresses")
+}
+
+// ============================================================================
+// ORDERS
+// ----------------------------------------------------------------------------
+// Price fields are SNAPSHOTTED onto the order at creation time. If a
+// supplier later changes their tanker's price, past orders must not be
+// affected — this is a standard requirement for any e-commerce/marketplace
+// system and prevents historical financial data from silently changing.
+// ============================================================================
+
+model Order {
+  id          String @id @default(uuid())
+  orderNumber String @unique // human-friendly, e.g. "ORD-10021"
+
+  customerId String
+  customer   CustomerProfile @relation(fields: [customerId], references: [id], onDelete: Restrict)
+
+  supplierId String
+  supplier   SupplierProfile @relation(fields: [supplierId], references: [id], onDelete: Restrict)
+
+  tankerId String
+  tanker   Tanker @relation(fields: [tankerId], references: [id], onDelete: Restrict)
+
+  addressId String
+  address   Address @relation(fields: [addressId], references: [id], onDelete: Restrict)
+
+  // Immutable destination snapshot. The linked address remains for legacy
+  // account management, but edits to that saved address must never reroute
+  // this booking or change its historical delivery record.
+  deliveryAddressSnapshot                String
+  deliveryLandmarkSnapshot               String?
+  deliveryLatitudeSnapshot               Decimal   @db.Decimal(9, 6)
+  deliveryLongitudeSnapshot              Decimal   @db.Decimal(9, 6)
+  deliveryLocationAccuracyMetersSnapshot Decimal?  @db.Decimal(10, 2)
+  deliveryLocationCapturedAtSnapshot     DateTime?
+  deliveryStorageTypeSnapshot            String?
+  deliveryHoseDistanceMetersSnapshot     Int?
+  deliveryRoadAccessTypeSnapshot         String?
+
+  status       OrderStatus @default(PENDING)
+  customerNote String?     @db.VarChar(1000)
+
+  requestId String?        @unique
+  request   TankerRequest? @relation(fields: [requestId], references: [id], onDelete: SetNull)
+
+  // --- Snapshotted values (captured at order time, immutable afterward) ---
+  tankerPriceSnapshot          Decimal @db.Decimal(10, 2)
+  deliveryCharge               Decimal @default(0) @db.Decimal(10, 2)
+  totalAmount                  Decimal @db.Decimal(10, 2)
+  pricingRuleIdSnapshot        String?
+  pricingCapacityLabelSnapshot String?
+  pricingWaterTypeNameSnapshot String?
+
+  scheduledDeliveryAt            DateTime?
+  deliveredAt                    DateTime?
+  completedAt                    DateTime?
+  completedByUserId              String?
+  completedBy                    User?     @relation("OrderCompleter", fields: [completedByUserId], references: [id], onDelete: SetNull)
+  premiumPaymentTermDaysSnapshot Int?
+  paymentDueAt                   DateTime?
+  cancelledAt                    DateTime?
+  cancellationReason             String?
+
+  payment               Payment?
+  review                Review?
+  statusHistory         OrderStatusHistory[]
+  liveLocation          OrderLiveLocation?
+  premiumDeliveryCharge PremiumDeliveryCharge?
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  @@index([customerId])
+  @@index([supplierId])
+  @@index([tankerId])
+  @@index([tankerId, status])
+  @@index([status])
+  @@index([createdAt])
+  @@map("orders")
+}
+
+// One customer submission may contain multiple independently dispatched
+// deliveries. Child TankerRequests retain their existing offer and order
+// lifecycle; the group provides a durable idempotency boundary and summary.
+model TankerBookingGroup {
+  id             String          @id @default(uuid())
+  idempotencyKey String          @unique
+  customerId     String
+  customer       CustomerProfile @relation(fields: [customerId], references: [id], onDelete: Cascade)
+  addressId      String
+  address        Address         @relation(fields: [addressId], references: [id], onDelete: Restrict)
+  capacityId     String
+  capacity       TankerCapacity  @relation(fields: [capacityId], references: [id], onDelete: Restrict)
+  waterTypeId    String
+  waterType      WaterType       @relation(fields: [waterTypeId], references: [id], onDelete: Restrict)
+  quantity       Int
+  totalAmount    Decimal         @db.Decimal(12, 2)
+  requests       TankerRequest[]
+  createdAt      DateTime        @default(now())
+
+  @@index([customerId, createdAt])
+  @@map("tanker_booking_groups")
+}
+
+// Kept separate from ordinary order reads so coordinates are returned only
+// through the explicit, participant-authorized tracking endpoint.
+model OrderLiveLocation {
+  id        String    @id @default(uuid())
+  orderId   String    @unique
+  order     Order     @relation(fields: [orderId], references: [id], onDelete: Cascade)
+  enabled   Boolean   @default(false)
+  latitude  Decimal?  @db.Decimal(9, 6)
+  longitude Decimal?  @db.Decimal(9, 6)
+  updatedAt DateTime?
+  createdAt DateTime  @default(now())
+
+  @@map("order_live_locations")
+}
+
+// Recommended addition beyond the entities originally listed: an append-only
+// audit trail of every status change. The spec explicitly requires "do not
+// allow random status changes" — this table gives you a queryable record of
+// who changed what and when, which the state machine logic can write to on
+// every transition. Fully optional to keep, but cheap and useful for
+// disputes/support/debugging.
+model OrderStatusHistory {
+  id      String @id @default(uuid())
+  orderId String
+  order   Order  @relation(fields: [orderId], references: [id], onDelete: Cascade)
+
+  fromStatus OrderStatus?
+  toStatus   OrderStatus
+  changedBy  String // User.id of whoever triggered it (supplier/admin/system)
+  note       String?
+
+  createdAt DateTime @default(now())
+
+  @@index([orderId])
+  @@map("order_status_history")
+}
+
+model TankerRequest {
+  id                                     String                          @id @default(uuid())
+  requestNumber                          String                          @unique
+  customerId                             String
+  customer                               CustomerProfile                 @relation(fields: [customerId], references: [id], onDelete: Cascade)
+  addressId                              String
+  address                                Address                         @relation(fields: [addressId], references: [id], onDelete: Restrict)
+  deliveryAddressSnapshot                String
+  deliveryLandmarkSnapshot               String?
+  deliveryLatitudeSnapshot               Decimal                         @db.Decimal(9, 6)
+  deliveryLongitudeSnapshot              Decimal                         @db.Decimal(9, 6)
+  deliveryLocationAccuracyMetersSnapshot Decimal?                        @db.Decimal(10, 2)
+  deliveryLocationCapturedAtSnapshot     DateTime?
+  storageType                            String?
+  hoseDistanceMeters                     Int?
+  roadAccessType                         String?
+  capacityId                             String
+  capacity                               TankerCapacity                  @relation(fields: [capacityId], references: [id], onDelete: Restrict)
+  waterTypeId                            String
+  waterType                              WaterType                       @relation(fields: [waterTypeId], references: [id], onDelete: Restrict)
+  bookingGroupId                         String?
+  bookingGroup                           TankerBookingGroup?             @relation(fields: [bookingGroupId], references: [id], onDelete: SetNull)
+  groupSequence                          Int?
+  status                                 TankerRequestStatus             @default(SEARCHING)
+  customerNote                           String?                         @db.VarChar(1000)
+  tankerPriceSnapshot                    Decimal?                        @db.Decimal(10, 2)
+  deliveryChargeSnapshot                 Decimal?                        @db.Decimal(10, 2)
+  pricingRuleIdSnapshot                  String?
+  pricingCapacityLabelSnapshot           String?
+  pricingWaterTypeNameSnapshot           String?
+  lastNotifiedEtaMinutes                 Int?
+  lastNotifiedAvailabilityReason         String?
+  // Payment method the customer chose when requesting; copied onto the
+  // order's Payment row when a supplier accepts.
+  paymentMethod                          PaymentMethod                   @default(COD)
+  premiumPaymentTermDaysSnapshot         Int?
+  expiresAt                              DateTime
+  cancelledAt                            DateTime?
+  acceptedSupplierId                     String?
+  acceptedSupplier                       SupplierProfile?                @relation("AcceptedRequestSupplier", fields: [acceptedSupplierId], references: [id], onDelete: SetNull)
+  acceptedTankerId                       String?
+  acceptedTanker                         Tanker?                         @relation("AcceptedRequestTanker", fields: [acceptedTankerId], references: [id], onDelete: SetNull)
+  offers                                 TankerRequestOffer[]
+  supplierDecisions                      TankerRequestSupplierDecision[]
+  order                                  Order?
+  scheduledOccurrence                    ScheduledOccurrence?
+  createdAt                              DateTime                        @default(now())
+  updatedAt                              DateTime                        @updatedAt
+
+  @@index([customerId, status])
+  @@index([status, expiresAt])
+  @@index([status, createdAt, id])
+  @@index([capacityId, waterTypeId, status, createdAt, id])
+  @@index([deliveryLatitudeSnapshot, deliveryLongitudeSnapshot])
+  @@index([bookingGroupId, groupSequence])
+  @@map("tanker_requests")
+}
+
+model TankerRequestOffer {
+  id                String                   @id @default(uuid())
+  requestId         String
+  request           TankerRequest            @relation(fields: [requestId], references: [id], onDelete: Cascade)
+  supplierId        String
+  supplier          SupplierProfile          @relation("RequestOfferSupplier", fields: [supplierId], references: [id], onDelete: Cascade)
+  tankerId          String
+  tanker            Tanker                   @relation("RequestOfferTanker", fields: [tankerId], references: [id], onDelete: Restrict)
+  status            TankerRequestOfferStatus @default(PENDING)
+  distanceKm        Decimal?                 @db.Decimal(8, 2)
+  responseExpiresAt DateTime                 @default(dbgenerated("(CURRENT_TIMESTAMP + '5 minutes'::interval)"))
+  createdAt         DateTime                 @default(now())
+  updatedAt         DateTime                 @updatedAt
+
+  @@unique([requestId, tankerId])
+  @@index([supplierId, status])
+  @@index([requestId, status])
+  @@map("tanker_request_offers")
+}
+
+// A supplier's decline or timeout applies to their whole fleet for this
+// request, so a later dispatch cannot surface the same request on another
+// tanker owned by that supplier.
+model TankerRequestSupplierDecision {
+  id         String                              @id @default(uuid())
+  supplierId String
+  supplier   SupplierProfile                     @relation(fields: [supplierId], references: [id], onDelete: Cascade)
+  requestId  String
+  request    TankerRequest                       @relation(fields: [requestId], references: [id], onDelete: Cascade)
+  status     TankerRequestSupplierDecisionStatus
+  createdAt  DateTime                            @default(now())
+  updatedAt  DateTime                            @updatedAt
+
+  @@unique([supplierId, requestId])
+  @@index([requestId, status])
+  @@map("tanker_request_supplier_decisions")
+}
+
+// Durable cursor for bounded request-driven dispatch batches across instances.
+model QueueDispatchCursor {
+  id             String    @id
+  afterCreatedAt DateTime?
+  afterRequestId String?
+  updatedAt      DateTime  @updatedAt
+
+  @@map("queue_dispatch_cursors")
+}
+
+// ============================================================================
+// PAYMENTS
+// ============================================================================
+
+model Payment {
+  id      String @id @default(uuid())
+  orderId String @unique
+  order   Order  @relation(fields: [orderId], references: [id], onDelete: Cascade)
+
+  method        PaymentMethod @default(COD)
+  status        PaymentStatus @default(PENDING)
+  amount        Decimal       @db.Decimal(10, 2)
+  transactionId String? // populated once an online gateway is integrated
+  paidAt        DateTime?
+  // User.id of whoever marked the payment as received (supplier today; a
+  // gateway webhook would leave this null and set transactionId instead).
+  confirmedBy   String?
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  @@index([status, paidAt])
+  @@map("payments")
+}
+
+// A configurable planning-window guard for customer bookings. Fleet count is
+// read from active, approved tankers at booking time; these values define the
+// per-tanker throughput and applicable tanker size.
+model DeliveryCapacityConfig {
+  id                   String   @id @default("global")
+  tankerCapacityLiters Int      @default(6000)
+  dailyTripsPerTanker  Int      @default(10)
+  planningWindowDays   Int      @default(2)
+  updatedByUserId      String?
+  createdAt            DateTime @default(now())
+  updatedAt            DateTime @updatedAt
+
+  @@map("delivery_capacity_config")
+}
+
+// One immutable billable event per completed premium delivery.
+model PremiumDeliveryCharge {
+  id             String                     @id @default(uuid())
+  customerId     String
+  customer       CustomerProfile            @relation(fields: [customerId], references: [id], onDelete: Restrict)
+  orderId        String                     @unique
+  order          Order                      @relation(fields: [orderId], references: [id], onDelete: Restrict)
+  invoiceId      String?
+  invoice        PremiumInvoice?            @relation(fields: [invoiceId], references: [id], onDelete: SetNull)
+  deliveredAt    DateTime
+  tankerCount    Int                        @default(1)
+  quantityLiters Int
+  unitPrice      Decimal                    @db.Decimal(12, 2)
+  totalAmount    Decimal                    @db.Decimal(12, 2)
+  dueAt          DateTime
+  createdAt      DateTime                   @default(now())
+  allocations    PremiumPaymentAllocation[]
+
+  @@index([customerId, deliveredAt])
+  @@index([customerId, dueAt])
+  @@index([invoiceId])
+  @@map("premium_delivery_charges")
+}
+
+// Invoices group one or more delivery charges over a billing period. Balances
+// and payment state are derived from the immutable charge/allocation ledger.
+model PremiumInvoice {
+  id            String                     @id @default(uuid())
+  invoiceNumber String                     @unique
+  customerId    String
+  customer      CustomerProfile            @relation(fields: [customerId], references: [id], onDelete: Restrict)
+  periodStart   DateTime
+  periodEnd     DateTime
+  issuedAt      DateTime                   @default(now())
+  state         PremiumInvoiceState        @default(ISSUED)
+  notes         String?                    @db.VarChar(1000)
+  charges       PremiumDeliveryCharge[]
+  allocations   PremiumPaymentAllocation[]
+  createdAt     DateTime                   @default(now())
+  updatedAt     DateTime                   @updatedAt
+
+  @@index([customerId, issuedAt])
+  @@index([customerId, periodStart, periodEnd])
+  @@map("premium_invoices")
+}
+
+// Payments are append-only transaction records; allocations handle partial
+// payments and payments spanning multiple invoices/deliveries.
+model PremiumPaymentTransaction {
+  id               String                     @id @default(uuid())
+  customerId       String
+  customer         CustomerProfile            @relation(fields: [customerId], references: [id], onDelete: Restrict)
+  amount           Decimal                    @db.Decimal(12, 2)
+  paymentDate      DateTime                   @default(now())
+  method           PremiumPaymentMethod
+  referenceId      String?                    @db.VarChar(160)
+  notes            String?                    @db.VarChar(1000)
+  recordedByUserId String?
+  recordedBy       User?                      @relation("PremiumPaymentRecorder", fields: [recordedByUserId], references: [id], onDelete: Restrict)
+  allocations      PremiumPaymentAllocation[]
+  createdAt        DateTime                   @default(now())
+
+  @@index([customerId, paymentDate])
+  @@index([recordedByUserId, createdAt])
+  @@map("premium_payment_transactions")
+}
+
+model PremiumPaymentAllocation {
+  id        String                    @id @default(uuid())
+  paymentId String
+  payment   PremiumPaymentTransaction @relation(fields: [paymentId], references: [id], onDelete: Restrict)
+  chargeId  String
+  charge    PremiumDeliveryCharge     @relation(fields: [chargeId], references: [id], onDelete: Restrict)
+  invoiceId String?
+  invoice   PremiumInvoice?           @relation(fields: [invoiceId], references: [id], onDelete: SetNull)
+  amount    Decimal                   @db.Decimal(12, 2)
+  createdAt DateTime                  @default(now())
+
+  @@unique([paymentId, chargeId])
+  @@index([chargeId])
+  @@index([invoiceId])
+  @@map("premium_payment_allocations")
+}
+
+// ============================================================================
+// REVIEWS
+// ----------------------------------------------------------------------------
+// One review per order, and only the customer who placed that order can
+// write it. The unique constraint on orderId enforces "one review per
+// order" at the database level; the "customer owns this order" check is
+// enforced in the service layer since Prisma can't cross-validate that.
+// ============================================================================
+
+model Review {
+  id      String @id @default(uuid())
+  orderId String @unique
+  order   Order  @relation(fields: [orderId], references: [id], onDelete: Cascade)
+
+  customerId String
+  customer   CustomerProfile @relation(fields: [customerId], references: [id], onDelete: Cascade)
+
+  supplierId String
+  supplier   SupplierProfile @relation(fields: [supplierId], references: [id], onDelete: Cascade)
+
+  rating  Int // 1–5, validated at the API layer
+  comment String?
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  @@index([supplierId]) // used to compute supplier average rating
+  @@map("reviews")
+}
+
+// ============================================================================
+// NOTIFICATIONS
+// ============================================================================
+
+model Notification {
+  id     String @id @default(uuid())
+  userId String
+  user   User   @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  title     String
+  message   String
+  type      String // e.g. "ORDER_UPDATE", "SUPPLIER_APPROVED" — free-form for MVP
+  dedupeKey String? @unique
+  isRead    Boolean @default(false)
+
+  createdAt DateTime @default(now())
+
+  @@index([userId, isRead])
+  @@map("notifications")
+}
+
+// ============================================================================
+// CUSTOMER DELIVERY SCHEDULING (RECURRING & ONE-TIME FUTURE DELIVERIES)
+// ============================================================================
+
+enum ScheduleFrequency {
+  ONE_TIME
+  DAILY
+  EVERY_TWO_DAYS
+  WEEKLY
+}
+
+enum ScheduleStatus {
+  ACTIVE
+  PAUSED
+  CANCELLED
+  COMPLETED
+}
+
+model DeliverySchedule {
+  id          String          @id @default(uuid())
+  customerId  String
+  customer    CustomerProfile @relation(fields: [customerId], references: [id], onDelete: Cascade)
+  addressId   String
+  address     Address         @relation(fields: [addressId], references: [id], onDelete: Restrict)
+  capacityId  String
+  capacity    TankerCapacity  @relation(fields: [capacityId], references: [id], onDelete: Restrict)
+  waterTypeId String
+  waterType   WaterType       @relation(fields: [waterTypeId], references: [id], onDelete: Restrict)
+
+  frequency ScheduleFrequency
+  status    ScheduleStatus    @default(ACTIVE)
+
+  startDate    DateTime
+  endDate      DateTime?
+  deliveryTime String    @default("09:00")
+  timeZone     String    @default("Asia/Kolkata")
+
+  nextRunAt          DateTime
+  lastRunAt          DateTime?
+  customerNote       String?   @db.VarChar(1000)
+  storageType        String?
+  hoseDistanceMeters Int?
+  roadAccessType     String?
+
+  occurrences ScheduledOccurrence[]
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  @@index([status, nextRunAt])
+  @@index([customerId])
+  @@map("delivery_schedules")
+}
+
+model ScheduledOccurrence {
+  id         String           @id @default(uuid())
+  scheduleId String
+  schedule   DeliverySchedule @relation(fields: [scheduleId], references: [id], onDelete: Cascade)
+  requestId  String?          @unique
+  request    TankerRequest?   @relation(fields: [requestId], references: [id], onDelete: SetNull)
+
+  scheduledFor   DateTime
+  status         String // "DISPATCHED" | "SKIPPED" | "FAILED"
+  idempotencyKey String   @unique // "sched_{scheduleId}_{scheduledFor.toISOString()}"
+  failureReason  String?
+
+  createdAt DateTime @default(now())
+
+  @@index([scheduleId])
+  @@map("scheduled_occurrences")
+}
+
+// ============================================================================
+// PASSWORD RECOVERY OTP (WhatsApp Delivery)
+// ============================================================================
+
+model PasswordResetOtp {
+  id                String    @id @default(uuid())
+  userId            String
+  user              User      @relation(fields: [userId], references: [id], onDelete: Cascade)
+  phone             String
+  otpHash           String
+  expiresAt         DateTime
+  attempts          Int       @default(0)
+  maxAttempts       Int       @default(5)
+  resendAvailableAt DateTime
+  usedAt            DateTime?
+  createdAt         DateTime  @default(now())
+
+  @@index([phone, createdAt])
+  @@index([userId])
+  @@map("password_reset_otps")
+}

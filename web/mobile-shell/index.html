@@ -1,0 +1,303 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="theme-color" content="#0f766e" />
+    <title>Nirmala Water Supplier</title>
+    <style>
+      :root {
+        --color-primary: #0f766e;
+        --color-primary-dark: #115e59;
+        --color-primary-light: #ccfbf1;
+        --color-slate-50: #f8fafc;
+        --color-slate-100: #f1f5f9;
+        --color-slate-200: #e2e8f0;
+        --color-slate-600: #475569;
+        --color-slate-700: #334155;
+        --color-slate-900: #0f172a;
+        --color-green-600: #16a34a;
+        --color-red-600: #dc2626;
+      }
+      * {
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0;
+        font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      }
+      body {
+        background-color: var(--color-slate-50);
+        color: var(--color-slate-900);
+        min-height: 100vh;
+        padding: env(safe-area-inset-top, 24px) 16px env(safe-area-inset-bottom, 24px);
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+      }
+      .container {
+        width: 100%;
+        max-width: 440px;
+        margin: 0 auto;
+        display: flex;
+        flex-direction: column;
+        gap: 20px;
+      }
+      .card {
+        background: #ffffff;
+        border-radius: 18px;
+        border: 1px solid var(--color-slate-200);
+        box-shadow: 0 4px 12px rgba(15, 23, 42, 0.05);
+        padding: 24px 20px;
+        text-align: center;
+      }
+      .logo-icon {
+        width: 64px;
+        height: 64px;
+        margin: 0 auto 14px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        background: var(--color-primary-light);
+        border-radius: 16px;
+      }
+      .logo-icon svg {
+        width: 38px;
+        height: 38px;
+        fill: var(--color-primary);
+      }
+      h1 {
+        font-size: 1.35rem;
+        font-weight: 800;
+        color: var(--color-slate-900);
+        letter-spacing: -0.02em;
+        margin-bottom: 4px;
+      }
+      .subtitle {
+        font-size: 0.85rem;
+        font-weight: 600;
+        color: var(--color-primary);
+        text-transform: uppercase;
+        letter-spacing: 0.05em;
+        margin-bottom: 14px;
+      }
+      .status-pill {
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        padding: 4px 12px;
+        border-radius: 9999px;
+        font-size: 0.78rem;
+        font-weight: 600;
+        margin-bottom: 16px;
+      }
+      .status-pill.online {
+        background: #dcfce7;
+        color: var(--color-green-600);
+      }
+      .status-pill.offline {
+        background: #fee2e2;
+        color: var(--color-red-600);
+      }
+      .status-dot {
+        width: 8px;
+        height: 8px;
+        border-radius: 50%;
+        background-color: currentColor;
+      }
+      p.description {
+        font-size: 0.88rem;
+        color: var(--color-slate-600);
+        line-height: 1.45;
+        margin-bottom: 18px;
+      }
+      .btn {
+        display: inline-block;
+        width: 100%;
+        padding: 12px 18px;
+        border-radius: 12px;
+        font-size: 0.92rem;
+        font-weight: 600;
+        text-decoration: none;
+        cursor: pointer;
+        border: none;
+        transition: all 0.15s ease;
+      }
+      .btn-primary {
+        background: var(--color-primary);
+        color: #ffffff;
+      }
+      .btn-primary:hover {
+        background: var(--color-primary-dark);
+      }
+      .btn-secondary {
+        background: var(--color-slate-100);
+        color: var(--color-slate-700);
+        margin-top: 10px;
+      }
+      .btn-secondary:hover {
+        background: var(--color-slate-200);
+      }
+      .info-section {
+        background: #ffffff;
+        border-radius: 14px;
+        border: 1px solid var(--color-slate-200);
+        padding: 16px;
+        text-align: left;
+      }
+      .info-title {
+        font-size: 0.82rem;
+        font-weight: 700;
+        color: var(--color-slate-900);
+        text-transform: uppercase;
+        letter-spacing: 0.04em;
+        margin-bottom: 8px;
+      }
+      .info-item {
+        display: flex;
+        align-items: flex-start;
+        gap: 10px;
+        font-size: 0.82rem;
+        color: var(--color-slate-600);
+        margin-bottom: 10px;
+        line-height: 1.4;
+      }
+      .info-item:last-child {
+        margin-bottom: 0;
+      }
+      .info-icon {
+        font-size: 1rem;
+        flex-shrink: 0;
+      }
+      .helpline {
+        display: block;
+        color: var(--color-primary);
+        font-weight: 700;
+        text-decoration: none;
+        margin-top: 4px;
+      }
+      footer {
+        font-size: 0.75rem;
+        color: var(--color-slate-600);
+        text-align: center;
+        padding-bottom: 12px;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="container">
+      <div class="card">
+        <div class="logo-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24">
+            <path d="M12 2.69l5.66 5.66a8 8 0 1 1-11.31 0z"></path>
+          </svg>
+        </div>
+        <h1>Nirmala Water Supplier</h1>
+        <div class="subtitle">On-Demand Clean Water Delivery</div>
+
+        <div id="statusPill" class="status-pill online">
+          <span class="status-dot"></span>
+          <span id="statusText">Checking network...</span>
+        </div>
+
+        <p id="statusMsg" class="description">
+          Connecting you to the live water delivery marketplace and verified tanker network.
+        </p>
+
+        <button id="launchBtn" class="btn btn-primary" onclick="launchApp()">
+          Open Nirmala Water Supplier
+        </button>
+        <button id="retryBtn" class="btn btn-secondary" onclick="checkConnection()">
+          Test Server Connection
+        </button>
+      </div>
+
+      <div class="info-section">
+        <div class="info-title">Why NWS Requests Permissions</div>
+        <div class="info-item">
+          <div class="info-icon">📍</div>
+          <div>
+            <strong>Delivery Location (GPS):</strong> Pinpoints your delivery site so tankers navigate directly to your underground sump or overhead tank.
+          </div>
+        </div>
+        <div class="info-item">
+          <div class="info-icon">📷</div>
+          <div>
+            <strong>Fleet Verification (Photos):</strong> Enables verified water suppliers to capture vehicle condition and meter readings for transparency.
+          </div>
+        </div>
+      </div>
+
+      <div class="info-section">
+        <div class="info-title">Emergency Tanker Helpline</div>
+        <div class="info-item">
+          <div class="info-icon">📞</div>
+          <div>
+            Need urgent water supply for hospitals, communities, or residences?
+            <a href="tel:+918045678900" class="helpline">+91 80 4567 8900</a>
+            <span>Operating hours: 6:00 AM – 10:00 PM IST (Emergency fleet on call 24/7)</span>
+          </div>
+        </div>
+      </div>
+
+      <footer>
+        &copy; 2026 Nirmala Water Supplier (NWS). All rights reserved.
+      </footer>
+    </div>
+
+    <script>
+      const TARGET_URL = "https://web-five-amber-51.vercel.app";
+
+      function updateNetworkUI() {
+        const pill = document.getElementById("statusPill");
+        const statusText = document.getElementById("statusText");
+        const statusMsg = document.getElementById("statusMsg");
+        const launchBtn = document.getElementById("launchBtn");
+
+        if (navigator.onLine) {
+          pill.className = "status-pill online";
+          statusText.textContent = "Online • Ready";
+          statusMsg.textContent = "You are connected. Tap below to launch your booking dashboard.";
+          launchBtn.textContent = "Open Nirmala Water Supplier";
+          launchBtn.disabled = false;
+        } else {
+          pill.className = "status-pill offline";
+          statusText.textContent = "Offline • No Connection";
+          statusMsg.textContent = "No active internet connection detected. Please connect to Wi-Fi or mobile data to book water tankers.";
+          launchBtn.textContent = "Reconnect & Launch";
+          launchBtn.disabled = false;
+        }
+      }
+
+      function launchApp() {
+        if (!navigator.onLine) {
+          alert("Please check your internet connection and try again.");
+          return;
+        }
+        window.location.href = TARGET_URL;
+      }
+
+      async function checkConnection() {
+        const statusMsg = document.getElementById("statusMsg");
+        statusMsg.textContent = "Testing connection to Nirmala Water Supplier server...";
+        const t0 = Date.now();
+        try {
+          const res = await fetch("http://localhost:4101/api/health", { mode: "cors" }).catch(() => null);
+          const elapsed = Date.now() - t0;
+          if (res && res.ok) {
+            statusMsg.textContent = `Server connection successful! (${elapsed}ms latency)`;
+          } else {
+            statusMsg.textContent = `Local test server unreachable. Target cloud endpoint: ${TARGET_URL}`;
+          }
+        } catch (e) {
+          statusMsg.textContent = `Target cloud endpoint: ${TARGET_URL}`;
+        }
+      }
+
+      window.addEventListener("online", updateNetworkUI);
+      window.addEventListener("offline", updateNetworkUI);
+      document.addEventListener("DOMContentLoaded", updateNetworkUI);
+      updateNetworkUI();
+    </script>
+  </body>
+</html>
